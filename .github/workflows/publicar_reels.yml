@@ -1,0 +1,38 @@
+name: Publicar Reels
+
+# Solo manual (o disparado desde cron-job.org). Publica como mucho un video de reels/cola.json.
+on:
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "Solo mostrar lo que se publicaria"
+        type: boolean
+        default: true
+
+concurrency:
+  group: publicar-reels
+  cancel-in-progress: false
+
+permissions:
+  contents: write # para guardar reels/publicados.json
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main # el estado mas reciente, aunque la ejecucion haya esperado en cola
+      - name: Identidad para guardar el estado
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+      - name: Publicar el Reel que toque
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GUARDAR_GIT: "1"
+          PRUEBA: ${{ inputs.prueba && '--prueba' || '' }}
+        run: python3 publicar_reels.py $PRUEBA
