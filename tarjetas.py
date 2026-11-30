@@ -35,15 +35,48 @@ def sin_emoji(t):
     return "".join(c for c in t if ord(c) < 0x2000 or ord(c) in (0x2026, 0x20AC)).strip()
 
 
-def base(num, total=4):
-    img = Image.new("RGB", (W, H), FONDO)
+EMOJI = ["C:/Windows/Fonts/seguiemj.ttf", "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"]
+ROJO2, OSCURO = (255, 70, 60), (24, 6, 10)
+
+
+def degradado(c1, c2):
+    img = Image.new("RGB", (W, H), c1)
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, W, 14], fill=ROJO)
-    d.text((72, 70), "ACCESORIOS TESLA ESPAÑA", font=fuente(NEGRITA, 34), fill=ROJO)
-    d.text((W - 72, 70), f"{num}/{total}", font=fuente(NORMAL, 34), fill=GRIS, anchor="ra")
-    d.rectangle([72, H - 120, W - 72, H - 118], fill=(50, 52, 58))
-    d.text((72, H - 95), "t.me/teslaaccesorios", font=fuente(NORMAL, 32), fill=GRIS)
+    for y in range(H):
+        t = y / H
+        d.line([(0, y), (W, y)], fill=tuple(int(c1[i] + (c2[i] - c1[i]) * t) for i in range(3)))
+    return img
+
+
+def base(num, total=4, c1=(200, 16, 46), c2=OSCURO):
+    img = degradado(c1, c2)
+    d = ImageDraw.Draw(img)
+    d.text((72, 64), "ACCESORIOS TESLA ESPAÑA", font=fuente(NEGRITA, 34), fill=BLANCO)
+    d.text((W - 72, 64), f"{num}/{total}", font=fuente(NORMAL, 34), fill=(255, 210, 210), anchor="ra")
+    d.rectangle([72, H - 120, W - 72, H - 118], fill=(255, 140, 140))
+    d.text((72, H - 95), "t.me/teslaaccesorios", font=fuente(NORMAL, 32), fill=(255, 225, 225))
     return img, d
+
+
+def pastilla(d, x, y, texto, tam=38, fondo=BLANCO, color=(190, 12, 40)):
+    f = fuente(NEGRITA, tam)
+    w = int(d.textlength(texto, font=f))
+    d.rounded_rectangle([x, y, x + w + 56, y + tam + 36], radius=(tam + 36) // 2, fill=fondo)
+    d.text((x + 28, y + 16), texto, font=f, fill=color)
+    return y + tam + 36
+
+
+def emoji_grande(img, simbolo, y, tam=109):
+    for ruta in EMOJI:
+        try:
+            f = ImageFont.truetype(ruta, tam)
+            capa = Image.new("RGBA", (tam * 3, tam * 3), (0, 0, 0, 0))
+            ImageDraw.Draw(capa).text((tam // 2, tam // 2), simbolo, font=f, embedded_color=True)
+            capa = capa.crop(capa.getbbox()).resize((300, 300), Image.LANCZOS)
+            img.paste(capa, (72, y), capa)
+            return
+        except Exception:
+            continue
 
 
 def bloque(d, texto, y, tam, color, ancho_car, negrita=True, interlinea=1.25, x=72):
@@ -60,30 +93,33 @@ def generar(p, opinion):
     imagenes = []
 
     img, d = base(1)
-    y = bloque(d, titulo, 420, 92, BLANCO, 16, interlinea=1.15)
-    d.rectangle([72, y + 30, 272, y + 38], fill=ROJO)
-    bloque(d, desc, y + 90, 40, GRIS, 38, negrita=False)
+    pastilla(d, 72, 150, "MUY BIEN VALORADO EN AMAZON")
+    emoji_grande(img, p.get("emoji", "🚗"), 300)
+    y = bloque(d, titulo, 740, 78, BLANCO, 19, interlinea=1.12)
+    pastilla(d, 72, y + 30, "Para: " + modelos[:34], tam=32, fondo=(255, 225, 225))
     imagenes.append(img)
 
-    img, d = base(2)
-    d.text((72, 360), "COMPATIBLE CON", font=fuente(NEGRITA, 44), fill=ROJO)
-    bloque(d, modelos, 450, 78, BLANCO, 20, interlinea=1.2)
+    img, d = base(2, c1=(25, 30, 60))
+    d.text((72, 330), "COMPATIBLE CON", font=fuente(NEGRITA, 48), fill=(255, 120, 110))
+    y = bloque(d, modelos, 430, 84, BLANCO, 18, interlinea=1.2)
+    bloque(d, desc, y + 50, 40, (210, 215, 235), 38, negrita=False)
     imagenes.append(img)
 
-    img, d = base(3)
-    d.text((72, 360), "LO QUE DICEN LOS COMPRADORES", font=fuente(NEGRITA, 44), fill=ROJO)
+    img, d = base(3, c1=(220, 40, 40))
+    d.text((72, 330), "LO QUE DICEN LOS COMPRADORES", font=fuente(NEGRITA, 44), fill=BLANCO)
+    d.rounded_rectangle([72, 410, 232, 440], radius=15, fill=(255, 215, 90))
     if opinion:
-        bloque(d, opinion.replace("Los compradores", "Compradores"), 450, 46, BLANCO, 34, negrita=False, interlinea=1.4)
-        d.text((72, H - 190), "Resumen de las opiniones de Amazon.es", font=fuente(NORMAL, 30), fill=GRIS)
+        bloque(d, opinion.replace("Los compradores", "Compradores"), 500, 46, BLANCO, 34, negrita=False, interlinea=1.4)
+        d.text((72, H - 190), "Resumen de las opiniones de Amazon.es", font=fuente(NORMAL, 30), fill=(255, 215, 215))
     else:
-        bloque(d, desc, 450, 52, BLANCO, 30, negrita=False, interlinea=1.4)
+        bloque(d, desc, 540, 50, BLANCO, 30, negrita=False, interlinea=1.4)
     imagenes.append(img)
 
-    img, d = base(4)
-    d.text((72, 360), "DÓNDE CONSEGUIRLO", font=fuente(NEGRITA, 44), fill=ROJO)
-    y = bloque(d, "Enlace directo a Amazon.es en el canal de Telegram", 450, 70, BLANCO, 22, interlinea=1.2)
-    d.text((72, y + 40), "t.me/teslaaccesorios", font=fuente(NEGRITA, 64), fill=ROJO)
-    bloque(d, "Enlace de afiliado de Amazon: a ti no te cuesta nada más.", y + 170, 34, GRIS, 52, negrita=False)
+    img, d = base(4, c1=(14, 14, 18), c2=(200, 16, 46))
+    d.text((72, 330), "DÓNDE CONSEGUIRLO", font=fuente(NEGRITA, 48), fill=(255, 120, 110))
+    y = bloque(d, "Enlace directo a Amazon.es en el canal de Telegram", 430, 70, BLANCO, 22, interlinea=1.2)
+    pastilla(d, 72, y + 50, "t.me/teslaaccesorios", tam=54)
+    bloque(d, "Enlace de afiliado de Amazon: a ti no te cuesta nada más.", y + 220, 34, (255, 225, 225), 52, negrita=False)
     imagenes.append(img)
 
     salida = []

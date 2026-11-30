@@ -1,0 +1,57 @@
+{
+ "nombre": "short_frunk_electrico_juniper",
+ "precio": 37095,
+ "descuento": 0.2,
+ "codigo": "VICTOR",
+ "fecha": "2026-11-27",
+ "escenas": [
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_e37102e5-cf3e-4e17-a1fb-226174b03685.jpg?v=1767606837",
+   "dur": 1.8,
+   "titulo": "Tu frunk, eléctrico",
+   "sub": "",
+   "gancho": true
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_ef108465-bb3f-46ad-ae8f-8bc829a1b16e.gif?v=1767606837",
+   "dur": 1.6,
+   "titulo": "Desde la app",
+   "sub": "También desde pantalla o llave",
+   "zoom": 0.08
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/9_92b103e6-8ec6-4b94-b298-13b9dca1079c.jpg?v=1741750475",
+   "dur": 1.6,
+   "titulo": "Sube y baja solo",
+   "sub": "",
+   "mueve": [
+    0,
+    -1
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/dcd43f32399f221415663046a5654bd1_28dac141-b675-466f-a453-5910c702ed59.gif?v=1767606837",
+   "dur": 1.5,
+   "titulo": "Cierre por succión",
+   "sub": "Sin tener que apretar",
+   "mueve": [
+    1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_6a1632dc-f919-45d6-bbcb-baf08a2a60ac.jpg?v=1757668951",
+   "dur": 1.5,
+   "titulo": "Antipellizco",
+   "sub": "Se detiene si hay un obstáculo",
+   "zoom": 0.08
+  }
+ ],
+ "final": {
+  "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/9_92b103e6-8ec6-4b94-b298-13b9dca1079c.jpg?v=1741750475",
+  "dur": 3.2,
+  "titulo": "Frunk eléctrico Hansshow",
+  "modelo": "Model Y Juniper (con o sin botón de fábrica)",
+  "cta": "Enlace en la bio"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "nombre": "short_soporte_giratorio",
+ "precio": 9195,
+ "descuento": 0.2,
+ "codigo": "VICTOR",
+ "fecha": "2026-11-25",
+ "escenas": [
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/7_b14c8e2f-c9bf-4f2a-a38d-5d263f82d835.jpg?v=1772516917",
+   "dur": 1.8,
+   "titulo": "Gira la pantalla de tu Tesla hacia ti",
+   "sub": "",
+   "gancho": true
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/6_e7667b84-487e-48d6-b779-95fc8b9ee2f2.jpg?v=1772516917",
+   "dur": 1.3,
+   "titulo": "Con la mano",
+   "sub": "",
+   "mueve": [
+    1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/5_7f4609f8-3455-4997-af6c-08dd4a0bf744.jpg?v=1772516917",
+   "dur": 1.3,
+   "titulo": "Hacia el conductor",
+   "sub": "Gira 30° a cada lado",
+   "mueve": [
+    -1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_5.jpg?v=1775808688",
+   "dur": 1.3,
+   "titulo": "O hacia el copiloto",
+   "sub": "",
+   "zoom": 0.08
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/9_82cf7d86-b7c2-44e1-9229-044d85c45406.jpg?v=1772516917",
+   "dur": 1.5,
+   "titulo": "Misma altura",
+   "sub": "Mantiene la altura original",
+   "mueve": [
+    1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/10_6fb7da7f-3f64-4038-a109-a7bfca9d4689.jpg?v=1772516917",
+   "dur": 1.0,
+   "titulo": "Soporte de aluminio",
+   "sub": "",
+   "zoom": 0.2
+  }
+ ],
+ "final": {
+  "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/rjpcy-dvlex.gif?v=1775808688",
+  "dur": 3.2,
+  "titulo": "Soporte giratorio de pantalla Hansshow",
+  "modelo": "Model 3 Highland y Model Y Juniper",
+  "cta": "Enlace en la bio"
+ }
+}

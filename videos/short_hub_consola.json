@@ -1,0 +1,57 @@
+{
+ "nombre": "short_hub_consola",
+ "precio": 4695,
+ "descuento": 0.2,
+ "codigo": "VICTOR",
+ "fecha": "2026-11-30",
+ "escenas": [
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/6_d7196ab6-590e-4156-8594-c28af5c870ba.jpg?v=1764841733",
+   "dur": 1.8,
+   "titulo": "Más cargadores en tu consola",
+   "sub": "",
+   "gancho": true
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/11_fe6ee1a5-bde8-42ae-8772-1d93807ca976.jpg?v=1764841733",
+   "dur": 1.5,
+   "titulo": "Cable retráctil",
+   "sub": "Lightning y USB-C",
+   "zoom": 0.08
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/10_93b77d8e-e357-4190-8ee8-34cf98ca2c1e.jpg?v=1764841733",
+   "dur": 1.5,
+   "titulo": "Carga el Apple Watch",
+   "sub": "",
+   "mueve": [
+    1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/12_10639f6f-7998-462f-ae10-cb80cac2479c.jpg?v=1764841733",
+   "dur": 1.4,
+   "titulo": "Llega a las plazas traseras",
+   "sub": "",
+   "mueve": [
+    -1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_7c25c81d-1706-44ed-9958-6cb4b36795ff.jpg?v=1764841733",
+   "dur": 1.4,
+   "titulo": "No vale para versiones Standard",
+   "sub": "",
+   "zoom": 0.08
+  }
+ ],
+ "final": {
+  "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/14_4987554a-f334-4cb6-a2c6-1d4a45db5086.jpg?v=1764841733",
+  "dur": 3.2,
+  "titulo": "Hub USB para consola Hansshow",
+  "modelo": "Highland y Juniper (Long Range y Performance)",
+  "cta": "Enlace en la bio"
+ }
+}

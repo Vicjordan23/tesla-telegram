@@ -1,0 +1,57 @@
+{
+ "nombre": "short_luz_salpicadero",
+ "precio": 12095,
+ "descuento": 0.2,
+ "codigo": "VICTOR",
+ "fecha": "2026-11-27",
+ "escenas": [
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_f38d6286-f456-43c4-bdc3-613ef512573e.jpg?v=1770868419",
+   "dur": 1.8,
+   "titulo": "Tu salpicadero, de noche",
+   "sub": "",
+   "gancho": true
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_904ef5ca-9f13-4f82-8c7d-2d4ae7d90674.jpg?v=1770868419",
+   "dur": 1.4,
+   "titulo": "Luz que fluye",
+   "sub": "",
+   "mueve": [
+    -1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_6fa29bbd-a3b3-42a1-a7de-e7a2beff0ea0.jpg?v=1770868419",
+   "dur": 1.4,
+   "titulo": "A juego con la luz de serie",
+   "sub": "",
+   "zoom": 0.1
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_df9db20e-1f5c-44de-8f7d-e2e6b95b9522.jpg?v=1770868419",
+   "dur": 1.4,
+   "titulo": "Colores desde la pantalla",
+   "sub": "",
+   "mueve": [
+    1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/6_70ed214d-8024-4dc8-8bfa-0d47734fca25.jpg?v=1770868419",
+   "dur": 1.6,
+   "titulo": "Aviso de ángulo muerto",
+   "sub": "Luz en el lado del peligro",
+   "zoom": 0.08
+  }
+ ],
+ "final": {
+  "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_df9db20e-1f5c-44de-8f7d-e2e6b95b9522.jpg?v=1770868419",
+  "dur": 3.2,
+  "titulo": "Tira de luz ambiental Hansshow",
+  "modelo": "Model 3 Highland y Model Y Juniper",
+  "cta": "Enlace en la bio"
+ }
+}

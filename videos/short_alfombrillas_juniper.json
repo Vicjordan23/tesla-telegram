@@ -1,0 +1,57 @@
+{
+ "nombre": "short_alfombrillas_juniper",
+ "precio": 22495,
+ "descuento": 0.05,
+ "codigo": "ACCESORIOSTESLA",
+ "fecha": "2026-11-30",
+ "escenas": [
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/products/0C5A0338s_9f0158f6-6e59-4a53-8b17-02bb6c190fce.jpg?v=1776159276",
+   "dur": 1.8,
+   "titulo": "Alfombrillas para tu Model Y",
+   "sub": "",
+   "gancho": true
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/products/0C5A0354s_2e16515c-8a83-4258-9aff-d2f784c24afb.jpg?v=1770189174",
+   "dur": 1.4,
+   "titulo": "Bordes elevados",
+   "sub": "Contra barro, lluvia y nieve",
+   "zoom": 0.08
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/products/0C5A0335s_716e8eff-c65a-4342-b30e-3f9d07fb363e.jpg?v=1776159276",
+   "dur": 1.5,
+   "titulo": "Plazas traseras de una pieza",
+   "sub": "",
+   "mueve": [
+    1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/products/0C5A0353s_06f7f684-50d4-49fb-94e5-c6f764114d6b.jpg?v=1768809296",
+   "dur": 1.4,
+   "titulo": "Hueco para el paraguas",
+   "sub": "",
+   "mueve": [
+    -1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-all-weather-floor-liner-tissue-box-model-y-juniper.jpg?v=1776159276",
+   "dur": 1.5,
+   "titulo": "Caja de pañuelos",
+   "sub": "Incluida en el juego combinado según la tienda",
+   "zoom": 0.08
+  }
+ ],
+ "final": {
+  "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-all-weather-floor-liner-model-y-juniper01.jpg?v=1776756613",
+  "dur": 3.2,
+  "titulo": "Alfombrillas todo tiempo Jowua",
+  "modelo": "Model Y Juniper (2025+), volante a la izquierda",
+  "cta": "Enlace en la bio"
+ }
+}

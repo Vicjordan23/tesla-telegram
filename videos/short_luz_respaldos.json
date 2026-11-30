@@ -1,0 +1,64 @@
+{
+ "nombre": "short_luz_respaldos",
+ "precio": 16595,
+ "descuento": 0.2,
+ "codigo": "VICTOR",
+ "fecha": "2026-11-25",
+ "escenas": [
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4_906c9b94-f981-4a22-b300-b41181453c53.jpg?v=1769509773",
+   "dur": 1.7,
+   "titulo": "Tu Model 3 de noche puede verse así",
+   "sub": "",
+   "gancho": true
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/5_bc11613c-0215-487f-b6e6-4e7495a304af.jpg?v=1769509773",
+   "dur": 1.5,
+   "titulo": "Luz en los respaldos",
+   "sub": "",
+   "mueve": [
+    1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/7-2_92f1bf60-d7ab-4337-970f-89ffcdbb6e87.jpg?v=1769509773",
+   "dur": 0.8,
+   "titulo": "256 colores",
+   "sub": "Se eligen en la pantalla",
+   "zoom": 0.06
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/7-1_6fcdf12e-92bc-4463-9a9f-e9be27038197.jpg?v=1769509773",
+   "dur": 0.8,
+   "titulo": "256 colores",
+   "sub": "Se eligen en la pantalla",
+   "zoom": 0.06
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/6_5c54dbee-897e-4a71-997f-b4e6bdabf4e0.jpg?v=1769509067",
+   "dur": 0.8,
+   "titulo": "256 colores",
+   "sub": "Se eligen en la pantalla",
+   "zoom": 0.06
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_3_865117a9-e6b6-4486-a016-32156cc2c9a2.jpg?v=1769509773",
+   "dur": 1.6,
+   "titulo": "Sin pegamento",
+   "sub": "Instalación no destructiva",
+   "mueve": [
+    0,
+    1
+   ]
+  }
+ ],
+ "final": {
+  "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_a2bb55f2-906d-4fe1-ae29-1132650bb820.jpg?v=1769509773",
+  "dur": 3.2,
+  "titulo": "Luz ambiental trasera Hansshow",
+  "modelo": "Model 3 Highland 2024+ (no Performance)",
+  "cta": "Enlace en la bio"
+ }
+}

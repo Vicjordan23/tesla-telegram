@@ -1,0 +1,57 @@
+{
+ "nombre": "short_cortina_maletero_juniper",
+ "precio": 13995,
+ "descuento": 0.2,
+ "codigo": "VICTOR",
+ "fecha": "2026-11-30",
+ "escenas": [
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/19_59427709-7c11-4f84-bb17-3addc96874df.png?v=1762825917",
+   "dur": 1.8,
+   "titulo": "Tu maletero, fuera de la vista",
+   "sub": "",
+   "gancho": true
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_979ee465-a570-4da2-a1d3-c7939dc393eb.jpg?v=1762825917",
+   "dur": 1.5,
+   "titulo": "Se estira con una mano",
+   "sub": "",
+   "zoom": 0.08
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/16_b1755b82-4172-43b6-a2ee-171ebb2d5c33.png?v=1762776944",
+   "dur": 1.4,
+   "titulo": "Carga encima",
+   "sub": "",
+   "mueve": [
+    1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1.15.jpg?v=1768468482",
+   "dur": 1.5,
+   "titulo": "Retráctil",
+   "sub": "Se recoge cuando necesitas espacio",
+   "mueve": [
+    0,
+    1
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/4-1_2d7d431b-a0b9-4892-ace4-7bed2a9187b8.jpg?v=1763604010",
+   "dur": 1.4,
+   "titulo": "Lona negra",
+   "sub": "",
+   "zoom": 0.08
+  }
+ ],
+ "final": {
+  "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_627faae1-5924-4855-b1cd-341ba63af41c.png?v=1762825917",
+  "dur": 3.2,
+  "titulo": "Cubierta retráctil Hansshow",
+  "modelo": "Model Y Juniper (2025.03+)",
+  "cta": "Enlace en la bio"
+ }
+}

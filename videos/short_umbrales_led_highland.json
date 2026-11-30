@@ -1,0 +1,57 @@
+{
+ "nombre": "short_umbrales_led_highland",
+ "precio": 13095,
+ "descuento": 0.2,
+ "codigo": "VICTOR",
+ "fecha": "2026-11-30",
+ "escenas": [
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/14_c7c165a4-e8cf-4e5a-b959-cb1a5c4d4778.png?v=1740539106",
+   "dur": 1.8,
+   "titulo": "Umbrales que se iluminan",
+   "sub": "",
+   "gancho": true
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_71781487-4f20-474d-82be-d1c021abcbb2.png?v=1740539106",
+   "dur": 1.4,
+   "titulo": "Para tu Model 3 Highland",
+   "sub": "",
+   "mueve": [
+    1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/13_27e2e14d-5c19-43c8-ba1e-71b8959efcea.png?v=1740539106",
+   "dur": 1.5,
+   "titulo": "A pilas",
+   "sub": "Sin tocar el cableado del coche",
+   "zoom": 0.08
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/20_382041bc-591b-4fb8-94a4-af63ed2a71ff.png?v=1740539106",
+   "dur": 1.5,
+   "titulo": "Interruptor magnético",
+   "sub": "Se encienden al abrir la puerta",
+   "mueve": [
+    -1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/15_8c509f45-619b-416c-bd7c-9edea355ad7b.png?v=1740539106",
+   "dur": 1.4,
+   "titulo": "En negro o efecto carbono",
+   "sub": "",
+   "zoom": 0.08
+  }
+ ],
+ "final": {
+  "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_8d2a9892-7899-4874-8b55-d447e346069e.png?v=1740539106",
+  "dur": 3.2,
+  "titulo": "Umbrales iluminados Hansshow",
+  "modelo": "Model 3 Highland (2024+)",
+  "cta": "Enlace en la bio"
+ }
+}

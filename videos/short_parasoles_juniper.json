@@ -1,0 +1,57 @@
+{
+ "nombre": "short_parasoles_juniper",
+ "precio": 27095,
+ "descuento": 0.05,
+ "codigo": "ACCESORIOSTESLA",
+ "fecha": "2026-11-27",
+ "escenas": [
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/Jowua-model-y-side-rear-lift-gate-window-sunshade02_0f78c50c-9560-47fc-8436-cd4b72ccdd32.jpg?v=1768809892",
+   "dur": 1.8,
+   "titulo": "Tu Model Y a oscuras en 360°",
+   "sub": "",
+   "gancho": true
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-glass-roof-sunshade-model-y-2025-junuper-03.jpg?v=1768809955",
+   "dur": 1.4,
+   "titulo": "Techo de cristal",
+   "sub": "Hasta 99 % menos UV (fabricante)",
+   "zoom": 0.08
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-windshield-sunshade-model-y-juniper.jpg?v=1768809892",
+   "dur": 1.4,
+   "titulo": "Parabrisas",
+   "sub": "",
+   "mueve": [
+    1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/Jowua-model-y-side-rear-lift-gate-window-sunshade09_b901edf8-db86-41cf-9ea5-cb6099065955.jpg?v=1768809892",
+   "dur": 1.4,
+   "titulo": "Ventanillas y luneta",
+   "sub": "",
+   "mueve": [
+    -1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/Jowua-model-y-side-rear-lift-gate-window-sunshade01_04321bf9-accc-468f-8396-8df3f16737ad.jpg?v=1768809892",
+   "dur": 1.6,
+   "titulo": "Plegables",
+   "sub": "Con bolsas para guardarlos",
+   "zoom": 0.08
+  }
+ ],
+ "final": {
+  "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/Jowua-model-y-side-rear-lift-gate-window-sunshade03_287a5baa-75a2-4dbf-980f-f008e73f8e0f.jpg?v=1768809892",
+  "dur": 3.2,
+  "titulo": "Pack completo de parasoles Jowua",
+  "modelo": "Model Y Juniper (2025+)",
+  "cta": "Enlace en la bio"
+ }
+}
