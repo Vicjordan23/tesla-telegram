@@ -23,7 +23,8 @@ const servidor = http.createServer((req, res) => {
   else f = path.join(__dirname, path.basename(url));
   fs.readFile(f, (e, d) => {
     if (e) { res.writeHead(404); return res.end(); }
-    res.writeHead(200, { 'content-type': f.endsWith('.json') ? 'application/json' : 'text/javascript' });
+    const tipo = { '.json': 'application/json', '.svg': 'image/svg+xml' }[path.extname(f)] || 'text/javascript';
+    res.writeHead(200, { 'content-type': tipo });
     res.end(d);
   });
 });

@@ -1,0 +1,68 @@
+# Serie 3D de Chollesla: «Paco y su cuñado Ramón»
+
+Biblia de la serie. Todo vídeo nuevo la sigue. El episodio 1 (`videos/short_frunk_luz_3d.mp4`, tira LED del maletero delantero) es la plantilla.
+
+## Personajes (siempre los mismos, no se rediseñan)
+| | Paco | Ramón (el cuñado) |
+|---|---|---|
+| Código | `new Muneco({ cuerpo: 0x1fb6a6, gorro: 0xffc43d })` | `new Muneco({ cuerpo: 0xf47b20, gorro: 0x33384a, bigote: true, ancho: 1.22 })` |
+| Aspecto | cuerpo verde azulado, gorra amarilla, delgado | cuerpo naranja, gorra oscura, bigote, más ancho |
+| Coche | rojo `D.coche(0xd6303f)` | azul `D.coche(0x2f62c9)` |
+| Carácter | tranquilo, curioso, acierta con la idea pequeña y lista | fanfarrón, va a lo grande, se burla, pierde |
+| Voz (`voz.py`) | `es-ES-AlvaroNeural` +18 %, +24 Hz | PENDIENTE de elegir (muestras A–E en `videos/voces_ramon/`; la voz grave de Álvaro no gustó) |
+
+Narrador: `es-ES-AlvaroNeural` +22 %, +2 Hz. Personajes secundarios nuevos: permitidos, sin sustituir a estos dos.
+
+## Estilo propio
+- Mundo 3D de dibujos hecho solo con código (three.js), cabezas redondas, caras muy expresivas, cámaras dramáticas.
+- **Logo + «chollesla.es» fijos arriba a la izquierda en todos los fotogramas** (`marca.js`; llamar `marca(cx, FUENTE)` al final de `window.fotograma`). Zona reservada x 32–470, y 150–242: ningún rótulo encima.
+- **Nunca la palabra «PUBLICIDAD» dentro del vídeo.**
+- Subtítulos de 2–3 palabras, blancos con borde negro, centrados hacia y=1300.
+- Firma de la serie: el que pierde acaba preguntando bajito «Oye... ¿me pasas el enlace?».
+- Música y efectos propios sintetizados (`musica.py`), sin archivos de terceros.
+
+## Estructura de cada episodio (50–60 s, unas 160 palabras)
+1. Gancho paradójico con acción en el primer segundo (primer plano).
+2. Burla o reacción de Ramón.
+3. «Verás: …» contexto y problema.
+4. El plan «obvio y bestia» de Ramón y su pulla.
+5. Apuesta entre los dos.
+6. «Entonces… pasa algo raro»: el plan de Ramón falla de forma visual.
+7. Paco gana con el producto.
+8. «El truco:» explicación física sencilla y verdadera, con una demostración limpia.
+9. Remate gracioso + «¿me pasas el enlace?».
+10. Tarjeta final de 3,2 s.
+
+Cambian la situación, el escenario y el producto (ideas: garaje, lavado, camping, lluvia, viaje, nieve, supermercado, Navidad).
+
+## Producto y avisos (obligatorio)
+- Artículo de Amazon de la lista de Vic (priorizar el que más convierte), preferencia 20–100 €. ASIN verificado en Amazon.es: existe, disponible, compatible con el modelo que se diga (mirar título y variantes, no fiarse de la traducción).
+- No prometer lo que el anuncio no demuestre; sin reseñas ni notas inventadas. Compatibilidad «según el vendedor» si no está comprobada.
+- Tarjeta final: nombre, precio final, «en Amazon · precio del dd/mm», modelos, «Enlace en la descripción», chollesla.es y «En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.»
+- Como el vídeo no lleva rótulo de publicidad, **siempre** se marca en la red: TikTok «Contenido de marca» (+ «Generado por IA»), YouTube «promoción de pago»; texto con `#publi` y el aviso de afiliado.
+- Textos por red en `videos/<nombre>.txt` con el tag de cada canal (copiar el formato de `videos/short_frunk_luz_3d.txt`).
+
+## Cómo se produce
+Carpeta de trabajo fuera de Drive: `%USERPROFILE%\proyectos\video3d_build` (`npm i three puppeteer-core` si falta; Python con `edge-tts`, `imageio-ffmpeg`, `numpy`, `Pillow`; Chrome instalado).
+
+```
+py voz.py <build>                          # guion y voces -> web/timeline.json
+py musica.py <build>                       # música y efectos -> audio.wav
+node render.js <build> --fotos planos      # fotos de cada plano; hoja.py hace la hoja
+py hoja.py <build>
+node render.js <build> --salida <build>/video.mp4
+py revisar.py <build>                      # control técnico + hojas a 1 foto/s
+```
+
+Piezas reutilizables: `personaje.js` (muñecos, poses, caras), `decorado.js` (coches, calle, ferretería, restaurante, laboratorio, objetos), `marca.js`, `render.js`, `hoja.py`, `revisar.py`.
+Propias de cada episodio (se reescriben): `escena.js` (planos), `GUION` de `voz.py`, `musica.py` (efectos sincronizados con las palabras). El episodio 1 tal como se publicó está en el repo `tesla-telegram`, commit `7bf2ba3`; si se reescriben, queda recuperable en el historial.
+
+Revisión: mirar fotos, corregir, volver a renderizar hasta que no haya fallos (encuadres, caras tapadas, objetos fuera de las manos, zonas quemadas u oscuras, suelo que se cuela). Control: 1080×1920, 30 fps, −15 a −14 LUFS, sin negros ni congelados. Anotar cuántas rondas y qué se corrigió. Para subir por el navegador hace falta copia de menos de 10 MB:
+`ffmpeg -i v.mp4 -c:v libx264 -preset slow -crf 23 -maxrate 1350k -bufsize 2700k -c:a aac -b:a 128k -movflags +faststart v_web.mp4`
+
+Después de aprobar: publicar o programar según diga Vic, añadir el producto a `productos.json` + `precios.json` + `imagenes_ig.json` y su slug en `ULTIMOS` de `apps/web/src/app/enlaces/page.tsx` (repo teslachollos; antes de subir `npm run typecheck && npm test`).
+
+## Lecciones del episodio 1
+- TikTok: tras pulsar o durante la revisión automática, comprobar en la lista de publicaciones que quedó con reloj y fecha; el episodio 1 salió publicado sin querer (causa no identificada).
+- YouTube tiene límite diario de subidas (`uploadLimitExceeded`).
+- Meta Business Suite activa subtítulos automáticos: desmarcarlos.

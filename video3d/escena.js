@@ -5,6 +5,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Muneco, toon } from './personaje.js';
+import { marca } from './marca.js';
 import * as D from './decorado.js';
 
 const W = 1080, H = 1920;
@@ -686,12 +687,12 @@ plano(datos.final - 0.05, (t, k) => {
   extras.push(() => {
     const s = (d) => salta((t - datos.final - d) / 0.32);
     cx.fillStyle = 'rgba(5,8,20,.62)';
-    cx.fillRect(0, 150, W, 560);
-    texto('TIRA LED PARA EL', W / 2, 245, 66, '#fff', s(0));
-    texto('MALETERO DELANTERO', W / 2, 335, 68, '#fff', s(0.05));
-    texto('47,99 €', W / 2, 480, 150, '#ffe14d', s(0.2));
-    texto('en Amazon · precio del 30/11', W / 2, 590, 42, '#fff', s(0.25));
-    texto('Model Y Juniper y Model 3 Highland*', W / 2, 660, 40, '#cfe0ff', s(0.3));
+    cx.fillRect(0, 262, W, 530);
+    texto('TIRA LED PARA EL', W / 2, 340, 66, '#fff', s(0));
+    texto('MALETERO DELANTERO', W / 2, 428, 68, '#fff', s(0.05));
+    texto('47,99 €', W / 2, 570, 150, '#ffe14d', s(0.2));
+    texto('en Amazon · precio del 30/11', W / 2, 672, 42, '#fff', s(0.25));
+    texto('Model Y Juniper y Model 3 Highland*', W / 2, 740, 40, '#cfe0ff', s(0.3));
     cx.fillStyle = 'rgba(5,8,20,.72)';
     cx.fillRect(0, 1210, W, 350);
     texto('Enlace en la descripción', W / 2, 1275, 58, '#fff', s(0.4));
@@ -751,16 +752,8 @@ window.fotograma = (n) => {
   for (const f of extras) f();
   if (t < datos.final) {
     subtitulo(t);
-    cx.font = `900 30px ${FUENTE}`;
-    cx.textAlign = 'left';
-    cx.textBaseline = 'middle';
-    cx.fillStyle = 'rgba(0,0,0,.55)';
-    cx.beginPath();
-    cx.roundRect(36, 168, 258, 56, 28);
-    cx.fill();
-    cx.fillStyle = '#fff';
-    cx.fillText('PUBLICIDAD', 56, 198);
   }
+  marca(cx, FUENTE);
 };
 window.foto = (n, calidad = 0.93) => {
   window.fotograma(n);

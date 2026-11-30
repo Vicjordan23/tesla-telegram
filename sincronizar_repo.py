@@ -23,7 +23,7 @@ from pathlib import Path
 REPO = "https://github.com/Vicjordan23/tesla-telegram.git"
 CARPETA = Path(__file__).resolve().parent
 CLON = Path.home() / "proyectos" / "tesla-telegram"
-SUBIBLES = ("*.py", "*.js", "*.html", "*.json", "*.txt", "*.tsv", "*.md", "*.yml")
+SUBIBLES = ("*.py", "*.js", "*.html", "*.json", "*.txt", "*.tsv", "*.md", "*.yml", "*.svg")
 CARPETAS_SUBIBLES = ("", "tests", "reels", ".github/workflows", "videos", "videos/amazon_fotos", "video3d")
 # Restos antiguos que están en la carpeta y no deben volver al repo.
 EXCLUIDOS = {"productos_evdance.json", "lote3.py", ".github/workflows/publicar_x.yml", "actualizar_precios.yml", "estado.json"}
