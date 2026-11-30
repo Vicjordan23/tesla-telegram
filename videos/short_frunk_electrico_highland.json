@@ -1,0 +1,47 @@
+{
+ "nombre": "short_frunk_electrico_highland",
+ "precio": 44595,
+ "descuento": 0.2,
+ "codigo": "VICTOR",
+ "fecha": "2026-11-30",
+ "escenas": [
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/3_1-2.gif?v=1737877558",
+   "dur": 1.8,
+   "titulo": "Abre el frunk solo",
+   "sub": "desde la pantalla",
+   "gancho": true
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_6bc03731-1b0a-4716-8dcc-4e4bf85055c0.gif?v=1768530361",
+   "dur": 1.5,
+   "titulo": "Se ve en la pantalla",
+   "sub": "",
+   "zoom": 0.08
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/2_9aadb4a3-5cd2-413d-8019-9123ae104535.gif?v=1768530366",
+   "dur": 1.5,
+   "titulo": "O desde la app",
+   "sub": "",
+   "mueve": [
+    1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_2_0baf55c5-1a8a-4f5d-9588-286963414512.png?v=1737877553",
+   "dur": 1.5,
+   "titulo": "Kit completo",
+   "sub": "Requiere instalación",
+   "zoom": 0.08
+  }
+ ],
+ "final": {
+  "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1_6bc03731-1b0a-4716-8dcc-4e4bf85055c0.gif?v=1768530361",
+  "dur": 3.2,
+  "titulo": "Frunk eléctrico Hansshow",
+  "modelo": "Solo Model 3 Highland",
+  "cta": "Enlace en la bio"
+ }
+}

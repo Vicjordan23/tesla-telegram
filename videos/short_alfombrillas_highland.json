@@ -1,0 +1,47 @@
+{
+ "nombre": "short_alfombrillas_highland",
+ "precio": 22495,
+ "descuento": 0.05,
+ "codigo": "ACCESORIOSTESLA",
+ "fecha": "2026-11-30",
+ "escenas": [
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-reengineered-model-3-highland-floor-liner.jpg?v=1776157701",
+   "dur": 1.8,
+   "titulo": "Protege tu Highland",
+   "sub": "",
+   "gancho": true
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/products/Jowua_All-WeatherFloorLiners_LF9.png?v=1776766592",
+   "dur": 1.5,
+   "titulo": "Plazas traseras cubiertas",
+   "sub": "Borde elevado",
+   "zoom": 0.08
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-all-weather-floor-liner-model-3-202404.jpg?v=1776766592",
+   "dur": 1.5,
+   "titulo": "Agua, barro y nieve",
+   "sub": "se quedan en la alfombrilla",
+   "mueve": [
+    1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/products/Jowua_All-WeatherFloorLiners_umbrella.png?v=1758044215",
+   "dur": 1.5,
+   "titulo": "Hueco para el paraguas",
+   "sub": "",
+   "zoom": 0.08
+  }
+ ],
+ "final": {
+  "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-all-weather-floor-liner-model-3-202402.jpg?v=1750925137",
+  "dur": 3.2,
+  "titulo": "Alfombrillas Jowua",
+  "modelo": "Model 3 Highland (volante a la izquierda)",
+  "cta": "Enlace en la bio"
+ }
+}

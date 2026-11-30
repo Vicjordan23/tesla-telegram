@@ -1,0 +1,40 @@
+{
+ "nombre": "short_estacion_bajo_pantalla",
+ "precio": 12995,
+ "descuento": 0.05,
+ "codigo": "ACCESORIOSTESLA",
+ "fecha": "2026-11-30",
+ "escenas": [
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-under-screan-invisible-station06.jpg?v=1744857602",
+   "dur": 1.8,
+   "titulo": "Un cajón bajo la pantalla",
+   "sub": "",
+   "gancho": true
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-center-console-model-y-juniper01_db6cb27b-dd0a-431f-9741-e05e7b01a423.jpg?v=1745579631",
+   "dur": 1.5,
+   "titulo": "Con luz incorporada",
+   "sub": "",
+   "zoom": 0.08
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/Amazon_UnderScreenInvisibleStation.jpg?v=1758044212",
+   "dur": 1.5,
+   "titulo": "Cargas, guardas y grabas",
+   "sub": "El soporte de móvil no se incluye",
+   "mueve": [
+    1,
+    0
+   ]
+  }
+ ],
+ "final": {
+  "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-under-screan-invisible-station06.jpg?v=1744857602",
+  "dur": 3.2,
+  "titulo": "Estación bajo pantalla Jowua",
+  "modelo": "Model 3 Highland y Model Y Juniper",
+  "cta": "Enlace en la bio"
+ }
+}

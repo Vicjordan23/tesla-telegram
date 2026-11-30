@@ -1,0 +1,47 @@
+{
+ "nombre": "short_maletero_highland",
+ "precio": 16995,
+ "descuento": 0.05,
+ "codigo": "ACCESORIOSTESLA",
+ "fecha": "2026-11-30",
+ "escenas": [
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-all-weather-trunk-liner-model-3-2024-highland07.jpg?v=1746702219",
+   "dur": 1.8,
+   "titulo": "Maletero protegido",
+   "sub": "",
+   "gancho": true
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/products/Jowua-Model3AllWeatherTrunkLiners-LF09.png?v=1758044215",
+   "dur": 1.5,
+   "titulo": "Borde elevado",
+   "sub": "contra barro y agua",
+   "zoom": 0.08
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/products/Jowua-Model3AllWeatherTrunkLiners-LF06.png?v=1758044297",
+   "dur": 1.5,
+   "titulo": "También el hueco inferior",
+   "sub": "",
+   "mueve": [
+    1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/files/jowua-all-weather-trunk-liner-model-3-2024-highland02.jpg?v=1746702219",
+   "dur": 1.5,
+   "titulo": "Y el frunk",
+   "sub": "",
+   "zoom": 0.08
+  }
+ ],
+ "final": {
+  "foto": "https://cdn.shopify.com/s/files/1/0462/3692/6108/products/Jowua-Model3AllWeatherTrunkLiners-LF02.png?v=1758044214",
+  "dur": 3.2,
+  "titulo": "Protector de maletero Jowua",
+  "modelo": "Model 3 Highland 2024+",
+  "cta": "Enlace en la bio"
+ }
+}

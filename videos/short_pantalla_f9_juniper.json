@@ -1,0 +1,47 @@
+{
+ "nombre": "short_pantalla_f9_juniper",
+ "precio": 27895,
+ "descuento": 0.2,
+ "codigo": "VICTOR",
+ "fecha": "2026-11-30",
+ "escenas": [
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/12_37d2bfdd-6d06-46e1-b34f-c5c68bed4eb9.jpg?v=1743039094",
+   "dur": 1.8,
+   "titulo": "CarPlay en tu Juniper",
+   "sub": "",
+   "gancho": true
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/10_9e562a67-35ec-47b8-9aad-362a015341fe.png?v=1752820544",
+   "dur": 1.5,
+   "titulo": "Datos delante del volante",
+   "sub": "Pantalla de 9 pulgadas",
+   "zoom": 0.08
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/7_e285719a-cd9f-4990-85ef-51e5b0b18445.png?v=1753065048",
+   "dur": 1.5,
+   "titulo": "Pantalla táctil",
+   "sub": "",
+   "mueve": [
+    1,
+    0
+   ]
+  },
+  {
+   "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/1-1_e85595f5-bd44-4cd5-86e5-45e9aeac8642.png?v=1753065048",
+   "dur": 1.5,
+   "titulo": "CarPlay y Android Auto",
+   "sub": "sin cables",
+   "zoom": 0.08
+  }
+ ],
+ "final": {
+  "foto": "https://cdn.shopify.com/s/files/1/0632/8080/8148/files/12_37d2bfdd-6d06-46e1-b34f-c5c68bed4eb9.jpg?v=1743039094",
+  "dur": 3.2,
+  "titulo": "Pantalla F9 de 9\" Hansshow",
+  "modelo": "Model Y Juniper",
+  "cta": "Enlace en la bio"
+ }
+}

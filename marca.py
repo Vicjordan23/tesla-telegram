@@ -37,6 +37,14 @@ def con_logo(foto_bytes):
         ancho = max(foto.width, 600)
         if foto.width != ancho:
             foto = foto.resize((ancho, int(foto.height * ancho / foto.width)))
+        # Telegram rechaza (PHOTO_INVALID_DIMENSIONS) fotos enormes o muy alargadas: reducir y, si hace falta, rellenar
+        foto.thumbnail((2560, 2560))
+        ancho = max(foto.width, 600, foto.height // 4)
+        alto = max(foto.height, ancho // 4)
+        if (ancho, alto) != foto.size:
+            fondo = Image.new("RGB", (ancho, alto), (255, 255, 255))
+            fondo.paste(foto, ((ancho - foto.width) // 2, (alto - foto.height) // 2))
+            foto = fondo
         logo = Image.open(AQUI / "marca" / "logo-letras.png").convert("RGB")
         alto_barra = max(int(ancho * 0.13), 70)
         alto_logo = int(alto_barra * 0.78)
