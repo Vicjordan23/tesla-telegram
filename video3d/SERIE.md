@@ -66,12 +66,16 @@ py revisar.py <build>                      # control técnico + hojas a 1 foto/s
 ```
 
 Piezas reutilizables: `personaje.js` (muñecos, poses, caras), `decorado.js` (coches, calle, ferretería, restaurante, laboratorio, objetos), `marca.js`, `render.js`, `hoja.py`, `revisar.py`.
-`decorado2.js` (episodio 2: habitáculo con pantalla dibujable, carretera, ovejas, caja, demostración de reflejos).
+`decorado3.js` (episodio 3: jardín, barbacoa, humo, mesa) y `decorado2.js` (episodio 2: habitáculo con pantalla dibujable, carretera, ovejas, caja, demostración de reflejos).
 Propias de cada episodio (se reescriben): `escena.js` (planos), `GUION` de `voz.py`, `musica.py` (efectos sincronizados con las palabras). El episodio 1 tal como se publicó está en el repo `tesla-telegram`, commit `7bf2ba3`; si se reescriben, queda recuperable en el historial.
 
 ## Episodios
 1. `videos/short_frunk_luz_3d.mp4` — tira LED del maletero delantero. Publicado 30/11.
-2. `videos/short_pantalla_mate_3d.mp4` — protector mate LANTU 15,4″ (B0DSFDM7DH) y 16″ (B0H45CMGCG). Hecho 30/11; **pendiente del visto bueno de Vic**, sin publicar ni programar.
+2. `videos/short_pantalla_mate_3d.mp4` — protector mate LANTU 15,4″ (B0DSFDM7DH) y 16″ (B0H45CMGCG). Aprobado 30/11; programado 1/12 19:00. Código: commit `956d7e6`.
+3. `videos/short_bulos_electrico_3d.mp4` — «Los bulos del cuñado» (batería, incendios, emisiones; fuentes en `videos/guion_ep3_bulos.md`). **Sin producto por decisión de Vic** (excepción a «Producto y avisos»: tarjeta final con fuentes, sin precio ni «promoción de pago»). Hecho 30/11; pendiente del visto bueno.
+
+Ritmo (Vic, 30/11): un episodio al día; cada uno se manda para aprobar antes de programarlo.
+Si `voz.py` corta mal una frase (letras/s muy dispares), fijar los cortes en `<build>/gemini/cortes.json`; comprobar con el reconocedor es-ES de Windows.
 
 Revisión: mirar fotos, corregir, volver a renderizar hasta que no haya fallos (encuadres, caras tapadas, objetos fuera de las manos, zonas quemadas u oscuras, suelo que se cuela). Control: 1080×1920, 30 fps, −15 a −14 LUFS, sin negros ni congelados. Anotar cuántas rondas y qué se corrigió. Para subir por el navegador hace falta copia de menos de 10 MB:
 `ffmpeg -i v.mp4 -c:v libx264 -preset slow -crf 23 -maxrate 1350k -bufsize 2700k -c:a aac -b:a 128k -movflags +faststart v_web.mp4`

@@ -122,10 +122,10 @@ def bocina():
 
 
 def musica(dur, L):
-    """Tres estados: pícara (Am), tensa mientras falla el plan de Ramón, triunfal (C) con el protector."""
+    """Tres estados: pícara (Am), silencio tenso cuando Ramón se calla, triunfal (C) con el truco."""
     m = np.zeros(int(dur * SR))
-    corte = L["raro"]["t0"] + 0.35
-    triunfo = L["paco"]["t0"]
+    corte = L["callado"]["t0"] + 0.35
+    triunfo = L["truco"]["t0"] - 0.1
     picara = [(45, (69, 72, 76)), (41, (65, 69, 72)), (43, (67, 71, 74)), (40, (64, 68, 71))]
     feliz = [(48, (72, 76, 79)), (43, (71, 74, 79)), (45, (72, 76, 81)), (41, (72, 77, 81))]
     t, n = 0.0, 0
@@ -169,43 +169,38 @@ def efectos(dur, L, datos):
         return L[lin]["t0"] + extra
 
     for l in datos["lineas"][1:]:
-        if l["id"] not in ("mapa", "linea", "grita"):
+        if l["id"] not in ("callado", "enlace"):
             poner(s, l["t0"] - 0.16, zumbido(), 0.22)
     poner(s, 0.0, zumbido(0.6), 0.45)
-    poner(s, 1.25, clic(), 0.8)
-    poner(s, 1.27, campana(96, 0.6), 0.28)
-    poner(s, L["risa"]["t0"] + 0.9, risa_comica(), 0.28)
-    poner(s, w("viaje", "salen"), bocina(), 0.30)
-    poner(s, w("viaje", "salen", 0.34), bocina(), 0.30)
-    poner(s, w("viaje", "sol", -0.4), subida(0.8), 0.22)
-    poner(s, w("viaje", "espejo"), campana(100, 0.8), 0.30)
+    for k in range(3):
+        poner(s, w("gancho", "tres", -0.1 + 0.28 * k), pop(), 0.5)
+    poner(s, w("datos", "datos"), campana(91, 0.8), 0.30)
+    poner(s, w("bateria", "basura", -0.3), zumbido(0.45), 0.45)
+    poner(s, w("bateria", "basura", 0.2), golpe(0.6), 0.55)
+    for lin in ("garantia", "fuego", "barras"):
+        d = -0.05 if lin == "garantia" else 0.0
+        poner(s, L[lin]["t0"] + d + 0.15, golpe(0.45), 0.55)
+        poner(s, L[lin]["t0"] + d + 0.15, clic(), 0.6)
+    poner(s, w("garantia", "ocho"), campana(88, 0.9), 0.28)
+    for k in range(7):
+        poner(s, w("garantia", "ochenta", -0.35) + k * 0.11, pop(), 0.16)
+    poner(s, L["arden"]["t0"] - 0.1, subida(0.4), 0.35)
+    poner(s, L["arden"]["t0"], golpe(0.8), 0.55)
     for k in range(8):
-        poner(s, w("huellas", "huellas", -0.05) + k * 0.1, pop(), 0.28)
-    poner(s, w("huellas", "desaparecido"), disco_rayado(), 0.25)
-    poner(s, w("plan", "plan", -0.1), golpe(0.5), 0.35)
-    poner(s, w("plan", "caja", 0.4), golpe(0.7), 0.60)
-    poner(s, w("apuesta", "comida"), pop(), 0.45)
-    poner(s, w("apuesta", "gana"), zumbido(0.9), 0.40)
-    poner(s, w("apuesta", "pueblo"), bocina(), 0.28)
-    poner(s, L["raro"]["t0"] + 0.35, disco_rayado(), 0.30)
-    poner(s, w("falla", "sombra"), campana(86, 0.7), 0.25)
-    poner(s, w("falla", "que", -0.05), golpe(0.9), 0.55)
-    poner(s, L["grita"]["t0"] - 0.1, golpe(0.5), 0.35)
-    poner(s, w("ovejas", "salta"), zumbido(0.7), 0.50)
-    poner(s, w("ovejas", "desvío"), bocina(), 0.30)
-    for k, (d, base, v) in enumerate([(0.0, 330, 0.45), (0.45, 420, 0.32), (0.95, 280, 0.34), (1.3, 370, 0.22)]):
-        poner(s, w("ovejas", "aparece", d), balido(0.5, base), v)
-    poner(s, L["paco"]["t0"] + 0.7, clic(), 0.8)
-    poner(s, w("paco", "mate"), subida(0.9), 0.28)
-    poner(s, w("paco", "apaga", 0.2), campana(84, 1.4), 0.40)
-    poner(s, w("mapa", "desvío"), campana(91, 1.0), 0.40)
-    poner(s, w("truco", "devuelve"), subida(0.7), 0.22)
-    poner(s, w("truco", "espejo"), golpe(0.5), 0.30)
-    for k in range(10):
-        poner(s, w("linea", "reparte") + k * 0.09, pop(), 0.18)
-    poner(s, w("linea", "casi"), campana(88, 1.0), 0.30)
-    poner(s, w("comida", "pag"), clic(), 0.5)
-    poner(s, w("comida", "pag", 0.07), campana(79, 0.5), 0.3)
+        poner(s, w("fuego", "ocho", -0.2) + k * 0.08, pop(), 0.22)
+    poner(s, L["cartucho"]["t0"], subida(1.1), 0.25)
+    poner(s, L["humo"]["t0"], zumbido(1.2), 0.40)
+    poner(s, w("barras", "setenta", -0.3), subida(0.8), 0.22)
+    poner(s, w("barras", "setenta", 0.6), campana(88, 1.0), 0.30)
+    poner(s, L["callado"]["t0"] + 0.35, disco_rayado(), 0.30)
+    for ini in (L["callado"]["t1"] + 0.05, L["callado"]["t1"] + 0.5):
+        for k in range(5):
+            poner(s, ini + k * 0.045, campana(108, 0.05), 0.30)
+    poner(s, L["truco"]["t0"], campana(84, 1.0), 0.30)
+    poner(s, w("truco", "conduciendo", -1.5), subida(1.2), 0.20)
+    poner(s, w("truco", "conduciendo", 0.1), campana(91, 1.2), 0.35)
+    poner(s, w("postre", "pag"), clic(), 0.5)
+    poner(s, w("postre", "pag", 0.07), campana(79, 0.5), 0.3)
     poner(s, L["enlace"]["t1"] + 0.15, pop(), 0.5)
     poner(s, datos["final"], golpe(0.7), 0.45)
     poner(s, datos["final"] + 0.25, campana(84, 1.6), 0.35)

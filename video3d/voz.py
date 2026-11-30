@@ -15,25 +15,21 @@ RITMO = 1.12  # leve aceleración sin cambiar el tono
 
 # (escena, voz, texto dicho, pausa posterior en s)
 GUION = [
-    ("gancho", "narra", "Pegó un cristal encima de otro cristal... para ver mejor.", 0.15),
-    ("risa", "narra", "Y su cuñado casi se atraganta.", 0.35),
-    ("viaje", "narra", "Verás: salen de viaje, el sol entra de lado, y la pantalla de Paco parece un espejo.", 0.20),
-    ("huellas", "narra", "Reflejos, huellas... y el mapa, desaparecido.", 0.30),
-    ("plan", "narra", "Su cuñado Ramón tiene un plan mejor: tapar la pantalla con una caja gigante.", 0.20),
-    ("burla", "ramon", "¿Un cristalito? ¡Aquí hace falta sombra, chaval!", 0.25),
-    ("apuesta", "narra", "Se apuestan la comida. Gana el que llegue antes al pueblo.", 0.30),
-    ("raro", "narra", "Entonces pasa algo rarísimo.", 0.45),
-    ("falla", "narra", "La caja de Ramón da una sombra perfecta. Tan perfecta, que no ve ni la pantalla.", 0.15),
-    ("grita", "ramon", "¡No veo ni la salida!", 0.25),
-    ("ovejas", "narra", "Se salta el desvío. Y aparece rodeado de ovejas.", 0.50),
-    ("paco", "narra", "Paco pone su protector mate, y el espejo se apaga.", 0.20),
-    ("mapa", "paco", "¡Anda, mi desvío!", 0.30),
-    ("truco", "narra", "El truco: un cristal liso devuelve la luz toda junta, como un espejo.", 0.15),
-    ("linea", "narra", "El mate la reparte en mil direcciones, y el reflejo casi no molesta.", 0.35),
-    ("comida", "narra", "Ramón pagó la comida. Y en el postre preguntó, bajito:", 0.25),
+    ("gancho", "narra", "Su cuñado soltó tres bulos antes de que se hicieran las chuletas.", 0.15),
+    ("datos", "narra", "Pero Paco venía con datos.", 0.30),
+    ("bateria", "ramon", "¡Esa batería, a los tres años, a la basura!", 0.20),
+    ("garantia", "paco", "Tiene ocho años de garantía. Y en los de gran autonomía, a los trescientos veinte mil kilómetros queda de media un ochenta y cinco por ciento.", 0.30),
+    ("arden", "ramon", "¡Pero si arden como cerillas!", 0.20),
+    ("fuego", "paco", "Según Tesla, en Estados Unidos arden unas ocho veces menos que la media.", 0.30),
+    ("cartucho", "narra", "Ramón saca su último cartucho.", 0.20),
+    ("humo", "ramon", "¡Y contaminan más que uno de gasolina!", 0.20),
+    ("barras", "paco", "Contando la batería, en Europa un eléctrico emite un setenta y tres por ciento menos.", 0.35),
+    ("callado", "narra", "Entonces pasa algo rarísimo: Ramón se queda callado.", 1.00),
+    ("truco", "narra", "El truco: fabricar la batería contamina más al principio, pero se compensa conduciendo.", 0.35),
+    ("postre", "narra", "Ramón pagó las chuletas. Y en el postre preguntó, bajito:", 0.25),
     ("enlace", "ramon", "Oye... ¿me pasas el enlace?", 0.45),
 ]
-FINAL = 3.2  # tarjeta de cierre
+FINAL = 4.2  # tarjeta de cierre
 
 
 def leer(ff, ruta):
@@ -143,10 +139,13 @@ def main(build):
     (build / "web").mkdir(parents=True, exist_ok=True)
     ff = imageio_ffmpeg.get_ffmpeg_exe()
     cola = {}
+    # cortes a mano (si el reparto automático falla): gemini/cortes.json -> {"ramon": [[ini, fin], ...]}
+    fijos = build / "gemini" / "cortes.json"
+    fijos = json.loads(fijos.read_text(encoding="utf-8")) if fijos.exists() else {}
     for quien in ("narra", "ramon", "paco"):
         m = leer(ff, build / "gemini" / (quien + ".wav"))
         textos = [g[2] for g in GUION if g[1] == quien]
-        cola[quien] = [m[int(max(0, a - 0.03) * SR):int((b + 0.10) * SR)] for a, b in trocear(m, textos)]
+        cola[quien] = [m[int(max(0, a - 0.03) * SR):int((b + 0.10) * SR)] for a, b in fijos.get(quien) or trocear(m, textos)]
     t, lineas = 0.12, []
     for n, (escena, quien, texto, pausa) in enumerate(GUION):
         x = cola[quien].pop(0)

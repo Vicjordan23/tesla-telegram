@@ -1,4 +1,4 @@
-# Episodio 3 · Los bulos del cuñado (guion pendiente de visto bueno)
+# Episodio 3 · Los bulos del cuñado (guion aprobado; vídeo pendiente de visto bueno)
 
 Escenario: barbacoa en el jardín, con el Tesla rojo de Paco detrás. Cada bulo cae como un sello rojo «BULO» sobre la frase de Ramón. Unas 150 palabras, 55–60 s.
 
