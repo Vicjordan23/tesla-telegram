@@ -9,7 +9,7 @@ Biblia de la serie. Todo vídeo nuevo la sigue. El episodio 1 (`videos/short_fru
 | Aspecto | cuerpo verde azulado, gorra amarilla, delgado | cuerpo naranja, gorra oscura, bigote, más ancho |
 | Coche | rojo `D.coche(0xd6303f)` | azul `D.coche(0x2f62c9)` |
 | Carácter | tranquilo, curioso, acierta con la idea pequeña y lista | fanfarrón, va a lo grande, se burla, pierde |
-| Voz (`voz.py`) | `es-ES-AlvaroNeural` +18 %, +24 Hz | PENDIENTE de elegir (muestras A–E en `videos/voces_ramon/`; la voz grave de Álvaro no gustó) |
+| Voz (`voz.py`) | `es-ES-AlvaroNeural` +18 %, +24 Hz | `es-MX-JorgeNeural` +12 %, −12 Hz (voz E, elegida por Vic el 30/11/2026; acento mexicano) |
 
 Narrador: `es-ES-AlvaroNeural` +22 %, +2 Hz. Personajes secundarios nuevos: permitidos, sin sustituir a estos dos.
 

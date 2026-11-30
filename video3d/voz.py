@@ -10,7 +10,7 @@ import edge_tts
 import imageio_ffmpeg
 
 NARRA = ("es-ES-AlvaroNeural", "+22%", "+2Hz")
-RAMON = ("es-ES-AlvaroNeural", "+16%", "-22Hz")
+RAMON = ("es-MX-JorgeNeural", "+12%", "-12Hz")  # voz E, elegida por Vic el 30/11/2026
 PACO = ("es-ES-AlvaroNeural", "+18%", "+24Hz")
 
 # (escena, voz, texto dicho, pausa posterior en s)
