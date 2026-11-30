@@ -2066,5 +2066,21 @@
   "modelos": "Model Y Juniper",
   "pausado": false,
   "auto": true
+ },
+ {
+  "asin": "B0DSFDM7DH",
+  "emoji": "🖥️",
+  "titulo": "LANTU Protector de pantalla mate 15,4\" para Model 3 2024-2026 y Model Y 2025",
+  "descripcion": "Cristal templado mate antirreflejos 9H con kit de instalación para la pantalla central de 15,4″. Mira la medida de la tuya; compatibilidad según el vendedor.",
+  "modelos": "Model 3 2024-2026 y Model Y Juniper 2025",
+  "pausado": false
+ },
+ {
+  "asin": "B0H45CMGCG",
+  "emoji": "🖥️",
+  "titulo": "LANTU Protector de pantalla mate 16\" para Model 3 2027 y Model Y 2026-2027",
+  "descripcion": "Cristal templado mate antirreflejos 9H con kit de instalación para la pantalla central de 16″. Mira la medida de la tuya; compatibilidad según el vendedor.",
+  "modelos": "Model 3 2027 y Model Y 2026-2027",
+  "pausado": false
  }
 ]
