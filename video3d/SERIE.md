@@ -9,9 +9,18 @@ Biblia de la serie. Todo vídeo nuevo la sigue. El episodio 1 (`videos/short_fru
 | Aspecto | cuerpo verde azulado, gorra amarilla, delgado | cuerpo naranja, gorra oscura, bigote, más ancho |
 | Coche | rojo `D.coche(0xd6303f)` | azul `D.coche(0x2f62c9)` |
 | Carácter | tranquilo, curioso, acierta con la idea pequeña y lista | fanfarrón, va a lo grande, se burla, pierde |
-| Voz (`voz.py`) | `es-ES-AlvaroNeural` +18 %, +24 Hz | `es-MX-JorgeNeural` +12 %, −12 Hz (voz E, elegida por Vic el 30/11/2026; acento mexicano) |
+| Voz (Gemini TTS) | **Elio** | **Arlo** |
 
-Narrador: `es-ES-AlvaroNeural` +22 %, +2 Hz. Personajes secundarios nuevos: permitidos, sin sustituir a estos dos.
+## Voces fijas (desde el episodio 2; Vic, 30/11/2026: naturales, castellano de España, nunca latino)
+Google AI Studio (`aistudio.google.com/generate-speech`), modelo `Gemini 3.8 Flash TTS`, gratis. Usar SIEMPRE la misma voz y copiar el «Style» tal cual:
+
+| Quién | Voz | Style |
+|---|---|---|
+| Narrador | Daro | Español de España, acento castellano, nunca latino. Narrador de cuentos cómico: natural, ágil, con intriga y ritmo de vídeo corto. |
+| Ramón | Arlo | Español de España, acento castellano de Madrid, nunca latino. Cuñado fanfarrón de 45 años: voz grave, socarrona, natural y coloquial. |
+| Paco | Elio | Español de España, acento castellano, nunca latino. Hombre de 35 años tranquilo y curioso: voz cercana, natural, con una sonrisa. |
+
+El episodio 1 usó voces edge-tts (anuladas). No usar voces latinas ni alterar el tono. Personajes secundarios nuevos: permitidos, sin sustituir a estos dos.
 
 ## Estilo propio
 - Mundo 3D de dibujos hecho solo con código (three.js), cabezas redondas, caras muy expresivas, cámaras dramáticas.
@@ -43,10 +52,12 @@ Cambian la situación, el escenario y el producto (ideas: garaje, lavado, campin
 - Textos por red en `videos/<nombre>.txt` con el tag de cada canal (copiar el formato de `videos/short_frunk_luz_3d.txt`).
 
 ## Cómo se produce
-Carpeta de trabajo fuera de Drive: `%USERPROFILE%\proyectos\video3d_build` (`npm i three puppeteer-core` si falta; Python con `edge-tts`, `imageio-ffmpeg`, `numpy`, `Pillow`; Chrome instalado).
+Carpeta de trabajo fuera de Drive, una por episodio: `%USERPROFILE%\proyectos\video3d_build_epN` (`npm i three puppeteer-core` si falta; Python con `imageio-ffmpeg`, `numpy`, `Pillow`; Chrome instalado).
+
+Voces: en AI Studio generar una toma por personaje (todas sus frases seguidas, separadas por `<long pause>`), descargar el WAV y guardarlo como `<build>/gemini/{narra,ramon,paco}.wav`. `voz.py` trocea por silencios (revisar que las letras/s que imprime sean parejas, 10–20), acelera un 12 % sin cambiar el tono y estima el tiempo de cada palabra. Si el volumen final queda por debajo de −15 LUFS: `-c:v copy -af "volume=1.4dB,alimiter=limit=0.84:level=false"`.
 
 ```
-py voz.py <build>                          # guion y voces -> web/timeline.json
+py voz.py <build>                          # trocea las voces -> web/timeline.json
 py musica.py <build>                       # música y efectos -> audio.wav
 node render.js <build> --fotos planos      # fotos de cada plano; hoja.py hace la hoja
 py hoja.py <build>
@@ -55,7 +66,12 @@ py revisar.py <build>                      # control técnico + hojas a 1 foto/s
 ```
 
 Piezas reutilizables: `personaje.js` (muñecos, poses, caras), `decorado.js` (coches, calle, ferretería, restaurante, laboratorio, objetos), `marca.js`, `render.js`, `hoja.py`, `revisar.py`.
+`decorado2.js` (episodio 2: habitáculo con pantalla dibujable, carretera, ovejas, caja, demostración de reflejos).
 Propias de cada episodio (se reescriben): `escena.js` (planos), `GUION` de `voz.py`, `musica.py` (efectos sincronizados con las palabras). El episodio 1 tal como se publicó está en el repo `tesla-telegram`, commit `7bf2ba3`; si se reescriben, queda recuperable en el historial.
+
+## Episodios
+1. `videos/short_frunk_luz_3d.mp4` — tira LED del maletero delantero. Publicado 30/11.
+2. `videos/short_pantalla_mate_3d.mp4` — protector mate LANTU 15,4″ (B0DSFDM7DH) y 16″ (B0H45CMGCG). Hecho 30/11; **pendiente del visto bueno de Vic**, sin publicar ni programar.
 
 Revisión: mirar fotos, corregir, volver a renderizar hasta que no haya fallos (encuadres, caras tapadas, objetos fuera de las manos, zonas quemadas u oscuras, suelo que se cuela). Control: 1080×1920, 30 fps, −15 a −14 LUFS, sin negros ni congelados. Anotar cuántas rondas y qué se corrigió. Para subir por el navegador hace falta copia de menos de 10 MB:
 `ffmpeg -i v.mp4 -c:v libx264 -preset slow -crf 23 -maxrate 1350k -bufsize 2700k -c:a aac -b:a 128k -movflags +faststart v_web.mp4`

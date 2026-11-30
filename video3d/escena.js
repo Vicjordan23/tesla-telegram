@@ -7,6 +7,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Muneco, toon } from './personaje.js';
 import { marca } from './marca.js';
 import * as D from './decorado.js';
+import * as E from './decorado2.js';
 
 const W = 1080, H = 1920;
 const datos = await (await fetch('timeline.json')).json();
@@ -79,80 +80,90 @@ escena.add(relleno);
 
 // ---------- escenarios ----------
 const calle = D.calle();
-const tienda = D.ferreteria();
-tienda.position.set(80, 0, 0);
 const cena = D.restaurante();
 cena.g.position.set(-80, 0, 0);
-const lab = D.laboratorio();
-lab.g.position.set(0, 0, 80);
-escena.add(calle.g, tienda, cena.g, lab.g);
+const cab = E.cabina();
+const carre = E.carretera();
+const prado = E.prado();
+const demo = E.demo();
+escena.add(calle.g, cena.g, cab.g, carre.g, prado.g, demo.g);
 
-const XR = -9;
 const cocheP = D.coche(0xd6303f), cocheR = D.coche(0x2f62c9);
-cocheR.g.position.x = XR;
 escena.add(cocheP.g, cocheR.g);
-const tira = D.tira();
-cocheP.g.add(tira.m);
-
 const paco = new Muneco({ cuerpo: 0x1fb6a6, gorro: 0xffc43d });
 const ramon = new Muneco({ cuerpo: 0xf47b20, gorro: 0x33384a, bigote: true, ancho: 1.22 });
 escena.add(paco.g, ramon.g);
-const lint = D.linterna();
-escena.add(lint.g);
-const llavero = D.llaves();
-escena.add(llavero);
-const bolsasR = [], bolsasP = [];
-for (const [lista, c] of [[bolsasP, cocheP], [bolsasR, cocheR]]) {
-  for (const [x, z, w, h, d, col] of [[-0.55, 0.12, 0.55, 0.6, 0.42, 0xc98a4b], [0.2, -0.22, 0.46, 0.72, 0.4, 0x6a9c4f], [0.6, 0.3, 0.4, 0.45, 0.36, 0x8b5fbf]]) {
-    const b = D.bolsa(w, h, d, col);
-    b.position.set(x, 0.47, z);
-    c.g.add(b);
-    lista.push(b);
-  }
+const prot = E.cristal();
+const bulto = E.cajaGigante();
+escena.add(prot, bulto);
+const astro = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 20), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.3, 1.6, 0.55) }));
+const haz = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.35, 1.0, 1, 32, 1, true),
+  new THREE.MeshBasicMaterial({ color: 0xffdf90, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
+);
+escena.add(astro, haz);
+
+function ver(...cosas) {
+  for (const o of [calle.g, cena.g, cab.g, carre.g, prado.g, demo.g, cocheP.g, cocheR.g]) o.visible = false;
+  for (const o of cosas) o.visible = true;
 }
-const rollo = new THREE.Group();
-for (let i = 0; i < 3; i++) {
-  const aro = new THREE.Mesh(new THREE.TorusGeometry(0.2 - i * 0.045, 0.018, 8, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.98, 0.93, 0.8) }));
-  rollo.add(aro);
+function calleCon() {
+  ambiente(0.15);
+  ver(calle.g, cocheP.g, cocheR.g);
+  cocheP.g.position.set(0, 0, 0);
+  cocheR.g.position.set(-9, 0, 0);
 }
-escena.add(rollo);
-// goma que se levanta en el gancho
-const gomaSuelta = new THREE.Mesh(new THREE.BufferGeometry(), toon(0x3d4352, { emissive: 0x11131a }));
-gomaSuelta.castShadow = true;
-cocheP.g.add(gomaSuelta);
-const puntoGoma = new THREE.Vector3();
-function levantaGoma(a) {
-  const pts = [];
-  for (let i = 0; i <= 60; i++) {
-    const u = 0.30 + (i / 60) * 0.26;
-    const p = D.curvaHueco(2.4, 1.65, 0.53, 1.19).getPointAt(u % 1);
-    const k = Math.sin((i / 60) * Math.PI) ** 2 * a;
-    p.y += k * 0.72;
-    if (i === 30) puntoGoma.copy(p);
-    pts.push(p);
-  }
-  gomaSuelta.geometry.dispose();
-  gomaSuelta.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, 0.09, 12);
+// habitáculo: vista 'atras' (se ve la pantalla) o 'delante' (se ven las caras)
+function dentro(vista, n = 0.12) {
+  ambiente(n);
+  ver(cab.g);
+  cab.frente.visible = vista === 'atras';
+  cab.fondo.visible = vista !== 'atras';
+  hemi.intensity = 1.25 - n * 0.7;
+  sol.position.set(-7, 8, vista === 'atras' ? 6 : -8);
+  sol.target.position.set(0, 1, 0);
+  sol.intensity = 1.7 - n * 1.1;
 }
-const ojosCueva = new THREE.Group();
-for (const x of [-0.22, 0.22]) {
-  const o = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.85, 0.92, 0.55) }));
-  const p = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), new THREE.MeshBasicMaterial({ color: 0x000000 }));
-  p.position.set(0, 0.06, 0.075);
-  o.add(p);
-  o.position.x = x;
-  ojosCueva.add(o);
+function ruta(n, d) {
+  ambiente(n);
+  ver(carre.g, cocheP.g, cocheR.g);
+  carre.mueve(d);
+  carre.desvio.visible = false;
+  sol.target.position.set(0, 0, 0);
 }
-escena.add(ojosCueva);
-// resto de la goma mientras un tramo está levantado
-const gomaResto = (() => {
-  const base = D.curvaHueco(2.4, 1.65, 0.53, 1.19);
-  const pts = [];
-  for (let i = 0; i <= 150; i++) pts.push(base.getPointAt((0.56 + (i / 150) * 0.74) % 1));
-  const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 200, 0.055, 10), cocheP.goma.material);
-  cocheP.g.add(m);
-  return m;
-})();
+// conductor sentado
+function sienta(m, x, ry, z = 0.35) {
+  pon(m, x, -0.42, z, ry);
+}
+// punto del mundo en coordenadas del muñeco (para llevar la mano hasta un objeto)
+function local(m, p) {
+  m.g.updateMatrixWorld(true);
+  return m.g.worldToLocal(new THREE.Vector3(...p)).toArray();
+}
+function ponProtector(x, y, z, esc = 1, rx = 0, ry = 0, rz = 0) {
+  prot.visible = true;
+  prot.position.set(x, y, z);
+  prot.scale.setScalar(esc);
+  prot.rotation.set(rx, ry, rz);
+}
+function ponCaja(x, y, z, esc = 1, rz = 0) {
+  bulto.visible = true;
+  bulto.position.set(x, y, z);
+  bulto.scale.setScalar(esc);
+  bulto.rotation.set(0, 0, rz);
+}
+function ponSol(de, a, fuerza) {
+  astro.visible = haz.visible = fuerza > 0.01;
+  astro.position.set(...de);
+  astro.scale.setScalar(0.4 + 0.6 * fuerza);
+  const p = new THREE.Vector3(...de), q = new THREE.Vector3(...a);
+  const d = q.clone().sub(p);
+  haz.position.copy(p).addScaledVector(d, 0.5);
+  haz.scale.set(1, d.length(), 1);
+  haz.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize().negate());
+  haz.material.opacity = 0.2 * fuerza;
+}
+const PY = E.PANT.y, PZ = E.PANT.z;
 
 // ---------- utilidades ----------
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -207,7 +218,6 @@ function ambiente(n) {
   for (const nube of calle.nubes.children) for (const b of nube.children) b.material.color.copy(C(0xfff3e6)).lerp(C(0x1b2749), n);
 }
 function interior(color, fondo, x, z = 0, fuerza = 1.5) {
-  calle.g.visible = cocheP.g.visible = cocheR.g.visible = false;
   cieloU.arriba.value.set(fondo);
   cieloU.abajo.value.set(fondo);
   hemi.color.set(color);
@@ -219,36 +229,6 @@ function interior(color, fondo, x, z = 0, fuerza = 1.5) {
   sol.target.position.set(x, 0, z);
   estrellas.material.opacity = 0;
   luna.visible = false;
-}
-
-function luzTira(frac, v = 1) {
-  tira.pon(frac, v);
-  anillo.forEach((s, i) => {
-    const u = (i + 0.5) / 8;
-    const p = tira.curva.getPointAt(u);
-    s.position.set(p.x * 0.97, 1.075, p.z * 0.97);
-    s.target.position.set(-p.x * 0.55, 0.35, -p.z * 0.55);
-    s.angle = 1.35;
-    s.penumbra = 0.8;
-    s.distance = 4.2;
-    s.color.set(0xfff0d8);
-    s.intensity = u <= frac ? 0.62 * v : 0;
-  });
-}
-// linterna en `p` apuntando a `h`; v = potencia
-function usaLinterna(p, h, v, haz = true) {
-  lint.g.visible = true;
-  lint.g.position.set(...p);
-  lint.g.lookAt(...h);
-  lint.enciende(v, haz);
-  const dir = new THREE.Vector3(...h).sub(new THREE.Vector3(...p)).normalize();
-  focoR.position.set(...p).addScaledVector(dir, 0.55);
-  focoR.target.position.set(...h);
-  focoR.angle = 0.55;
-  focoR.penumbra = 0.15;
-  focoR.distance = 9;
-  focoR.color.set(0xfff6d5);
-  focoR.intensity = 6.5 * v;
 }
 
 // ---------- rótulos 2D ----------
@@ -296,125 +276,138 @@ function subtitulo(t) {
 // ---------- planos ----------
 const PLANOS = [];
 const plano = (a, fn) => PLANOS.push({ a, fn });
+const rotulo = (t, desde, txt, y, tam, color) => { if (t > desde) texto(txt, W / 2, y, tam, color, salta((t - desde) / 0.3)); };
 
-// 1 · gancho: la goma se levanta y sale luz
-plano(0, (t, k) => {
-  ambiente(0.75);
-  hemi.intensity = 0.8;
-  relleno.position.set(1.4, 2.6, 2.6);
-  relleno.color.set(0xffd9b0);
-  relleno.intensity = 1.5;
-  cocheP.abre(1);
-  const sube = 0.5 + 0.5 * ease(t / 0.55);
-  levantaGoma(sube);
-  cocheP.goma.visible = false;
-  gomaSuelta.visible = true;
-  gomaResto.visible = true;
-  luzTira(0.3 + ease((t - 0.35) / 1.4) * 0.7, 0.66);
-  pon(paco, 1.72, 0, 1.05, -1.0);
-  paco.g.updateMatrixWorld(true);
-  const agarre = paco.g.worldToLocal(puntoGoma.clone());
-  paco.pose({ izq: [agarre.x, agarre.y, agarre.z - 0.05], inclina: 0.12 });
+// 1 · gancho: un cristal encima de la pantalla
+const CLAC = 1.25;
+plano(0, (t) => {
+  dentro('atras');
+  cab.pinta({ huellas: 0.35, reflejo: 0.22, t });
+  const e = ease(t / CLAC);
+  const x = mix(0.35, 0, e), y = mix(1.55, PY, e), z = mix(1.5, PZ + 0.035, e);
+  ponProtector(x, y, z, 1, mix(-0.35, 0, e), mix(0.4, 0, e), mix(0.14, 0, e));
+  sienta(paco, -1.25, 0.75, 0.95);
+  paco.pose({ izq: [-0.5, 1.2, 0.35], der: local(paco, [x - 1.17, y - 0.3, z]) });
   paco.cara('chulo');
-  const abre = ease((t - 1.05) / 0.5);
-  const g = puntoGoma.toArray();
-  const macro = [g[0] - 0.7 + t * 0.12, g[1] + 1.1, g[2] + 3.5 - t * 0.25];
-  const lejos = [0.5 + k * 0.2, 4.2, 6.4];
-  mira(v3(macro, lejos, abre), v3([g[0] - 0.12, g[1] - 0.12, g[2]], [0.65, 1.4, 0.2], abre), mix(46, 54, abre));
+  mira(v3([0.9, 2.75, 6.2], [0.0, 2.2, 5.5], ease(t / 2)), [-0.6, 1.75, -0.4], mix(54, 50, ease(t / 2)));
+  extras.push(() => {
+    const d = t - CLAC;
+    if (d < 0 || d > 0.8) return;
+    const [a, b] = proyecta([0, PY, PZ]);
+    if (d < 0.25) { cx.fillStyle = `rgba(220,250,255,${0.55 * (1 - d / 0.25)})`; cx.fillRect(0, 0, W, H); }
+    texto('¡CLAC!', a, b - 470, 120, '#9ff3ff', salta(d / 0.3));
+  });
 });
-// 2 · el cuñado se ríe
+plano(palabra('gancho', 'para') - 0.12, (t, k) => {
+  dentro('delante');
+  sienta(paco, -0.1, Math.PI);
+  paco.pose({ der: [0.55, 2.0, 0.55], izq: [-0.55, 1.15, 0.4], ladea: 0.08 });
+  paco.cara('chulo');
+  cam(k, [0.7, 2.25, -4.4], [0.35, 2.15, -3.5], [-0.1, 1.55, 0.35], undefined, 44, 40);
+  extras.push(() => texto('¿¿PARA VER MEJOR??', W / 2, 390, 82, '#ffe14d', salta(k * 3)));
+});
+// 2 · Ramón se atraganta
 plano(L.risa.t0 - 0.05, (t, k) => {
-  ambiente(0.15);
+  calleCon();
   const s = Math.abs(Math.sin(t * 13));
   pon(ramon, -4.5, s * 0.07, 2.4, 0.1);
   ramon.pose({ izq: [-0.2, 1.3, 0.55], der: [0.9, 1.75 + s * 0.15, 0.7], inclina: -0.12 + s * 0.2, agacha: 0.15 });
   ramon.cara('risa', s);
-  cam(k, [-4.9, 2.4, 6.6], [-4.6, 2.35, 5.2], [-4.45, 2.0, 2.4], undefined, 46, 40);
+  cam(k, [-4.9, 2.4, 6.9], [-4.6, 2.35, 5.6], [-4.45, 2.0, 2.4], undefined, 46, 40);
   extras.push(() => {
     texto('JA', 215, 520 - s * 30, 110, '#ffe14d', salta(k * 3));
     texto('JA JA', 820, 720 + s * 26, 96, '#ffe14d', salta(k * 3 - 0.8));
   });
 });
-// 3a · Paco estrena coche
-plano(L.cueva.t0 - 0.1, (t, k) => {
-  ambiente(0);
-  const s = Math.abs(Math.sin(t * 7));
-  pon(paco, 2.35, s * 0.5, 1.0, -0.35);
-  paco.pose({ izq: [-0.85, 2.55, 0.1], der: [0.85, 2.55, 0.1] });
-  paco.cara('risa', 0.3);
-  cam(k, [6.8, 2.4, 8.2], [4.0, 3.1, 8.6], [0.6, 1.5, -0.6], [0.7, 1.4, 0], 52, 48);
+// 3a · salen de viaje
+plano(L.viaje.t0 - 0.1, (t, k) => {
+  ruta(0.18, t * 13);
+  cocheP.g.position.set(-2.35, Math.abs(Math.sin(t * 17)) * 0.035, 0.6 - k * 0.3);
+  cocheR.g.position.set(2.35, Math.abs(Math.sin(t * 15 + 1)) * 0.035, -1.6 + k * 1.2);
+  cam(k, [-1.5, 6.4, 15.5], [0.6, 5.2, 13.6], [0, 1.2, -1.6], undefined, 52, 50);
+  extras.push(() => texto('¡DE VIAJE!', W / 2, 430, 120, '#ffe14d', salta(k * 3)));
 });
-// 3b · maletero delantero
-plano(palabra('cueva', 'tiene') - 0.1, (t, k) => {
-  ambiente(0.05);
-  const a = salta((t - palabra('cueva', 'maletero') + 0.1) / 0.55);
-  cocheP.abre(a);
-  pon(paco, 2.25, 0, 0.8, -0.7);
-  paco.pose({ izq: [-0.7, 1.9, 0.45], der: [0.4, 1.0, 0.2] });
-  paco.cara('chulo');
-  cam(k, [1.2, 3.0, 8.8], [0.2, 4.6, 5.4], [0.8, 1.35, 0], [0.05, 0.95, 0], 52, 48);
+// 3b · el sol entra de lado
+plano(palabra('viaje', 'el') - 0.1, (t, k) => {
+  dentro('atras');
+  const s = ease((t - palabra('viaje', 'sol') + 0.15) / 0.7);
+  cab.pinta({ reflejo: s * 0.55, huellas: 0.25, t });
+  ponSol([-2.3, 3.75, -3.2], [0.1, 1.75, -0.6], s);
+  sienta(paco, -1.4, 0.8, 0.75);
+  paco.pose({ der: [0.5, 1.75, 0.75], izq: [-0.5, 1.1, 0.4] });
+  paco.cara(s > 0.6 ? 'duda' : 'feliz');
+  cam(k, [0.7, 2.9, 7.0], [0.2, 2.6, 6.2], [-0.55, 2.2, -0.8], [-0.5, 2.05, -0.8], 54, 52);
 });
-// 3c · la cueva
-plano(palabra('cueva', 'pero') - 0.05, (t, k) => {
-  const n = ease(k * 2.2);
-  ambiente(n);
-  hemi.intensity *= 1 - 0.6 * n;
-  cocheP.abre(1);
-  ojosCueva.visible = t > palabra('cueva', 'cueva') - 0.1;
-  ojosCueva.position.set(-0.1, 1.0, 0.05);
-  ojosCueva.scale.set(1, Math.sin(t * 9) > 0.92 ? 0.1 : 1, 1);
-  pon(paco, 0.1, 0, -0.1, 0);
-  paco.g.visible = false;
-  cam(k, [0, 4.8, 4.6], [0, 2.9, 1.9], [0, 0.8, -0.1], [0, 0.6, -0.35], 48, 44);
+// 3c · la pantalla, un espejo
+plano(palabra('viaje', 'pantalla') - 0.12, (t, k) => {
+  dentro('atras');
+  const s = ease((t - palabra('viaje', 'parece') + 0.35) / 0.65);
+  cab.pinta({ reflejo: 0.4 + 0.6 * s, huellas: 0.25, t });
+  ponSol([-2.2, 3.6, -3.0], [0.1, 1.75, -0.6], 0.8);
+  cam(k, [0.55, 2.35, 4.9], [0.05, 1.95, 4.2], [0, 1.85, PZ], [0, 1.8, PZ], 48, 45);
+  extras.push(() => rotulo(t, palabra('viaje', 'espejo') - 0.08, '¡UN ESPEJO!', 440, 110, '#ffe14d'));
 });
-// 4a · ferretería
-plano(L.foco.t0 - 0.1, (t, k) => {
-  interior(0xfff1dc, '#2f6f8f', 80);
-  const paso = t * 9;
-  const x = 80 + mix(-1.3, 0, ease(k * 1.6));
-  pon(ramon, x, 0, 0, mix(0.8, 0, ease(k * 1.4)));
-  ramon.pose({ izq: [-0.65, 1.0, 0.1], der: [0.9, 1.15, 0.4], paso: k < 0.7 ? paso : 0 });
-  ramon.cara('chulo');
-  const p1 = suma(mano(ramon, 1), [0.05, 0.05, 0.2]);
-  usaLinterna(p1, suma(p1, [1.6, 0.1, 2.4]), 0.1, false);
-  cam(k, [81.6, 1.4, 7.4], [80.7, 1.15, 6.4], [79.9, 2.0, 0], [80.35, 2.0, 0], 52, 50);
-});
-// 4b · el foco, plano heroico
-plano(palabra('foco', 'foco') - 0.12, (t, k) => {
-  interior(0xfff1dc, '#2f6f8f', 80, 0, 1.0);
-  pon(ramon, 80, 0, 0, 0);
-  ramon.pose({ izq: [-0.8, 1.25, 0.3], der: [0.95, 2.75, 0.35], inclina: -0.08 });
-  ramon.cara('risa', 0.2);
-  const v = t > palabra('foco', 'foco') + 0.1 ? 0.3 + 0.08 * Math.sin(t * 20) : 0.03;
-  const p2 = suma(mano(ramon, 1), [0.02, 0.2, 0.1]);
-  usaLinterna(p2, suma(p2, [1.1, 1.6, 3.4]), v, true);
-  cam(k, [81.4, 0.9, 5.8], [80.9, 1.1, 5.0], [80.25, 2.2, 0], [80.3, 2.35, 0], 54, 50);
-});
-// 5 · burla
-plano(L.burla.t0 - 0.1, (t, k) => {
-  ambiente(0.15);
-  cocheP.abre(1);
-  const h = habla(ramon, t);
-  pon(ramon, -3.6, 0, 2.2, 0.55);
-  ramon.pose({ izq: [-1.0, 1.75, 0.45], der: [1.15, 1.7, 0.45], inclina: 0.1 + 0.05 * Math.sin(t * 9) });
-  ramon.cara(t > palabra('burla', 'esto') ? 'chulo' : 'risa', h);
-  const p3 = suma(mano(ramon, 0), [-0.05, 0.15, 0.2]);
-  usaLinterna(p3, suma(p3, [-0.6, 2.6, 3.0]), t > palabra('burla', 'alumbra') - 0.1 ? 0.16 : 0.03, false);
-  pon(paco, -2.15, 0, 3.2, -0.5);
-  paco.pose({ izq: [-0.6, 1.5, 0.5], der: [0.1, 1.5, 0.6] });
-  paco.cara('duda');
-  rollo.visible = true;
-  rollo.position.set(...suma(mano(paco, 1), [0, 0.12, 0.12]));
-  tira.pon(0);
+// 4 · reflejos, huellas y sin mapa
+plano(L.huellas.t0 - 0.1, (t, k) => {
+  dentro('atras');
+  const h = ease((t - palabra('huellas', 'huellas') + 0.1) / 0.8);
+  const m = ease((t - palabra('huellas', 'mapa')) / 0.9);
+  cab.pinta({ reflejo: 0.45 + 0.55 * m, huellas: h, t });
+  cam(k, [-0.55, 1.95, 4.3], [0.4, 2.05, 4.1], [0, 1.8, PZ], undefined, 46, 44);
   extras.push(() => {
-    const [x, y] = proyecta(rollo.position.toArray());
-    texto('TIRA LED ▼', clamp(x, 300, W - 300), y - 520, 76, '#ffe14d', salta((t - L.burla.t0) / 0.3));
+    rotulo(t, L.huellas.t0, 'REFLEJOS', 380, 96, '#ffffff');
+    rotulo(t, palabra('huellas', 'huellas'), '+ HUELLAS', 500, 96, '#ffffff');
+    rotulo(t, palabra('huellas', 'desaparecido') - 0.1, '¿Y EL MAPA?', 650, 112, '#ff5252');
   });
-  cam(k, [-2.4, 2.5, 11.4], [-3.0, 2.4, 10.0], [-3.15, 1.9, 2.6], [-3.25, 2.0, 2.6], 50, 48);
 });
-// 6a · apuesta
+// 5a · el plan de Ramón
+plano(L.plan.t0 - 0.1, (t, k) => {
+  calleCon();
+  const e = salta((t - palabra('plan', 'plan') + 0.2) / 0.55);
+  pon(ramon, -4.5, 0, 2.4, 0.05);
+  const y = mix(1.0, 3.45, e);
+  ponCaja(-4.5, y + 0.38, 2.5, 0.85, Math.sin(t * 5) * 0.03);
+  ramon.pose({ izq: [-0.95, y - 0.4, 0.3], der: [0.95, y - 0.4, 0.3], inclina: -0.04 });
+  ramon.cara('chulo');
+  cam(k, [-3.0, 1.2, 12.2], [-4.2, 1.5, 11.0], [-4.5, 2.5, 2.4], [-4.5, 2.7, 2.4], 50, 47);
+});
+// 5b · la caja, a la pantalla
+plano(palabra('plan', 'tapar') - 0.1, (t, k) => {
+  dentro('atras');
+  cab.pinta({ reflejo: 0.9, huellas: 0.8, t });
+  const e = ease((t - palabra('plan', 'caja') + 0.35) / 0.75);
+  const x = mix(0.2, 0, e), y = mix(2.7, PY, e), z = mix(1.9, PZ + 0.42, e);
+  ponCaja(x, y, z, 0.94, mix(-0.25, 0, e));
+  sienta(ramon, 1.9, -1.2, 0.85);
+  ramon.pose({ izq: local(ramon, [x + 1.32, y - 0.45, z]), der: [0.55, 1.4, 0.6] });
+  ramon.cara('chulo');
+  cam(k, [-0.5, 3.0, 7.0], [0.1, 2.7, 6.0], [0.2, 2.0, -0.3], [0.15, 1.9, -0.4], 52, 50);
+  extras.push(() => rotulo(t, palabra('plan', 'gigante') - 0.1, 'PLAN XXL', 420, 120, '#ffe14d'));
+});
+// 6 · burla
+plano(L.burla.t0 - 0.1, (t, k) => {
+  calleCon();
+  const h = habla(ramon, t);
+  const b = ease((t - palabra('burla', 'sombra') + 0.15) / 0.4);
+  pon(ramon, -3.75, 0, 2.0, 0.45);
+  ponCaja(-3.85, 3.75 + b * 0.25, 2.1, 0.6, Math.sin(t * 7) * 0.05);
+  ramon.pose({ izq: [-0.95, 2.75 + b * 0.25, 0.25], der: [0.95, 2.75 + b * 0.25, 0.25], inclina: 0.04 * Math.sin(t * 9) });
+  ramon.cara(t > palabra('burla', 'aquí') ? 'chulo' : 'risa', h);
+  pon(paco, -2.1, 0, 3.4, -0.5);
+  paco.pose({ izq: [-0.55, 1.5, 0.6], der: [0.15, 1.5, 0.75] });
+  paco.cara('duda');
+  paco.g.updateMatrixWorld(true);
+  const c = paco.g.localToWorld(new THREE.Vector3(-0.2, 1.52, 0.8)).toArray();
+  ponProtector(c[0], c[1], c[2], 0.37, 0, -0.5, 0.05);
+  cam(k, [-2.3, 2.5, 11.4], [-2.85, 2.45, 10.2], [-3.0, 2.2, 2.6], [-3.05, 2.3, 2.6], 51, 49);
+  extras.push(() => {
+    const [x, y] = proyecta(c);
+    if (t < palabra('burla', 'aquí')) texto('CRISTALITO ▲', clamp(x, 330, W - 330), y + 260, 74, '#9ff3ff', salta((t - L.burla.t0) / 0.3));
+  });
+});
+// 7a · la apuesta
 plano(L.apuesta.t0 - 0.1, (t, k) => {
-  ambiente(0.3);
+  calleCon();
   const e = ease(k * 2);
   pon(paco, -3.5, 0, 2.2, -0.9);
   pon(ramon, -5.2, 0, 2.2, 0.9);
@@ -422,229 +415,221 @@ plano(L.apuesta.t0 - 0.1, (t, k) => {
   ramon.pose({ der: [0.15, 1.45 + 0.1 * Math.sin(t * 14), 1.0], izq: [-0.7, 1.05, 0], inclina: 0.12 * e });
   paco.cara('chulo');
   ramon.cara('chulo');
-  cam(k, [-4.35, 2.3, 10.8], [-4.35, 2.2, 9.2], [-4.35, 1.85, 2.2], undefined, 48, 46);
+  cam(k, [-4.35, 2.3, 10.8], [-4.35, 2.2, 9.4], [-4.35, 1.85, 2.2], undefined, 48, 46);
   extras.push(() => {
-    if (t > palabra('apuesta', 'cena') - 0.05) texto('🍝 CENA', W / 2, 520, 120, '#ffe14d', salta((t - palabra('apuesta', 'cena')) / 0.3));
-    texto('VS', W / 2, 760, 90, '#ff4d4d', salta(k * 4));
+    rotulo(t, palabra('apuesta', 'comida') - 0.08, '🍲 LA COMIDA', 520, 104, '#ffe14d');
+    texto('VS', W / 2, 740, 90, '#ff4d4d', salta(k * 4));
   });
 });
-// 6b · las llaves
+// 7b · carrera al pueblo
 plano(palabra('apuesta', 'gana') - 0.08, (t, k) => {
-  ambiente(0.4);
-  cocheP.abre(1);
-  const cae = ease((t - palabra('apuesta', 'llaves')) / 0.75);
-  llavero.visible = true;
-  llavero.position.set(mix(0.2, -0.12, cae), mix(1.85, 0.53, cae * cae), mix(0.5, 0.42, cae));
-  llavero.rotation.set(t * 5 * (1 - cae), t * 3 * (1 - cae), 0);
-  llavero.scale.setScalar(1.35);
-  relleno.position.set(0.6, 3, 1.6);
-  relleno.intensity = 1.2;
-  cam(k, [0.5, 4.3, 4.6], [0.1, 4.1, 3.4], [0, 1.0, 0.2], [0, 0.6, 0.2], 46, 46);
+  ruta(0.25, t * 16);
+  cocheP.g.position.set(-2.35, Math.abs(Math.sin(t * 18)) * 0.04, -0.5 + Math.sin(t * 3) * 0.8);
+  cocheR.g.position.set(2.35, Math.abs(Math.sin(t * 16)) * 0.04, -0.5 - Math.sin(t * 3) * 0.8);
+  cam(k, [0.8, 1.5, 15.0], [-0.8, 1.9, 13.6], [0, 0.7, -1], undefined, 56, 54);
+  extras.push(() => rotulo(t, palabra('apuesta', 'pueblo') - 0.2, '🏁 AL PUEBLO', 440, 110, '#ffe14d'));
 });
-// 7a · anochece
-plano(L.noche.t0 - 0.12, (t, k) => {
-  const n = 0.35 + 0.65 * ease(k * 1.15);
-  ambiente(n);
-  pon(paco, -2.7, 0, 3.2, -0.3);
-  pon(ramon, -5.8, 0, 3.2, 0.3);
-  paco.pose({});
-  ramon.pose({ der: [0.6, 1.2, 0.3] });
-  paco.cara('feliz');
-  ramon.cara('chulo');
-  cam(k, [-4.25, 2.2, 13.5], [-4.25, 3.2, 15], [-4.25, 2.4, -2], [-4.25, 4.0, -6], 52, 56);
+// 8 · algo rarísimo
+plano(L.raro.t0 - 0.12, (t, k) => {
+  dentro('delante', 0.55);
+  relleno.position.set(1.2, 2.4, -1.6);
+  relleno.color.set(0xffb070);
+  relleno.intensity = 1.0;
+  sienta(ramon, 0.1, Math.PI);
+  ramon.pose({ izq: [-0.55, 1.45, 0.65], der: [0.55, 1.45, 0.65] });
+  ramon.cara(t > palabra('raro', 'rarísimo') ? 'duda' : 'chulo');
+  cam(k, [-0.5, 2.1, -4.6], [0.1, 1.95, -2.7], [0.1, 1.5, 0.35], [0.1, 1.65, 0.35], 44, 38);
+  extras.push(() => { if (t > palabra('raro', 'rarísimo') - 0.05) texto('❓', 870, 520, 170, '#fff', salta((t - palabra('raro', 'rarísimo') + 0.05) / 0.3)); });
 });
-// 7b · algo raro
-plano(palabra('noche', 'pasa') - 0.1, (t, k) => {
-  ambiente(1);
-  pon(ramon, XR + 2.0, 0, 2.0, 0.15);
-  ramon.pose({ der: [0.35, 1.55, 0.7] });
-  ramon.cara(k < 0.55 ? 'chulo' : 'duda');
-  usaLinterna([XR + 2.35, 1.65, 2.95], [XR + 3, 1.2, 8], 0.04, false);
-  relleno.position.set(XR + 0.4, 2.8, 4);
-  relleno.color.set(0x9db6ff);
-  relleno.intensity = 1.1;
-  cam(k, [XR + 2.1, 2.2, 6.6], [XR + 2.05, 2.25, 4.3], [XR + 2.0, 2.0, 2.0], [XR + 2.0, 2.15, 2.0], 42, 38);
+// 9a · sombra perfecta
+plano(L.falla.t0 - 0.12, (t, k) => {
+  dentro('atras', 0.35);
+  cab.pinta({ reflejo: 0.4, t });
+  ponCaja(0, PY, PZ + 0.42, 0.94);
+  sienta(ramon, 1.45, -0.75, 1.0);
+  ramon.pose({ izq: [-0.7, 1.9, 0.7], der: [0.55, 1.2, 0.5] });
+  ramon.cara('risa', 0.2);
+  cam(k, [-0.4, 2.7, 7.0], [0.2, 2.45, 6.2], [0.4, 1.85, -0.3], undefined, 52, 50);
+  extras.push(() => rotulo(t, palabra('falla', 'sombra') - 0.1, 'SOMBRA PERFECTA ✔', 430, 82, '#7dff9b'));
 });
-// 8a · enciende el foco
-plano(L.sombra.t0 - 0.12, (t, k) => {
-  ambiente(1);
-  cocheR.abre(1);
-  const on = t > palabra('sombra', 'foco') - 0.02 ? 1 : 0;
-  pon(ramon, XR - 2.35, 0, 0.75, 1.25);
-  ramon.pose({ der: [-0.15, 1.75, 0.95], izq: [0.3, 1.55, 0.8], inclina: 0.18 });
-  ramon.cara(on ? 'feliz' : 'chulo');
-  usaLinterna([XR - 1.35, 1.95, 0.55], [XR + 0.25, 0.55, -0.05], on, true);
-  llavero.visible = true;
-  llavero.position.set(XR + 0.72, 0.52, -0.28);
-  cam(k, [XR + 0.2, 3.4, 8.4], [XR - 0.1, 3.8, 7.2], [XR - 1.1, 1.5, 0], [XR - 0.9, 1.35, 0], 54, 52);
-});
-// 8b · sombras desde arriba
-plano(palabra('sombra', 'cada') - 0.1, (t, k) => {
-  ambiente(1);
-  cocheR.abre(1);
-  usaLinterna([XR - 1.95, 1.55, 0.4], [XR + 0.3, 0.55, -0.08], 1, false);
-  hemi.intensity = 0.16;
-  sol.intensity = 0.08;
-  llavero.visible = true;
-  llavero.position.set(XR + 0.72, 0.52, -0.28);
-  cam(k, [XR + 0.15, 4.7, 2.7], [XR + 0.35, 3.8, 1.8], [XR, 0.6, 0], [XR + 0.3, 0.55, -0.1], 48, 44);
-});
-// 8c · primer plano de la sombra
-plano(palabra('sombra', 'justo') - 0.08, (t, k) => {
-  ambiente(1);
-  cocheR.abre(1);
-  usaLinterna([XR - 1.95, 1.55, 0.4], [XR + 0.3, 0.55, -0.08], 1, false);
-  hemi.intensity = 0.2;
-  sol.intensity = 0.08;
-  llavero.visible = true;
-  llavero.position.set(XR + 0.72, 0.52, -0.28);
-  cam(k, [XR + 1.5, 3.0, 1.9], [XR + 1.1, 2.35, 1.0], [XR + 0.65, 0.55, -0.2], [XR + 0.72, 0.52, -0.26], 46, 40);
-  extras.push(() => {
-    const [x, y] = proyecta([XR + 0.72, 0.55, -0.28]);
-    const s = salta((t - palabra('sombra', 'justo')) / 0.35);
-    cx.save();
-    cx.setLineDash([30, 18]);
-    cx.lineDashOffset = -t * 90;
-    cx.lineWidth = 14;
-    cx.strokeStyle = '#ff3b3b';
-    cx.beginPath();
-    cx.arc(x, y, 165 * s, 0, Math.PI * 2);
-    cx.stroke();
-    cx.restore();
-    texto('¿LLAVES?', clamp(x, 300, W - 300), y - 260, 104, '#ff5252', s);
-  });
-});
-// 9a · se asoma
-plano(L.cegado.t0 - 0.1, (t, k) => {
-  ambiente(1);
-  cocheR.abre(1);
+// 9b · tan perfecta…
+plano(palabra('falla', 'tan') - 0.08, (t, k) => {
+  dentro('atras', 0.4 + 0.5 * ease(k));
+  cab.pinta({ t });
   const e = ease(k * 1.3);
-  pon(ramon, XR + 0.15, 0, 1.95, Math.PI);
-  ramon.g.rotation.y = Math.PI - 0.75;
-  ramon.pose({ izq: [-0.75, 1.25, 0.75], der: [0.75, 1.25, 0.75], inclina: 0.25 + 0.45 * e });
+  ponCaja(0, PY, PZ + 0.42, 0.94);
+  sienta(ramon, mix(1.9, 1.15, e), -1.15, mix(0.85, 0.65, e));
+  ramon.pose({ izq: [-0.45, 1.85, 0.8], der: [0.55, 1.3, 0.6], inclina: 0.45 * e });
   ramon.cara('duda');
-  usaLinterna([XR - 1.75, 1.75, 0.45], [XR + 0.1, 0.8, 0.3], 1, true);
-  relleno.position.set(XR, 1.2, 0.3);
-  relleno.intensity = 0.9;
-  cam(k, [XR + 5.0, 2.2, -0.4], [XR + 4.0, 1.85, -0.3], [XR - 0.1, 1.55, 1.0], [XR + 0.1, 1.6, 1.0], 48, 44);
+  cam(k, [-1.6, 2.4, 4.6], [-1.9, 2.2, 3.8], [0.55, 1.7, -0.2], [0.65, 1.65, -0.2], 50, 45);
 });
-// 9b · en toda la cara
-plano(palabra('cegado', 'rebota') - 0.15, (t, k) => {
-  ambiente(1);
-  const golpe = palabra('cegado', 'rebota');
-  const ya = palabra('cegado', 'ya');
-  const atras = ease((t - ya) / 0.7);
-  pon(ramon, XR + 2.2 + atras * 0.5, 0, 2.1, 0.12);
-  ramon.g.rotation.z = Math.sin(t * 11) * 0.09 * atras;
-  ramon.pose({ izq: [-0.25 - atras * 0.8, 2.25 - atras * 0.2, 0.65], der: [0.25 + atras * 0.8, 2.0 + atras * 0.25, 0.65], inclina: -0.22 });
-  ramon.cara(t > golpe ? 'cegado' : 'sorpresa');
-  usaLinterna([XR + 4.2, 1.2, 5.0], [XR + 2.2, 1.9, 2.1], t > golpe ? 0.22 : 0.1, false);
-  lint.g.visible = false;
-  const sigue = XR + 2.25 + atras * 0.45;
-  cam(k, [sigue + 0.1, 3.5, 6.6], [sigue + 0.05, 3.35, 5.6], [sigue, 2.02, 2.1], undefined, 45, 44);
+// 9c · negro total
+function ojosOscuros(t) {
+  cx.fillStyle = '#04050a';
+  cx.fillRect(0, 0, W, H);
+  const abre = Math.sin(t * 7.3) > 0.9 ? 0.12 : 1;
+  const mx = W / 2 + Math.sin(t * 3.2) * 110;
+  for (const k of [-1, 1]) {
+    cx.fillStyle = '#fff';
+    cx.beginPath();
+    cx.ellipse(mx + k * 150, 900, 110, 130 * abre, 0, 0, Math.PI * 2);
+    cx.fill();
+    cx.fillStyle = '#000';
+    cx.beginPath();
+    cx.ellipse(mx + k * 150 + Math.sin(t * 9) * 30, 910, 42, 48 * abre, 0, 0, Math.PI * 2);
+    cx.fill();
+  }
+  cx.fillStyle = '#6b4a30';
+  for (const k of [-1, 1]) {
+    cx.save();
+    cx.translate(mx + k * 90, 1090);
+    cx.rotate(-0.25 * k);
+    cx.beginPath();
+    cx.ellipse(0, 0, 110, 34, 0, 0, Math.PI * 2);
+    cx.fill();
+    cx.restore();
+  }
+}
+plano(palabra('falla', 'que') - 0.05, (t) => {
+  dentro('atras', 1);
   extras.push(() => {
-    const [x, y] = proyecta([XR + 2.2 + atras * 0.5, 3.05, 2.1]);
-    if (t > ya) for (let i = 0; i < 4; i++) {
-      const a = t * 5 + (i * Math.PI) / 2;
-      texto('★', x + Math.cos(a) * 190, y - 40 + Math.sin(a) * 50, 90, '#ffe14d');
-    }
-    const f = 1 - clamp((t - golpe) / 0.45);
-    if (t > golpe && f > 0) { cx.fillStyle = `rgba(255,252,235,${f})`; cx.fillRect(0, 0, W, H); }
+    ojosOscuros(t);
+    rotulo(t, palabra('falla', 'pantalla') - 0.15, '¿Y LA PANTALLA?', 520, 98, '#ff5252');
   });
 });
-// 10a · Paco abre el capó
-plano(L.abre.t0 - 0.1, (t, k) => {
-  ambiente(1);
-  const a = ease((t - L.abre.t0) / 0.7);
-  cocheP.abre(a);
-  hemi.intensity = 0.75;
-  relleno.position.set(2.6, 2.8, 3.2);
-  relleno.color.set(0xb9ccff);
-  relleno.intensity = 2.0;
-  const luz = palabra('abre', 'luz');
-  luzTira(ease((t - luz + 0.45) / 1.1));
-  pon(paco, 2.3, 0, 0.9, -0.75);
-  paco.pose({ izq: [-0.75, 1.5 + a * 0.55, 0.5] });
-  paco.cara(t > luz ? 'sorpresa' : 'chulo');
-  cam(k, [3.4, 2.6, 9.0], [2.0, 3.5, 7.4], [0.9, 1.5, 0], [0.65, 1.3, 0], 52, 50);
+// 10 · no veo ni la salida
+plano(L.grita.t0 - 0.08, (t, k) => {
+  dentro('delante', 0.3);
+  sienta(ramon, 0.05, Math.PI);
+  const s = Math.sin(t * 20);
+  ramon.pose({ izq: [-0.95, 2.3 + 0.2 * s, 0.5], der: [0.95, 2.3 - 0.2 * s, 0.5] });
+  ramon.cara('sorpresa', habla(ramon, t));
+  relleno.position.set(0, 2.2, -1.8);
+  relleno.intensity = 0.8;
+  cam(k, [0.2, 1.95, -3.7], [0, 1.95, -3.1], [0.05, 1.75, 0.35], undefined, 46, 42);
+  extras.push(() => {
+    texto('❗', 190, 560 + s * 20, 150, '#ff3b3b', salta(k * 3));
+    texto('❗', 890, 640 - s * 20, 150, '#ff3b3b', salta(k * 3 - 0.4));
+  });
 });
-// 10b · hueco iluminado
-plano(palabra('abre', 'rodea') - 0.1, (t, k) => {
-  ambiente(1);
-  cocheP.abre(1);
-  luzTira(0.6 + ease(k * 1.8) * 0.4, 0.62);
-  llavero.visible = true;
-  llavero.position.set(-0.12, 0.53, 0.42);
-  llavero.scale.setScalar(1.35);
-  cam(k, [-1.5, 4.1, 2.9], [0.7, 4.2, 2.9], [0, 0.75, 0], undefined, 48, 46);
+// 11a · se salta el desvío
+plano(L.ovejas.t0 - 0.1, (t, k) => {
+  ruta(0.2, 0);
+  carre.desvio.visible = true;
+  carre.desvio.position.set(3.0, 0, -6);
+  carre.desvio.rotation.y = -0.15;
+  cocheP.g.visible = false;
+  cocheR.g.position.set(-1.5, Math.abs(Math.sin(t * 19)) * 0.04, mix(-11, 6.5, k));
+  cocheR.g.rotation.z = Math.sin(t * 8) * 0.025;
+  cam(k, [-0.4, 4.2, 15.0], [0.0, 4.0, 14.5], [0.1, 2.0, -3], undefined, 52, 52);
+  extras.push(() => rotulo(t, palabra('ovejas', 'desvío') - 0.1, '✖ ¡SE LO SALTA!', 430, 96, '#ff5252'));
 });
-// 11 · ¡mis llaves!
-plano(L.llaves.t0 - 0.12, (t, k) => {
-  ambiente(1);
-  cocheP.abre(1);
-  luzTira(1);
-  const s = salta(k * 2.4);
-  pon(paco, 1.55, 0, 2.0, -0.12);
-  paco.pose({ der: [0.55, 1.2 + 1.55 * s, 0.55], izq: [-0.8, 1.7, 0.4] });
-  paco.cara('risa', habla(paco, t));
-  llavero.visible = true;
-  llavero.position.set(2.08, 1.2 + 1.55 * s + 0.17, 2.52);
-  llavero.rotation.set(1.35, 0, Math.sin(t * 12) * 0.3);
-  llavero.scale.setScalar(1.15);
-  relleno.position.set(1.2, 2.5, 4.2);
-  relleno.color.set(0xffe9c4);
-  relleno.intensity = 1.6;
-  cam(k, [1.5, 2.0, 7.3], [1.65, 2.15, 6.2], [1.7, 2.1, 2.0], undefined, 46, 42);
+// 11b · rodeado de ovejas
+plano(palabra('ovejas', 'aparece') - 0.2, (t, k) => {
+  ambiente(0.25);
+  ver(prado.g, cocheR.g);
+  cocheR.g.position.set(1.6, 0, -2.6);
+  sol.target.position.set(0, 0, 0);
+  pon(ramon, 0, 0, 1.2, 0);
+  const s = Math.sin(t * 6);
+  ramon.pose({ izq: [-0.85, 2.0 + 0.12 * s, 0.35], der: [0.85, 2.0 - 0.12 * s, 0.35], inclina: -0.08 });
+  ramon.cara(t > palabra('ovejas', 'ovejas') ? 'triste' : 'sorpresa');
+  const sitios = [[-1.45, 2.2, 0.9], [1.5, 2.0, -0.8], [-2.3, 0.2, 0.7], [2.4, 0.1, -0.6], [-1.0, -1.0, 0.25], [0.9, 3.9, -2.5], [-1.5, 4.2, 2.4], [-3.6, 2.5, 1.2], [3.7, 2.6, -1.3]];
+  const ini = palabra('ovejas', 'aparece') - 0.2;
+  prado.ovejas.forEach((o, i) => {
+    const [x, z, ry] = sitios[i];
+    o.g.visible = true;
+    o.g.position.set(x, Math.abs(Math.sin(t * 5 + i * 2)) * 0.09, z);
+    o.g.rotation.y = ry;
+    o.g.scale.setScalar(salta((t - ini - i * 0.07) / 0.45) * (i > 4 ? 0.85 : 0.95));
+    o.cabeza.rotation.z = Math.sin(t * 3 + i) * 0.18;
+  });
+  cam(k, [0.3, 3.7, 10.2], [-0.4, 4.7, 11.6], [0, 1.4, 0.8], [0, 1.3, 0.6], 50, 52);
+  extras.push(() => {
+    rotulo(t, palabra('ovejas', 'rodeado') - 0.05, 'BEEE', 460, 110, '#ffffff');
+    if (t > palabra('ovejas', 'ovejas')) texto('BEEE', 800, 640, 80, '#ffffff', salta((t - palabra('ovejas', 'ovejas')) / 0.3));
+  });
 });
-// 12 y 13 · la explicación
-function escenaLab(t) {
-  interior(0xdfe8ff, '#1a2140', 0, 80, 0.35);
-  sol.intensity = 0.05;
+// 12 · Paco pone el protector mate
+plano(L.paco.t0 - 0.12, (t, k) => {
+  dentro('atras', 0.1);
+  const pone = ease((t - L.paco.t0 + 0.1) / 0.8);
+  const ini = palabra('paco', 'mate');
+  const limpio = ease((t - ini) / (palabra('paco', 'apaga') - ini + 0.35));
+  cab.pinta({ reflejo: 0.95, huellas: 0.8, limpio, t });
+  ponSol([-2.3, 3.75, -3.2], [0.1, 1.75, -0.6], 0.8);
+  const x = mix(0.3, 0, pone), y = mix(1.6, PY, pone), z = mix(1.4, PZ + 0.035, pone);
+  if (limpio < 0.05) ponProtector(x, y, z, 1, mix(-0.3, 0, pone), mix(0.35, 0, pone), mix(0.1, 0, pone));
+  sienta(paco, -1.25, 0.75, 0.95);
+  paco.pose({ izq: [-0.5, 1.2, 0.35], der: local(paco, [x - 1.17, y - 0.35, z]) });
+  paco.cara(limpio > 0.8 ? 'risa' : 'chulo');
+  cam(k, [0.8, 2.7, 6.8], [0.0, 2.4, 6.0], [-0.65, 1.9, -0.5], [-0.5, 1.8, -0.6], 53, 49);
+  extras.push(() => rotulo(t, ini - 0.05, 'PROTECTOR MATE', 430, 94, '#9ff3ff'));
+});
+// 13 · ¡anda, mi desvío!
+plano(L.mapa.t0 - 0.1, (t, k) => {
+  dentro('delante', 0.1);
+  sienta(paco, -0.05, Math.PI);
+  paco.pose({ der: [0.45, 1.75, 0.95], izq: [-0.55, 1.2, 0.5], inclina: 0.1 });
+  paco.cara('sorpresa', habla(paco, t));
+  cam(k, [0.4, 2.1, -3.8], [0.15, 2.05, -3.3], [-0.05, 1.65, 0.35], undefined, 46, 42);
+});
+plano(palabra('mapa', 'desvío') - 0.15, (t, k) => {
+  dentro('atras', 0.1);
+  cab.pinta({ limpio: 1, desvio: 1, t });
+  ponSol([-2.3, 3.75, -3.2], [0.1, 1.75, -0.6], 0.55);
+  cam(k, [-0.35, 2.05, 4.6], [-0.15, 1.9, 3.9], [0, 1.8, PZ], undefined, 46, 42);
+  extras.push(() => texto('¡AHÍ ESTÁ!', W / 2, 430, 110, '#7dff9b', salta(k * 3)));
+});
+// 14 · el truco: cristal liso
+function laboratorio() {
+  ambiente(1);
+  ver(demo.g);
+  estrellas.material.opacity = 0;
+  luna.visible = false;
+  cieloU.arriba.value.set('#0c1130');
+  cieloU.abajo.value.set('#1d2750');
+  hemi.color.set(0xdfe8ff);
+  hemi.intensity = 0.9;
+  sol.color.set(0xffffff);
+  sol.intensity = 0.8;
+  sol.position.set(3, 9, 8);
+  sol.target.position.set(0, 0, 0);
 }
 plano(L.truco.t0 - 0.12, (t, k) => {
-  escenaLab(t);
-  lab.aro.visible = false;
-  lab.una.visible = true;
-  focoR.position.set(-2.1, 2.3, 80.4);
-  lab.una.position.set(-2.1, 2.3, 0.4);
-  focoR.target.position.set(0.3, 0.2, 80);
-  Object.assign(focoR, { angle: 0.85, penumbra: 0.25, distance: 14, intensity: 2.3 });
-  focoR.color.set(0xfff0cc);
-  cam(k, [2.0, 6.0, 87.8], [0.9, 7.0, 87.0], [0.7, 1.0, 80], [0.95, 0.6, 80], 52, 52);
-  const s = palabra('truco', 'sombra');
+  laboratorio();
+  const e = ease((t - L.truco.t0) / 0.9);
+  const s = ease((t - palabra('truco', 'devuelve') + 0.1) / 0.7);
+  demo.pon(false, e, s, t);
+  cam(k, [-0.2, 3.1, 12.4], [0.2, 2.9, 11.8], [0, 1.75, 0], undefined, 50, 49);
   extras.push(() => {
-    texto('1 LUZ', W / 2, 360, 120, '#ffe14d', salta(k * 4));
-    if (t > s) texto('= 1 SOMBRA NEGRA', W / 2, 500, 82, '#ff6b6b', salta((t - s) / 0.3));
+    rotulo(t, L.truco.t0, 'CRISTAL LISO', 380, 108, '#9ff3ff');
+    rotulo(t, palabra('truco', 'toda') - 0.1, 'TODA LA LUZ JUNTA', 500, 76, '#ffffff');
+    rotulo(t, palabra('truco', 'espejo') - 0.08, '= ESPEJO 😖', 1570, 96, '#ff6b6b');
   });
 });
-plano(L.linea.t0 - 0.03, (t, k) => {
-  escenaLab(t);
-  lab.aro.visible = true;
-  lab.una.visible = false;
-  const n = (t - L.linea.t0) / 0.17 + 2.5;
-  anillo.forEach((s, i) => {
-    const b = lab.bombillas[i];
-    b.visible = n > i;
-    s.position.set(b.position.x, b.position.y, b.position.z + 80);
-    s.target.position.set(0, 0.2, 80);
-    Object.assign(s, { angle: 0.8, penumbra: 0.7, distance: 12, intensity: n > i ? 0.27 : 0 });
-    s.color.set(0xfff0cc);
-  });
-  cam(k, [0.2, 7.8, 85.6], [-1.7, 8.2, 84.6], [0.1, 0.9, 80], undefined, 50, 48);
-  const d = palabra('linea', 'desaparecen');
+// 15 · mate
+plano(L.linea.t0 - 0.05, (t, k) => {
+  laboratorio();
+  const e = ease((t - L.linea.t0 + 0.2) / 0.55);
+  const s = ease((t - palabra('linea', 'reparte') + 0.1) / 0.7);
+  demo.pon(true, e, s, t);
+  cam(k, [0.35, 3.0, 11.9], [-0.2, 3.1, 12.3], [0, 1.75, 0], undefined, 49, 50);
   extras.push(() => {
-    texto('MUCHAS LUCES', W / 2, 360, 104, '#ffe14d', salta(k * 5));
-    if (t > palabra('linea', 'sombras') - 0.1) texto(t > d ? '= CASI SIN SOMBRA' : '= SOMBRAS…', W / 2, 500, 82, '#7dff9b', salta((t - palabra('linea', 'sombras') + 0.1) / 0.3));
+    rotulo(t, L.linea.t0, 'MATE', 380, 120, '#ffe14d');
+    rotulo(t, palabra('linea', 'mil') - 0.15, 'LA REPARTE', 500, 84, '#ffffff');
+    rotulo(t, palabra('linea', 'casi') - 0.1, '= CASI NO MOLESTA 😎', 1570, 74, '#7dff9b');
   });
 });
-// 14a · Ramón paga
+// 16a · Ramón paga
 function mesa(t) {
   interior(0xffdcb0, '#3a0f1c', -80, 0, 1.15);
+  ver(cena.g);
   relleno.position.set(-80, 2.4, 1.2);
   relleno.color.set(0xffb45e);
   relleno.intensity = 1.1 + 0.15 * Math.sin(t * 17);
 }
-plano(L.cena.t0 - 0.12, (t, k) => {
+plano(L.comida.t0 - 0.12, (t, k) => {
   mesa(t);
   pon(ramon, -81.1, 0, -0.65, 0.35);
   pon(paco, -78.9, 0, -0.65, -0.35);
@@ -655,10 +640,10 @@ plano(L.cena.t0 - 0.12, (t, k) => {
   cena.cuenta.visible = true;
   cena.cuenta.position.set(-0.2, 1.72 + 0.04 * Math.sin(t * 8), 0.7);
   cena.cuenta.rotation.set(-0.1, 0.1, -0.12);
-  cam(k, [-79.6, 3.0, 8.2], [-80.6, 2.6, 6.2], [-80, 1.8, 0], [-80.6, 1.95, 0], 48, 44);
+  cam(k, [-79.6, 3.0, 8.4], [-80.6, 2.6, 6.4], [-80, 1.8, 0], [-80.6, 1.95, 0], 48, 44);
 });
-// 14b · en el postre
-plano(palabra('cena', 'en') - 0.08, (t, k) => {
+// 16b · en el postre
+plano(palabra('comida', 'en') - 0.08, (t, k) => {
   mesa(t);
   pon(ramon, -81.0, 0, -0.55, 0.65);
   pon(paco, -78.85, 0, -0.65, -0.55);
@@ -667,39 +652,40 @@ plano(palabra('cena', 'en') - 0.08, (t, k) => {
   ramon.cara('duda');
   paco.pose({ izq: [-0.15, 1.45, 0.7] });
   paco.cara('feliz');
-  cam(k, [-79.9, 2.5, 6.4], [-80.15, 2.35, 5.2], [-80.1, 1.9, 0], undefined, 48, 44);
+  cam(k, [-79.9, 2.5, 6.6], [-80.15, 2.35, 5.4], [-80.1, 1.9, 0], undefined, 48, 44);
 });
-// 15 · el enlace
+// 17 · el enlace
 plano(L.enlace.t0 - 0.12, (t, k) => {
   mesa(t);
   pon(ramon, -80.9, 0, -0.35, 0.18);
   ramon.pose({ izq: [-0.1, 1.55, 0.8], der: [0.35, 1.55, 0.8], inclina: 0.28, ladea: -0.12 });
   ramon.cara(t > L.enlace.t1 ? 'feliz' : 'triste', habla(ramon, t));
-  cam(k, [-80.4, 2.45, 4.6], [-80.65, 2.35, 3.5], [-80.85, 2.05, 0], undefined, 42, 36);
+  cam(k, [-80.4, 2.45, 4.8], [-80.65, 2.35, 3.7], [-80.85, 2.05, 0], undefined, 42, 36);
 });
-// 16 · cierre
+// 18 · cierre
 plano(datos.final - 0.05, (t, k) => {
-  ambiente(1);
-  cocheP.abre(1);
-  luzTira(1);
-  const a = -0.35 + k * 0.7;
-  cam(1, [Math.sin(a) * 4.2, 5.2, Math.cos(a) * 4.2], [Math.sin(a) * 4.2, 5.2, Math.cos(a) * 4.2], [0, 1.9, 0], undefined, 52);
+  dentro('atras', 0.45);
+  cab.pinta({ limpio: 1, t });
+  cam(k, [-0.5, 1.9, 9.4], [0.5, 1.9, 9.2], [0, 1.85, PZ], undefined, 50, 50);
   extras.push(() => {
     const s = (d) => salta((t - datos.final - d) / 0.32);
-    cx.fillStyle = 'rgba(5,8,20,.62)';
-    cx.fillRect(0, 262, W, 530);
-    texto('TIRA LED PARA EL', W / 2, 340, 66, '#fff', s(0));
-    texto('MALETERO DELANTERO', W / 2, 428, 68, '#fff', s(0.05));
-    texto('47,99 €', W / 2, 570, 150, '#ffe14d', s(0.2));
-    texto('en Amazon · precio del 30/11', W / 2, 672, 42, '#fff', s(0.25));
-    texto('Model Y Juniper y Model 3 Highland*', W / 2, 740, 40, '#cfe0ff', s(0.3));
-    cx.fillStyle = 'rgba(5,8,20,.72)';
-    cx.fillRect(0, 1210, W, 350);
-    texto('Enlace en la descripción', W / 2, 1275, 58, '#fff', s(0.4));
-    texto('chollesla.es', W / 2, 1370, 76, '#ff5a5f', s(0.5));
-    texto('*Según el vendedor. Elige tu modelo.', W / 2, 1450, 32, '#cfd6e8', 1);
-    texto('En calidad de Afiliado de Amazon, obtengo ingresos', W / 2, 1495, 30, '#cfd6e8', 1);
-    texto('por las compras adscritas que cumplen los requisitos.', W / 2, 1535, 30, '#cfd6e8', 1);
+    cx.fillStyle = 'rgba(5,8,20,.78)';
+    cx.fillRect(0, 262, W, 560);
+    texto('PROTECTOR MATE PARA', W / 2, 330, 62, '#fff', s(0));
+    texto('LA PANTALLA', W / 2, 410, 68, '#fff', s(0.05));
+    texto('15,4″  ·  32,99 €', W / 2, 530, 92, '#ffe14d', s(0.15));
+    texto('16″  ·  33,99 €', W / 2, 645, 92, '#ffe14d', s(0.22));
+    texto('en Amazon · precio del 30/11', W / 2, 740, 42, '#fff', s(0.3));
+    texto('MIRA LA MEDIDA DE TU PANTALLA', W / 2, 795, 34, '#9ff3ff', s(0.34));
+    cx.fillStyle = 'rgba(5,8,20,.82)';
+    cx.fillRect(0, 1130, W, 460);
+    texto('15,4″: Model 3 2024-2026 y Model Y 2025*', W / 2, 1175, 38, '#cfe0ff', 1);
+    texto('16″: Model 3 2027 y Model Y 2026-2027*', W / 2, 1232, 38, '#cfe0ff', 1);
+    texto('Enlace en la descripción', W / 2, 1320, 58, '#fff', s(0.4));
+    texto('chollesla.es', W / 2, 1405, 76, '#ff5a5f', s(0.5));
+    texto('*Según el vendedor (LANTU).', W / 2, 1478, 30, '#cfd6e8', 1);
+    texto('En calidad de Afiliado de Amazon, obtengo ingresos', W / 2, 1522, 30, '#cfd6e8', 1);
+    texto('por las compras adscritas que cumplen los requisitos.', W / 2, 1560, 30, '#cfd6e8', 1);
   });
 });
 
@@ -709,21 +695,17 @@ window.DURACION = datos.dur;
 window.FPS = FPS;
 
 function reinicia() {
-  paco.g.visible = ramon.g.visible = lint.g.visible = llavero.visible = ojosCueva.visible = rollo.visible = false;
-  llavero.rotation.set(0, 0.6, 0);
-  llavero.scale.setScalar(1.15);
+  paco.g.visible = ramon.g.visible = prot.visible = bulto.visible = astro.visible = haz.visible = false;
   cocheP.abre(0);
   cocheR.abre(0);
-  cocheP.goma.visible = true;
-  gomaSuelta.visible = false;
-  gomaResto.visible = false;
-  tira.pon(0);
+  cocheP.g.rotation.set(0, 0, 0);
+  cocheR.g.rotation.set(0, 0, 0);
+  prado.ovejas.forEach((o) => (o.g.visible = false));
   focoR.intensity = 0;
   anillo.forEach((s) => (s.intensity = 0));
   relleno.intensity = 0;
   relleno.color.set(0xffffff);
   cena.cuenta.visible = false;
-  calle.g.visible = cocheP.g.visible = cocheR.g.visible = true;
   extras = [];
 }
 
@@ -737,7 +719,7 @@ window.fotograma = (n) => {
   p.fn(t, k);
   // golpe de zoom en cada corte y temblor en los impactos
   if (i > 0) camara.fov *= 1 + 0.09 * (1 - ease((t - p.a) / 0.22));
-  for (const [cuando, fuerza] of [[palabra('foco', 'foco') + 0.1, 0.07], [palabra('sombra', 'foco'), 0.08], [palabra('cegado', 'rebota'), 0.16]]) {
+  for (const [cuando, fuerza] of [[CLAC, 0.07], [palabra('plan', 'caja') + 0.4, 0.08], [L.grita.t0, 0.09]]) {
     const d = t - cuando;
     if (d > 0 && d < 0.4) {
       camara.position.x += Math.sin(t * 97) * fuerza * (1 - d / 0.4);
@@ -750,9 +732,7 @@ window.fotograma = (n) => {
   compo.render();
   cx.drawImage(gl, 0, 0);
   for (const f of extras) f();
-  if (t < datos.final) {
-    subtitulo(t);
-  }
+  if (t < datos.final) subtitulo(t);
   marca(cx, FUENTE);
 };
 window.foto = (n, calidad = 0.93) => {

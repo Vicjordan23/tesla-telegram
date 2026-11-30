@@ -1,110 +1,173 @@
-"""Guion y voz (edge-tts) del Short animado. Uso: py voz.py <carpeta_build>
-Genera voz/NN.mp3 y web/timeline.json con el tiempo de cada frase y de cada palabra."""
-import asyncio
+"""Guion y voces del episodio 2 (Gemini TTS, voces fijas de SERIE.md). Uso: py voz.py <carpeta_build>
+Entrada: <build>/gemini/{narra,ramon,paco}.wav, descargados de AI Studio con las frases separadas por <long pause>.
+Salida: voz/NN.wav y web/timeline.json con el tiempo de cada frase y (estimado) de cada palabra."""
+import array
 import json
 import subprocess
 import sys
+import wave
 from pathlib import Path
 
-import edge_tts
 import imageio_ffmpeg
 
-NARRA = ("es-ES-AlvaroNeural", "+22%", "+2Hz")
-RAMON = ("es-MX-JorgeNeural", "+12%", "-12Hz")  # voz E, elegida por Vic el 30/11/2026
-PACO = ("es-ES-AlvaroNeural", "+18%", "+24Hz")
+SR = 24000
+RITMO = 1.12  # leve aceleración sin cambiar el tono
 
 # (escena, voz, texto dicho, pausa posterior en s)
 GUION = [
-    ("gancho", NARRA, "Escondió una luz debajo de una goma de su coche.", 0.05),
-    ("risa", NARRA, "Y su cuñado casi se muere de risa.", 0.30),
-    ("cueva", NARRA, "Verás: Paco estrena Tesla. Tiene maletero delantero, pero de noche es una cueva.", 0.25),
-    ("foco", NARRA, "Su cuñado Ramón tiene un plan mejor: el foco más bestia de la ferretería.", 0.20),
-    ("burla", RAMON, "¿Una tirita de luz? ¡Esto sí que alumbra!", 0.25),
-    ("apuesta", NARRA, "Se apuestan una cena. Gana quien encuentre antes sus llaves.", 0.30),
-    ("noche", NARRA, "Entonces cae la noche. Y pasa algo raro.", 0.55),
-    ("sombra", NARRA, "Ramón enciende su foco, y cada bolsa lanza una sombra negra. Justo encima de las llaves.", 0.20),
-    ("cegado", NARRA, "Se asoma más. El foco le rebota en la cara. Ya no ve nada.", 0.35),
-    ("abre", NARRA, "Paco abre el capó, y la luz rodea todo el hueco.", 0.20),
-    ("llaves", PACO, "¡Mis llaves!", 0.35),
-    ("truco", NARRA, "El truco: una sola luz, por fuerte que sea, deja una sombra detrás de cada cosa.", 0.15),
-    ("linea", NARRA, "Una línea de luz alumbra desde muchos lados a la vez, y las sombras casi desaparecen.", 0.35),
-    ("cena", NARRA, "Ramón pagó la cena. Y en el postre preguntó, bajito:", 0.25),
-    ("enlace", RAMON, "Oye... ¿me pasas el enlace?", 0.45),
+    ("gancho", "narra", "Pegó un cristal encima de otro cristal... para ver mejor.", 0.15),
+    ("risa", "narra", "Y su cuñado casi se atraganta.", 0.35),
+    ("viaje", "narra", "Verás: salen de viaje, el sol entra de lado, y la pantalla de Paco parece un espejo.", 0.20),
+    ("huellas", "narra", "Reflejos, huellas... y el mapa, desaparecido.", 0.30),
+    ("plan", "narra", "Su cuñado Ramón tiene un plan mejor: tapar la pantalla con una caja gigante.", 0.20),
+    ("burla", "ramon", "¿Un cristalito? ¡Aquí hace falta sombra, chaval!", 0.25),
+    ("apuesta", "narra", "Se apuestan la comida. Gana el que llegue antes al pueblo.", 0.30),
+    ("raro", "narra", "Entonces pasa algo rarísimo.", 0.45),
+    ("falla", "narra", "La caja de Ramón da una sombra perfecta. Tan perfecta, que no ve ni la pantalla.", 0.15),
+    ("grita", "ramon", "¡No veo ni la salida!", 0.25),
+    ("ovejas", "narra", "Se salta el desvío. Y aparece rodeado de ovejas.", 0.50),
+    ("paco", "narra", "Paco pone su protector mate, y el espejo se apaga.", 0.20),
+    ("mapa", "paco", "¡Anda, mi desvío!", 0.30),
+    ("truco", "narra", "El truco: un cristal liso devuelve la luz toda junta, como un espejo.", 0.15),
+    ("linea", "narra", "El mate la reparte en mil direcciones, y el reflejo casi no molesta.", 0.35),
+    ("comida", "narra", "Ramón pagó la comida. Y en el postre preguntó, bajito:", 0.25),
+    ("enlace", "ramon", "Oye... ¿me pasas el enlace?", 0.45),
 ]
 FINAL = 3.2  # tarjeta de cierre
 
 
-def duracion(mp3):
-    ff = imageio_ffmpeg.get_ffmpeg_exe()
-    crudo = subprocess.run([ff, "-v", "error", "-i", str(mp3), "-f", "s16le", "-ac", "1", "-ar", "24000", "-"],
+def leer(ff, ruta):
+    crudo = subprocess.run([ff, "-v", "error", "-i", str(ruta), "-af", "atempo=%.3f" % RITMO,
+                            "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"],
                            stdout=subprocess.PIPE, check=True).stdout
-    return len(crudo) / 2 / 24000, crudo
+    return array.array("h", crudo)
 
 
-async def decir(texto, voz, destino):
-    nombre, ritmo, tono = voz
-    com = edge_tts.Communicate(texto, nombre, rate=ritmo, pitch=tono, boundary="WordBoundary")
-    palabras = []
-    with open(destino, "wb") as f:
-        async for trozo in com.stream():
-            if trozo["type"] == "audio":
-                f.write(trozo["data"])
-            elif trozo["type"] == "WordBoundary":
-                palabras.append((trozo["offset"] / 1e7, trozo["duration"] / 1e7, trozo["text"]))
-    return palabras
+def silencios(m, minimo):
+    """Lista de (ini, fin) en segundos de los silencios internos de más de `minimo` s."""
+    paso = SR // 100
+    voz = [i for i in range(len(m) // paso) if max(abs(v) for v in m[i * paso:(i + 1) * paso]) > 500]
+    rachas = []
+    for i in voz:
+        if rachas and i - rachas[-1][-1] <= 3:
+            rachas[-1].append(i)
+        else:
+            rachas.append([i])
+    voz = [i for r in rachas if len(r) > 4 for i in r]  # sin chasquidos sueltos
+    sil = [(a / 100 + 0.01, b / 100) for a, b in zip(voz, voz[1:]) if (b - a) / 100 > minimo]
+    return sil, voz[0] / 100, voz[-1] / 100 + 0.01
 
 
-def recorte(crudo):
-    """Segundos de silencio al principio y al final (umbral bajo)."""
-    import array
-    m = array.array("h", crudo)
-    ini = next((i for i, v in enumerate(m) if abs(v) > 350), 0)
-    fin = next((i for i in range(len(m) - 1, 0, -1) if abs(m[i]) > 350), len(m) - 1)
-    return max(0.0, ini / 24000 - 0.02), min(len(m) / 24000, fin / 24000 + 0.08)
+def trocear(m, textos):
+    """Corta el audio en len(textos) frases eligiendo los silencios que mejor cuadran con la longitud."""
+    sil, ini, fin = silencios(m, 0.15)
+    n = len(textos)
+    if n == 1:
+        return [(ini, fin)]
+    total_sil = sum(b - a for a, b in sil)
+    por_letra = (fin - ini - total_sil) / sum(len(t) for t in textos)
+    cortes = [(ini, ini)] + sil + [(fin, fin)]
+    acum = [0.0]
+    for a, b in cortes[1:]:
+        acum.append(acum[-1] + b - a)
+
+    def coste(i, j, k):  # frase k entre el corte i y el corte j
+        voz = cortes[j][0] - cortes[i][1] - (acum[j - 1] - acum[i])
+        d = (voz - por_letra * len(textos[k])) / 0.4
+        premio = 0 if j == len(cortes) - 1 else 6 * (cortes[j][1] - cortes[j][0])
+        return d * d - premio
+
+    mejor = {(0, 0): (0.0, [0])}
+    for k in range(n):
+        for j in range(1, len(cortes)):
+            if (k == n - 1) != (j == len(cortes) - 1):
+                continue
+            op = [(mejor[(k, i)][0] + coste(i, j, k), mejor[(k, i)][1] + [j])
+                  for i in range(j) if (k, i) in mejor]
+            if op:
+                mejor[(k + 1, j)] = min(op)
+    camino = mejor[(n, len(cortes) - 1)][1]
+    return [(cortes[i][1], cortes[j][0]) for i, j in zip(camino, camino[1:])]
 
 
-def con_puntuacion(texto, palabras):
-    """Devuelve a cada palabra la puntuación del guion."""
-    pos, salida = 0, []
-    bajo = texto.lower()
-    for off, dur, w in palabras:
-        i = bajo.find(w.lower(), pos)
-        if i < 0:
-            salida.append((off, dur, w))
+def palabras(m, texto):
+    """Tiempos estimados: reparte la voz según las letras y ancla la puntuación a las pausas reales."""
+    sil, ini, fin = silencios(m, 0.12)
+    trozos = texto.split()
+    peso = [len(w.strip("¿¡.,:;?!…")) + 1.5 for w in trozos]
+
+    def repartir(p0, p1, a, b):
+        huecos = [(x, y) for x, y in sil if x >= a - 0.01 and y <= b + 0.01]
+        tramos, x = [], a
+        for s0, s1 in huecos:
+            tramos.append((x, s0))
+            x = s1
+        tramos.append((x, b))
+        voz = sum(y - x for x, y in tramos)
+
+        def real(v, abre):
+            for x, y in tramos:
+                if v < y - x - 1e-6 or (not abre and v <= y - x + 1e-6):
+                    return x + v
+                v -= y - x
+            return b
+
+        total, v, sale = sum(peso[p0:p1]), 0.0, []
+        for k in range(p0, p1):
+            d = voz * peso[k] / total
+            t0, t1 = real(v, True), real(v + d, False)
+            sale.append((t0, max(0.08, t1 - t0), trozos[k]))
+            v += d
+        return sale
+
+    anclas, usados = [(0, ini, ini)], set()
+    base = repartir(0, len(trozos), ini, fin)
+    for k, w in enumerate(trozos[:-1]):
+        if w[-1] not in ".,:;?!…":
             continue
-        j = i + len(w)
-        a = i
-        while a > 0 and texto[a - 1] in "¿¡":
-            a -= 1
-        while j < len(texto) and texto[j] in ".,:;?!…":
-            j += 1
-        salida.append((off, dur, texto[a:j]))
-        pos = j
-    return salida
+        est = base[k][0] + base[k][1]
+        cerca = [s for s in sil if s not in usados and s[0] > anclas[-1][2] and abs(s[0] - est) < 0.6]
+        if cerca:
+            s = max(cerca, key=lambda s: (s[1] - s[0]) - 0.3 * abs(s[0] - est))
+            usados.add(s)
+            anclas.append((k + 1, s[0], s[1]))
+    anclas.append((len(trozos), fin, fin))
+    sale = []
+    for (p0, _, a), (p1, b, _) in zip(anclas, anclas[1:]):
+        sale += repartir(p0, p1, a, b)
+    return sale
 
 
-async def main(build):
+def main(build):
     (build / "voz").mkdir(parents=True, exist_ok=True)
     (build / "web").mkdir(parents=True, exist_ok=True)
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    cola = {}
+    for quien in ("narra", "ramon", "paco"):
+        m = leer(ff, build / "gemini" / (quien + ".wav"))
+        textos = [g[2] for g in GUION if g[1] == quien]
+        cola[quien] = [m[int(max(0, a - 0.03) * SR):int((b + 0.10) * SR)] for a, b in trocear(m, textos)]
     t, lineas = 0.12, []
-    for n, (escena, voz, texto, pausa) in enumerate(GUION):
-        mp3 = build / "voz" / ("%02d.mp3" % n)
-        palabras = await decir(texto, voz, mp3)
-        _, crudo = duracion(mp3)
-        a, b = recorte(crudo)
-        pal = [{"t": round(t + off - a, 3), "d": round(d, 3), "w": w}
-               for off, d, w in con_puntuacion(texto, palabras)]
-        lineas.append({"id": escena, "voz": "ramon" if voz is RAMON else "paco" if voz is PACO else "narra",
-                       "texto": texto, "t0": round(t, 3), "t1": round(t + b - a, 3),
-                       "corte_a": round(a, 3), "corte_b": round(b, 3), "mp3": mp3.name, "palabras": pal})
-        t += (b - a) + pausa
+    for n, (escena, quien, texto, pausa) in enumerate(GUION):
+        x = cola[quien].pop(0)
+        nombre = "%02d.wav" % n
+        with wave.open(str(build / "voz" / nombre), "wb") as f:
+            f.setnchannels(1)
+            f.setsampwidth(2)
+            f.setframerate(SR)
+            f.writeframes(x.tobytes())
+        d = len(x) / SR
+        pal = [{"t": round(t + a, 3), "d": round(du, 3), "w": w} for a, du, w in palabras(x, texto)]
+        lineas.append({"id": escena, "voz": quien, "texto": texto, "t0": round(t, 3), "t1": round(t + d, 3),
+                       "corte_a": 0, "corte_b": round(d, 3), "mp3": nombre, "palabras": pal})
+        t += d + pausa
     datos = {"fps": 30, "dur": round(t + FINAL, 3), "final": round(t, 3), "lineas": lineas}
     (build / "web" / "timeline.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
     for l in lineas:
-        print("%6.2f-%6.2f %-8s %d pal. %s" % (l["t0"], l["t1"], l["id"], len(l["palabras"]), l["texto"]))
+        print("%6.2f-%6.2f (%4.1f letras/s) %-8s %s" % (
+            l["t0"], l["t1"], len(l["texto"]) / (l["t1"] - l["t0"]), l["id"], l["texto"]))
     print("Duración total:", datos["dur"])
 
 
 if __name__ == "__main__":
-    bucle = asyncio.get_event_loop()
-    bucle.run_until_complete(main(Path(sys.argv[1])))
+    main(Path(sys.argv[1]))

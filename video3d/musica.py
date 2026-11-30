@@ -108,11 +108,24 @@ def risa_comica():
     return s
 
 
+def balido(d=0.55, base=330):
+    t = t_(d)
+    f = base * (1 + 0.05 * np.sin(2 * np.pi * 11 * t))
+    fase = 2 * np.pi * np.cumsum(f) / SR
+    s = sum(np.sin(fase * k) / k for k in (1, 2, 3, 4, 5, 6))
+    return s * (0.6 + 0.4 * np.sin(2 * np.pi * 11 * t)) * np.sin(np.pi * t / d) ** 0.6 * 0.45
+
+
+def bocina():
+    t = t_(0.28)
+    return (np.sin(2 * np.pi * 370 * t) + np.sin(2 * np.pi * 466 * t)) * 0.4 * np.minimum(1, t * 90) * np.minimum(1, (0.28 - t) * 40)
+
+
 def musica(dur, L):
-    """Tres estados: pícara (Am), silencio tenso de noche, triunfal (C) tras abrir el capó."""
+    """Tres estados: pícara (Am), tensa mientras falla el plan de Ramón, triunfal (C) con el protector."""
     m = np.zeros(int(dur * SR))
-    corte = L["noche"]["t0"] + 1.55
-    triunfo = L["abre"]["t0"]
+    corte = L["raro"]["t0"] + 0.35
+    triunfo = L["paco"]["t0"]
     picara = [(45, (69, 72, 76)), (41, (65, 69, 72)), (43, (67, 71, 74)), (40, (64, 68, 71))]
     feliz = [(48, (72, 76, 79)), (43, (71, 74, 79)), (45, (72, 76, 81)), (41, (72, 77, 81))]
     t, n = 0.0, 0
@@ -156,33 +169,43 @@ def efectos(dur, L, datos):
         return L[lin]["t0"] + extra
 
     for l in datos["lineas"][1:]:
-        if l["id"] not in ("llaves", "linea"):
+        if l["id"] not in ("mapa", "linea", "grita"):
             poner(s, l["t0"] - 0.16, zumbido(), 0.22)
-    poner(s, 0.0, golpe(0.5), 0.45)
-    poner(s, w("gancho", "luz"), campana(84, 0.7), 0.25)
-    poner(s, L["risa"]["t0"] + 1.1, risa_comica(), 0.30)
-    poner(s, w("cueva", "maletero"), zumbido(0.5), 0.35)
-    poner(s, w("cueva", "cueva"), golpe(), 0.45)
-    poner(s, w("foco", "foco"), clic(), 0.5)
-    poner(s, w("foco", "foco", 0.08), golpe(0.6), 0.5)
-    poner(s, w("apuesta", "cena"), pop(), 0.45)
-    poner(s, w("apuesta", "llaves"), campana(91), 0.28)
-    poner(s, L["noche"]["t0"] + 1.5, disco_rayado(), 0.30)
-    poner(s, L["sombra"]["t0"] - 0.05, subida(0.6), 0.22)
-    poner(s, w("sombra", "foco"), clic(), 0.7)
-    poner(s, w("sombra", "sombra"), golpe(), 0.55)
-    poner(s, w("cegado", "rebota"), campana(96, 0.6), 0.35)
-    poner(s, w("cegado", "rebota"), golpe(), 0.6)
-    poner(s, L["abre"]["t0"], zumbido(0.5), 0.4)
-    poner(s, w("abre", "luz", -0.7), subida(0.8), 0.30)
-    poner(s, w("abre", "luz", 0.1), campana(84, 1.4), 0.40)
-    poner(s, L["llaves"]["t0"], campana(91, 1.0), 0.45)
-    poner(s, w("truco", "sombra"), golpe(0.5), 0.30)
+    poner(s, 0.0, zumbido(0.6), 0.45)
+    poner(s, 1.25, clic(), 0.8)
+    poner(s, 1.27, campana(96, 0.6), 0.28)
+    poner(s, L["risa"]["t0"] + 0.9, risa_comica(), 0.28)
+    poner(s, w("viaje", "salen"), bocina(), 0.30)
+    poner(s, w("viaje", "salen", 0.34), bocina(), 0.30)
+    poner(s, w("viaje", "sol", -0.4), subida(0.8), 0.22)
+    poner(s, w("viaje", "espejo"), campana(100, 0.8), 0.30)
+    for k in range(8):
+        poner(s, w("huellas", "huellas", -0.05) + k * 0.1, pop(), 0.28)
+    poner(s, w("huellas", "desaparecido"), disco_rayado(), 0.25)
+    poner(s, w("plan", "plan", -0.1), golpe(0.5), 0.35)
+    poner(s, w("plan", "caja", 0.4), golpe(0.7), 0.60)
+    poner(s, w("apuesta", "comida"), pop(), 0.45)
+    poner(s, w("apuesta", "gana"), zumbido(0.9), 0.40)
+    poner(s, w("apuesta", "pueblo"), bocina(), 0.28)
+    poner(s, L["raro"]["t0"] + 0.35, disco_rayado(), 0.30)
+    poner(s, w("falla", "sombra"), campana(86, 0.7), 0.25)
+    poner(s, w("falla", "que", -0.05), golpe(0.9), 0.55)
+    poner(s, L["grita"]["t0"] - 0.1, golpe(0.5), 0.35)
+    poner(s, w("ovejas", "salta"), zumbido(0.7), 0.50)
+    poner(s, w("ovejas", "desvío"), bocina(), 0.30)
+    for k, (d, base, v) in enumerate([(0.0, 330, 0.45), (0.45, 420, 0.32), (0.95, 280, 0.34), (1.3, 370, 0.22)]):
+        poner(s, w("ovejas", "aparece", d), balido(0.5, base), v)
+    poner(s, L["paco"]["t0"] + 0.7, clic(), 0.8)
+    poner(s, w("paco", "mate"), subida(0.9), 0.28)
+    poner(s, w("paco", "apaga", 0.2), campana(84, 1.4), 0.40)
+    poner(s, w("mapa", "desvío"), campana(91, 1.0), 0.40)
+    poner(s, w("truco", "devuelve"), subida(0.7), 0.22)
+    poner(s, w("truco", "espejo"), golpe(0.5), 0.30)
     for k in range(10):
-        poner(s, L["linea"]["t0"] + 0.1 + k * 0.17, pop(), 0.20)
-    poner(s, w("linea", "desaparecen"), campana(88, 1.0), 0.30)
-    poner(s, w("cena", "pag"), clic(), 0.5)
-    poner(s, w("cena", "pag", 0.07), campana(79, 0.5), 0.3)
+        poner(s, w("linea", "reparte") + k * 0.09, pop(), 0.18)
+    poner(s, w("linea", "casi"), campana(88, 1.0), 0.30)
+    poner(s, w("comida", "pag"), clic(), 0.5)
+    poner(s, w("comida", "pag", 0.07), campana(79, 0.5), 0.3)
     poner(s, L["enlace"]["t1"] + 0.15, pop(), 0.5)
     poner(s, datos["final"], golpe(0.7), 0.45)
     poner(s, datos["final"] + 0.25, campana(84, 1.6), 0.35)
