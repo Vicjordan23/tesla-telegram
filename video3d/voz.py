@@ -1,4 +1,4 @@
-"""Guion y voces del episodio 4 (Gemini TTS, voces fijas de SERIE.md). Uso: py voz.py <carpeta_build>
+"""Guion y voces del episodio 5 (Gemini TTS, voces fijas de SERIE.md). Uso: py voz.py <carpeta_build>
 Entrada: <build>/gemini/{narra,ramon,paco}.wav, descargados de AI Studio con las frases separadas por <long pause>.
 Salida: voz/NN.wav y web/timeline.json con el tiempo de cada frase y (estimado) de cada palabra."""
 import array
@@ -12,22 +12,18 @@ import imageio_ffmpeg
 
 SR = 24000
 RITMO = 1.12  # leve aceleración sin cambiar el tono
-CALMA = {"micro": 0.88, "langostinos": 0.92}  # frases que salieron atropelladas: se frenan
+CALMA = {}  # frases que salieron atropelladas: se frenan
 
 # (escena, voz, texto dicho, pausa posterior en s)
 GUION = [
-    ("gancho", "narra", "Su cuñado llegó a la cena con tres bulos y ningún regalo.", 0.15),
-    ("langostinos", "narra", "Antes de los langostinos ya había soltado el primero.", 0.25),
-    ("atasco", "ramon", "Yo no digo nada, pero te pilla una nevada en un atasco... ¡y te congelas!", 0.20),
-    ("calor", "paco", "El club del automóvil alemán lo midió: doce horas de calefacción a diez bajo cero son unos veinte kilovatios hora. Menos de media batería, si no sales en reserva.", 0.30),
-    ("apagon", "ramon", "¡Como todos enchufen el coche, se va la luz en toda España!", 0.20),
-    ("red", "paco", "Red Eléctrica calculó que cada millón de eléctricos sube el consumo del país un uno por ciento.", 0.30),
-    ("artilleria", "narra", "Ramón, acorralado, saca la artillería pesada.", 0.20),
-    ("micro", "ramon", "¡Eso es un microondas con ruedas! Me lo ha dicho uno que entiende.", 0.20),
-    ("campos", "paco", "En Alemania midieron once eléctricos. Todos cumplían las recomendaciones sobre campos magnéticos.", 0.30),
-    ("salta", "narra", "Y entonces pasa algo rarísimo: salta la luz de toda la casa.", 0.70),
-    ("reno", "narra", "No era el coche. Era el reno hinchable con diez mil luces de Ramón.", 0.35),
-    ("polvorones", "narra", "Ramón se calló, y con los polvorones preguntó, bajito:", 0.25),
+    ("gancho", "narra", "Tu Tesla se queda sin batería contigo dentro. ¿Sabes salir?", 0.15),
+    ("boton", "ramon", "¡El botón no hace nada! ¡Voy a romper el cristal!", 0.20),
+    ("palanca", "paco", "Quieto. Delante de los botones de las ventanillas hay una palanca. Tira de ella hacia arriba.", 0.35),
+    ("heroe", "narra", "Ramón sale como un héroe. Pero se ha dejado detrás a su suegra.", 0.25),
+    ("cable", "paco", "Atrás, muchos modelos tienen un cable bajo una tapa, en el fondo del hueco de la puerta. Quita la tapa y tira hacia delante.", 0.35),
+    ("ojo", "narra", "Ojo: no todos lo tienen, y es solo para emergencias, porque puede dañar la ventanilla.", 0.30),
+    ("manual", "paco", "Búscalo hoy en el manual de tu coche, antes de necesitarlo.", 0.30),
+    ("suegra", "narra", "La suegra salió. Y Ramón preguntó, bajito:", 0.25),
     ("enlace", "ramon", "Oye... ¿me pasas el enlace?", 0.45),
 ]
 FINAL = 4.2  # tarjeta de cierre

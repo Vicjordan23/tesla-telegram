@@ -78,6 +78,7 @@ Propias de cada episodio (se reescriben): `escena.js` (planos), `GUION` de `voz.
 2. `videos/short_pantalla_mate_3d.mp4` — protector mate LANTU 15,4″ (B0DSFDM7DH) y 16″ (B0H45CMGCG). Aprobado 30/11; programado 1/12 19:00. Código: commit `956d7e6`.
 3. `videos/short_bulos_electrico_3d.mp4` — «Los bulos del cuñado» (batería, incendios, emisiones; fuentes en `videos/guion_ep3_bulos.md`). **Sin producto por decisión de Vic** (excepción a «Producto y avisos»: tarjeta final con fuentes, sin precio ni «promoción de pago»). Aprobado 01/12; programado 2/12 16:30.
 4. `videos/short_bulos_nochebuena_3d.mp4` — «El cuñado en Nochebuena» (atasco con nieve, apagón, «microondas con ruedas»; fuentes en `videos/guion_ep4_cena.md`). Sin producto por decisión de Vic. Decorado `decorado4.js`. Aprobado 01/12; programado 7/12 13:30. El código del episodio 3 queda en el historial del repo (versión anterior a este cambio).
+5. `videos/short_encerrado_tesla_3d.mp4` — «El cuñado, encerrado en el Tesla» (sin batería de baja tensión: palanca manual delantera y cable trasero; fuentes en `videos/guion_ep5_sin_bateria.md`). Sin producto. Decorado `decorado5.js`; suegra como personaje secundario. **Pendiente del visto bueno de Vic** (hecho 01/12). Desde este episodio Paco lleva el logo de Tesla en la camiseta (`logo: true`, decisión de Vic).
 
 Ritmo (Vic, 30/11): un episodio al día; cada uno se manda para aprobar antes de programarlo.
 Si `voz.py` corta mal una frase (letras/s muy dispares), fijar los cortes en `<build>/gemini/cortes.json`; comprobar con el reconocedor es-ES de Windows.

@@ -37,13 +37,51 @@ function tramo(mesh, a, b) {
   mesh.scale.set(1, l, 1);
 }
 
+// Logo de Tesla (la «T») en la parte delantera de la camiseta. Desde el episodio 5, solo Paco (decisión de Vic).
+function logoTesla(radio) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const x = c.getContext('2d');
+  x.fillStyle = '#ffffff';
+  // arco superior
+  x.beginPath();
+  x.moveTo(52, 108);
+  x.quadraticCurveTo(256, 18, 460, 108);
+  x.lineTo(436, 150);
+  x.quadraticCurveTo(256, 80, 76, 150);
+  x.closePath();
+  x.fill();
+  // travesaño y palo de la T
+  x.beginPath();
+  x.moveTo(96, 178);
+  x.quadraticCurveTo(170, 140, 236, 138);
+  x.lineTo(256, 176);
+  x.lineTo(276, 138);
+  x.quadraticCurveTo(342, 140, 416, 178);
+  x.quadraticCurveTo(404, 214, 376, 224);
+  x.quadraticCurveTo(342, 196, 304, 194);
+  x.lineTo(256, 470);
+  x.lineTo(208, 194);
+  x.quadraticCurveTo(170, 196, 136, 224);
+  x.quadraticCurveTo(108, 214, 96, 178);
+  x.closePath();
+  x.fill();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(radio, radio, 0.46, 32, 1, true, -0.72, 1.44), toon(0xffffff, { map: t, transparent: true, alphaTest: 0.4 }));
+  m.position.y = 1.42;
+  return m;
+}
+
 export class Muneco {
-  constructor({ cuerpo, gorro, bigote = false, ancho = 1 }) {
+  constructor({ cuerpo, gorro, bigote = false, ancho = 1, logo = false }) {
     this.g = new THREE.Group();
     this.tronco = new THREE.Group();
     this.g.add(this.tronco);
     const torso = conBorde(malla(new THREE.CapsuleGeometry(0.34 * ancho, 0.42, 8, 20), toon(cuerpo), 0, 1.38, 0));
     this.tronco.add(torso);
+    if (logo) this.tronco.add(logoTesla(0.352 * ancho));
     this.tronco.add(malla(new THREE.TorusGeometry(0.33 * ancho, 0.045, 8, 28).rotateX(Math.PI / 2), toon(0x222233), 0, 1.13, 0));
 
     this.cabeza = new THREE.Group();
