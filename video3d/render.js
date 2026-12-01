@@ -26,7 +26,7 @@ function rutaFfmpeg() {
 
 const HTML = `<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">
 <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
-<canvas id="salida" width="1080" height="1920" style="width:360px"></canvas><script type="module" src="/escena.js"></script>`;
+<canvas id="salida" width="1080" height="1920" style="width:360px"></canvas><script type="module" src="/${path.basename(arg('--escena') || 'escena.js')}"></script>`;
 
 const servidor = http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
