@@ -89,6 +89,13 @@ Revisión: mirar fotos, corregir, volver a renderizar hasta que no haya fallos (
 
 Después de aprobar: publicar o programar según diga Vic, añadir el producto a `productos.json` + `precios.json` + `imagenes_ig.json` y su slug en `ULTIMOS` de `apps/web/src/app/enlaces/page.tsx` (repo teslachollos; antes de subir `npm run typecheck && npm test`).
 
+## Formato 2D sobre fondo 3D (prueba del 01/12; PENDIENTE de visto bueno de Vic)
+- Idea de Vic: Paco y Ramón dibujados en 2D sobre el mundo 3D. Episodios previstos 6-9, todos con producto, 30-35 s; guiones propuestos en `videos/guiones_ep6_9.md`. Prueba: `videos/prueba_2d_sobre_3d.mp4`.
+- `personaje2d.js`: `dibuja2d(cx, 'paco'|'ramon', {x, y, s, t, cara, habla, mira, ladea, estira, izq, der})`. Pies en (x,y), `s` = píxeles por unidad; manos `[x, y, 'puno'|'indice'|'abierta']` respecto a la cadera. Caras: feliz, risa, sorpresa, panico, chulo, enfado, triste, duda.
+- `prueba2d.js` es la plantilla: pinta el decorado 3D (`decorado*.js`) desenfocado 3,5 px y encima los muñecos, anclados al suelo 3D con `actor()` (la escala sale de la cámara); `salto` para botes; rayas de cómic en los sustos. Subtítulos hacia y=1490, coloreados por voz. Logo fijo con `marca()`.
+- Cada episodio: su propio `epN2d.js` (copiar la plantilla, `FIN = datos.dur`, tarjeta final con producto, precio y aviso de afiliado), renderizado con `node render.js <build> --escena epN2d.js`. Voces, `voz.py`, `musica.py` y revisión como arriba (`voz.py` y `musica.py` se reescriben por episodio).
+- Rehacer la prueba en otro PC: `py preparar.py ep5`, `py voz.py <build>`, `py musica.py <build>`, `node render.js <build> --escena prueba2d.js --salida <build>/prueba2d.mp4`. Necesita `voz.py` y `musica.py` del episodio 5 (los actuales; versión del commit `ea5ddf9` del repo cuando se reescriban).
+
 ## Lecciones del episodio 1
 - TikTok: tras pulsar o durante la revisión automática, comprobar en la lista de publicaciones que quedó con reloj y fecha; el episodio 1 salió publicado sin querer (causa no identificada).
 - YouTube tiene límite diario de subidas (`uploadLimitExceeded`).
