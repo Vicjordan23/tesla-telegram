@@ -1,9 +1,9 @@
 ## YouTube
 TITULO: Tu Tesla se queda sin batería contigo dentro: ¿sabes salir?
 Delante, la palanca junto a los botones de las ventanillas. Detrás, en muchos modelos, un cable bajo una tapa. Solo para emergencias: puede dañar la ventanilla. Los pasos cambian según modelo y año: compruébalo en el manual de tu coche.
-Manual, puerta delantera (Model Y): https://www.tesla.com/ownersmanual/modely/es_mx/GUID-AAD769C7-88A3-4695-987E-0E00025F64E0.html
-Manual, puertas sin electricidad (Model 3): https://www.tesla.com/ownersmanual/model3/es_es/GUID-A7A60DC7-E476-4A86-9C9C-10F4A276AB8B.html
-Guía para tu Tesla: https://chollesla.es/guias/primera-semana-con-tu-tesla-checklist?utm_source=youtube&utm_medium=social&utm_campaign=ep5
+Manual (Model Y): https://www.tesla.com/ownersmanual/modely/es_es/GUID-A7A60DC7-E476-4A86-9C9C-10F4A276AB8B.html
+Manual (Model 3): https://www.tesla.com/ownersmanual/model3/es_es/GUID-A7A60DC7-E476-4A86-9C9C-10F4A276AB8B.html
+Guía paso a paso: https://chollesla.es/guias/tesla-sin-bateria-como-salir?utm_source=youtube&utm_medium=social&utm_campaign=ep5
 Chollesla no es una web oficial de Tesla.
 #Tesla #Model3 #ModelY #TeslaEspaña #TrucosTesla
 
@@ -26,4 +26,4 @@ Guárdalo y enséñaselo a quien use tu coche. Los pasos cambian según modelo y
 TITULO: Cómo salir de tu Tesla sin batería
 Delante, la palanca junto a los botones de las ventanillas. Detrás, en muchos modelos, un cable bajo una tapa. Solo para emergencias. Compruébalo en el manual de tu coche. Chollesla no es una web oficial de Tesla.
 #Tesla #Model3 #ModelY
-ENLACE: https://chollesla.es/guias/primera-semana-con-tu-tesla-checklist?utm_source=pinterest&utm_medium=social&utm_campaign=ep5
+ENLACE: https://chollesla.es/guias/tesla-sin-bateria-como-salir?utm_source=pinterest&utm_medium=social&utm_campaign=ep5
