@@ -14,6 +14,7 @@ Reglas:
 import datetime
 import fnmatch
 import hashlib
+import os
 import re
 import shutil
 import subprocess
@@ -129,6 +130,12 @@ def main():
     if not git("diff", "--cached", "--name-only").strip():
         print("Nada que confirmar.")
         return
+    # En un ordenador recién montado git no tiene autor configurado: se usa el anónimo de GitHub.
+    for variable, valor in (("NAME", "Vicjordan23"), ("EMAIL", "Vicjordan23@users.noreply.github.com")):
+        for rol in ("AUTHOR", "COMMITTER"):
+            clave = "user." + variable.lower()
+            if not subprocess.run(["git", "-C", str(CLON), "config", clave], capture_output=True).stdout.strip():
+                os.environ.setdefault(f"GIT_{rol}_{variable}", valor)
     git("commit", "-q", "-m", mensaje)
     git("pull", "-q", "--rebase")
     git("push", "-q")

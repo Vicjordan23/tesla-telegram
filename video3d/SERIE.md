@@ -51,10 +51,10 @@ Cambian la situación, el escenario y el producto (ideas: garaje, lavado, campin
 - Como el vídeo no lleva rótulo de publicidad, **siempre** se marca en la red: TikTok «Contenido de marca» (+ «Generado por IA»), YouTube «promoción de pago»; texto con `#publi` y el aviso de afiliado.
 - Textos por red en `videos/<nombre>.txt` con el tag de cada canal (copiar el formato de `videos/short_frunk_luz_3d.txt`).
 
-## Cómo se produce
-Carpeta de trabajo fuera de Drive, una por episodio: `%USERPROFILE%\proyectos\video3d_build_epN` (`npm i three puppeteer-core` si falta; Python con `imageio-ffmpeg`, `numpy`, `Pillow`; Chrome instalado).
+## Cómo se produce (vale para cualquier ordenador)
+Primero, siempre: `py proyecto/video3d/preparar.py epN`. Crea la carpeta de trabajo fuera de Drive `%USERPROFILE%\proyectos\video3d_build_epN`, instala las librerías de Python y Node (versiones fijas en `requisitos.txt` y `package.json`), comprueba Chrome y copia las voces de Drive si ya existen. Necesita Python 3, Node 22 o posterior, Git y Chrome; si falta algo, lo dice con la orden para instalarlo. Las órdenes de abajo se ejecutan desde `proyecto/video3d`.
 
-Voces: en AI Studio generar una toma por personaje (todas sus frases seguidas, separadas por `<long pause>`), descargar el WAV y guardarlo como `<build>/gemini/{narra,ramon,paco}.wav`. `voz.py` trocea por silencios (revisar que las letras/s que imprime sean parejas, 10–20), acelera un 12 % sin cambiar el tono y estima el tiempo de cada palabra. Si el volumen final queda por debajo de −15 LUFS: `-c:v copy -af "volume=1.4dB,alimiter=limit=0.84:level=false"`.
+Voces: `py tomas.py` imprime el texto de cada toma. En AI Studio (Chrome con la cuenta de Google de Vic) generar una toma por personaje (todas sus frases seguidas, separadas por `<long pause>`), descargar el WAV, guardarlo como `<build>/gemini/{narra,ramon,paco}.wav` **y copiar los tres (más `cortes.json`, si se usa) a `proyecto/videos/voces_nuevas/epN/`** para que el episodio se pueda rehacer en otro PC. `voz.py` trocea por silencios (revisar que las letras/s que imprime sean parejas, 10–20), acelera un 12 % sin cambiar el tono y estima el tiempo de cada palabra. Si el volumen final queda por debajo de −15 LUFS: `-c:v copy -af "volume=1.4dB,alimiter=limit=0.84:level=false"`.
 
 ```
 py voz.py <build>                          # trocea las voces -> web/timeline.json
@@ -64,6 +64,10 @@ py hoja.py <build>
 node render.js <build> --salida <build>/video.mp4
 py revisar.py <build>                      # control técnico + hojas a 1 foto/s
 ```
+
+### Qué viaja entre ordenadores y qué no
+- **Sí** (Drive; el código y los textos también en GitHub): esta carpeta `video3d/`, los vídeos y textos de `proyecto/videos/`, las voces descargadas (solo Drive).
+- **No**: la carpeta de trabajo (la rehace `preparar.py`), las sesiones de Chrome (Google, Meta, TikTok, YouTube: Vic debe tenerlas iniciadas), el acceso a GitHub para subir (la primera vez puede abrir una ventana de inicio de sesión que completa Vic), las claves de la API de YouTube (`%USERPROFILE%\.chollesla`; sin ellas se sube por Chrome) y la tarea programada de YouTube (solo existe en el PC DESKTOP-5H9OKTF).
 
 Piezas reutilizables: `personaje.js` (muñecos, poses, caras), `decorado.js` (coches, calle, ferretería, restaurante, laboratorio, objetos), `marca.js`, `render.js`, `hoja.py`, `revisar.py`.
 `decorado3.js` (episodio 3: jardín, barbacoa, humo, mesa) y `decorado2.js` (episodio 2: habitáculo con pantalla dibujable, carretera, ovejas, caja, demostración de reflejos).

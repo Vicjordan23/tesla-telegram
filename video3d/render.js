@@ -8,7 +8,21 @@ const { spawn, execFileSync } = require('child_process');
 const build = path.resolve(process.argv[2]);
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const puppeteer = require(path.join(build, 'node_modules', 'puppeteer-core'));
-const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const CHROME = [process.env.CHROME_PATH,
+  'C:/Program Files/Google/Chrome/Application/chrome.exe',
+  'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+  path.join(process.env.LOCALAPPDATA || '', 'Google/Chrome/Application/chrome.exe'),
+].find((c) => c && fs.existsSync(c));
+
+// ffmpeg viene con imageio-ffmpeg; según el PC, Python se llama `python` o `py`.
+function rutaFfmpeg() {
+  for (const py of ['python', 'py']) {
+    try {
+      return execFileSync(py, ['-c', 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())'], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    } catch (e) { /* probar el siguiente */ }
+  }
+  throw new Error('No encuentro Python con imageio-ffmpeg: ejecutar py preparar.py');
+}
 
 const HTML = `<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">
 <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
@@ -61,7 +75,7 @@ const servidor = http.createServer((req, res) => {
     }
     console.log('fotos:', n, tiempos.map((x) => x.toFixed(2)).join(' '));
   } else {
-    const ff = execFileSync('python', ['-c', 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())']).toString().trim();
+    const ff = rutaFfmpeg();
     const salida = path.resolve(arg('--salida') || path.join(build, 'video.mp4'));
     const p = spawn(ff, ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(info.fps), '-i', '-',
       '-i', path.join(build, 'audio.wav'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p',

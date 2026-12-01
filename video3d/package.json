@@ -1,0 +1,9 @@
+{
+  "name": "video3d_build",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "puppeteer-core": "25.19.0",
+    "three": "0.187.0"
+  }
+}
