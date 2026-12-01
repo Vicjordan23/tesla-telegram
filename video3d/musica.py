@@ -121,11 +121,18 @@ def bocina():
     return (np.sin(2 * np.pi * 370 * t) + np.sin(2 * np.pi * 466 * t)) * 0.4 * np.minimum(1, t * 90) * np.minimum(1, (0.28 - t) * 40)
 
 
+def momento(L, lin, palabra, extra=0.0):
+    for p in L[lin]["palabras"]:
+        if palabra.lower() in p["w"].lower():
+            return p["t"] + extra
+    return L[lin]["t0"] + extra
+
+
 def musica(dur, L):
-    """Tres estados: pícara (Am), silencio tenso cuando Ramón se calla, triunfal (C) con el truco."""
+    """Tres estados: pícara (Am), silencio tenso cuando salta la luz, triunfal (C) al aparecer el reno."""
     m = np.zeros(int(dur * SR))
-    corte = L["callado"]["t0"] + 0.35
-    triunfo = L["truco"]["t0"] - 0.1
+    corte = momento(L, "salta", "luz", -0.1)
+    triunfo = momento(L, "reno", "hinchable", -0.35)
     picara = [(45, (69, 72, 76)), (41, (65, 69, 72)), (43, (67, 71, 74)), (40, (64, 68, 71))]
     feliz = [(48, (72, 76, 79)), (43, (71, 74, 79)), (45, (72, 76, 81)), (41, (72, 77, 81))]
     t, n = 0.0, 0
@@ -163,44 +170,46 @@ def efectos(dur, L, datos):
     s = np.zeros(int(dur * SR))
 
     def w(lin, palabra, extra=0.0):
-        for p in L[lin]["palabras"]:
-            if palabra.lower() in p["w"].lower():
-                return p["t"] + extra
-        return L[lin]["t0"] + extra
+        return momento(L, lin, palabra, extra)
 
     for l in datos["lineas"][1:]:
-        if l["id"] not in ("callado", "enlace"):
+        if l["id"] not in ("reno", "enlace"):
             poner(s, l["t0"] - 0.16, zumbido(), 0.22)
     poner(s, 0.0, zumbido(0.6), 0.45)
     for k in range(3):
-        poner(s, w("gancho", "tres", -0.1 + 0.28 * k), pop(), 0.5)
-    poner(s, w("datos", "datos"), campana(91, 0.8), 0.30)
-    poner(s, w("bateria", "basura", -0.3), zumbido(0.45), 0.45)
-    poner(s, w("bateria", "basura", 0.2), golpe(0.6), 0.55)
-    for lin in ("garantia", "fuego", "barras"):
-        d = -0.05 if lin == "garantia" else 0.0
-        poner(s, L[lin]["t0"] + d + 0.15, golpe(0.45), 0.55)
-        poner(s, L[lin]["t0"] + d + 0.15, clic(), 0.6)
-    poner(s, w("garantia", "ocho"), campana(88, 0.9), 0.28)
-    for k in range(7):
-        poner(s, w("garantia", "ochenta", -0.35) + k * 0.11, pop(), 0.16)
-    poner(s, L["arden"]["t0"] - 0.1, subida(0.4), 0.35)
-    poner(s, L["arden"]["t0"], golpe(0.8), 0.55)
+        poner(s, w("gancho", "tres", -0.15 + 0.25 * k), pop(), 0.5)
+    poner(s, w("gancho", "ningún"), disco_rayado(), 0.16)
+    poner(s, w("langostinos", "soltado", -0.1), golpe(0.5), 0.35)
+    poner(s, w("atasco", "te", -0.1), zumbido(1.0), 0.35)
+    poner(s, w("atasco", "congelas", -0.1), campana(100, 0.9), 0.30)
+    poner(s, w("atasco", "congelas", -0.05), golpe(0.5), 0.45)
+    for lin in ("calor", "red", "campos"):
+        poner(s, L[lin]["t0"] + 0.2, golpe(0.45), 0.55)
+        poner(s, L[lin]["t0"] + 0.2, clic(), 0.6)
+    for k in range(12):
+        poner(s, w("calor", "doce", -0.15) + k * 0.09, clic(), 0.18)
+    poner(s, w("calor", "veinte", -0.3), campana(88, 0.9), 0.28)
+    poner(s, w("calor", "menos", -0.05), subida(0.9), 0.18)
+    poner(s, w("calor", "menos", 0.85), campana(91, 0.9), 0.26)
+    poner(s, w("apagon", "luz", -0.15), disco_rayado(), 0.22)
+    for k in range(5):
+        poner(s, w("apagon", "luz", -0.1) + k * 0.17, clic(), 0.45)
+    poner(s, w("red", "uno", -0.25), campana(88, 1.0), 0.30)
+    poner(s, L["artilleria"]["t0"], subida(1.1), 0.25)
+    poner(s, L["micro"]["t0"], zumbido(1.2), 0.40)
+    poner(s, L["micro"]["t0"] + 0.1, campana(96, 0.7), 0.30)
+    for k in range(11):
+        poner(s, w("campos", "once", -0.2) + k * 0.07, pop(), 0.18)
+    poner(s, w("campos", "todos", 0.7), campana(91, 1.0), 0.30)
+    poner(s, w("salta", "luz", -0.5), subida(0.4), 0.35)
+    poner(s, w("salta", "luz", -0.1), golpe(0.9), 0.70)
+    poner(s, w("salta", "luz", -0.1), clic(), 0.8)
+    poner(s, L["salta"]["t1"] + 0.1, campana(108, 0.06), 0.3)
+    poner(s, L["salta"]["t1"] + 0.35, campana(108, 0.06), 0.3)
+    poner(s, w("reno", "hinchable", -0.45), golpe(0.7), 0.5)
     for k in range(8):
-        poner(s, w("fuego", "ocho", -0.2) + k * 0.08, pop(), 0.22)
-    poner(s, L["cartucho"]["t0"], subida(1.1), 0.25)
-    poner(s, L["humo"]["t0"], zumbido(1.2), 0.40)
-    poner(s, w("barras", "setenta", -0.3), subida(0.8), 0.22)
-    poner(s, w("barras", "setenta", 0.6), campana(88, 1.0), 0.30)
-    poner(s, L["callado"]["t0"] + 0.35, disco_rayado(), 0.30)
-    for ini in (L["callado"]["t1"] + 0.05, L["callado"]["t1"] + 0.5):
-        for k in range(5):
-            poner(s, ini + k * 0.045, campana(108, 0.05), 0.30)
-    poner(s, L["truco"]["t0"], campana(84, 1.0), 0.30)
-    poner(s, w("truco", "conduciendo", -1.5), subida(1.2), 0.20)
-    poner(s, w("truco", "conduciendo", 0.1), campana(91, 1.2), 0.35)
-    poner(s, w("postre", "pag"), clic(), 0.5)
-    poner(s, w("postre", "pag", 0.07), campana(79, 0.5), 0.3)
+        poner(s, w("reno", "diez", -0.2) + k * 0.12, campana(96 + (k % 4) * 2, 0.3), 0.18)
+    poner(s, w("polvorones", "polvorones"), pop(), 0.4)
     poner(s, L["enlace"]["t1"] + 0.15, pop(), 0.5)
     poner(s, datos["final"], golpe(0.7), 0.45)
     poner(s, datos["final"] + 0.25, campana(84, 1.6), 0.35)

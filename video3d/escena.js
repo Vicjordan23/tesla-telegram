@@ -4,10 +4,10 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { Muneco, toon } from './personaje.js';
+import { Muneco } from './personaje.js';
 import { marca } from './marca.js';
 import * as D from './decorado.js';
-import * as G from './decorado3.js';
+import * as N from './decorado4.js';
 
 const W = 1080, H = 1920;
 const datos = await (await fetch('timeline.json')).json();
@@ -41,20 +41,8 @@ const cielo = new THREE.Mesh(new THREE.SphereGeometry(150, 32, 16), new THREE.Sh
   fragmentShader: 'uniform vec3 arriba; uniform vec3 abajo; varying vec3 p; void main(){float h=clamp(normalize(p).y*2.6,0.,1.); gl_FragColor=vec4(mix(abajo,arriba,pow(h,.7)),1.);\n#include <colorspace_fragment>\n}',
 }));
 escena.add(cielo);
-const estrellas = (() => {
-  const v = [];
-  for (let i = 0; i < 900; i++) {
-    const a = D.azar() * Math.PI * 2, h = 0.04 + D.azar() * 0.9, r = 140;
-    v.push(Math.cos(a) * r * Math.sqrt(1 - h * h), r * h, Math.sin(a) * r * Math.sqrt(1 - h * h));
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
-  return new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffffff, size: 2.4, sizeAttenuation: false, transparent: true }));
-})();
-const luna = new THREE.Mesh(new THREE.SphereGeometry(3.2, 32, 20), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 1.55, 1.7) }));
-escena.add(estrellas, luna);
 
-// ---------- luces (siempre las mismas; cada plano las recoloca) ----------
+// ---------- luces (siempre las mismas; cada plano las ajusta) ----------
 const hemi = new THREE.HemisphereLight(0xffffff, 0x556644, 1);
 const sol = new THREE.DirectionalLight(0xffffff, 2);
 sol.castShadow = true;
@@ -62,39 +50,29 @@ sol.shadow.mapSize.set(2048, 2048);
 Object.assign(sol.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, far: 80 });
 sol.shadow.bias = -0.0006;
 sol.shadow.normalBias = 0.03;
-escena.add(hemi, sol, sol.target);
-const foco = (tam) => {
-  const s = new THREE.SpotLight(0xffffff, 0, 0, 0.7, 0.35, 0);
-  s.castShadow = true;
-  s.shadow.mapSize.set(tam, tam);
-  s.shadow.bias = -0.0008;
-  s.shadow.normalBias = 0.02;
-  s.shadow.camera.near = 0.1;
-  escena.add(s, s.target);
-  return s;
-};
-const focoR = foco(1024);
-const anillo = Array.from({ length: 8 }, () => foco(512));
-const relleno = new THREE.PointLight(0xffffff, 0, 9, 1);
-escena.add(relleno);
+const relleno = new THREE.PointLight(0xffffff, 0, 11, 1);
+escena.add(hemi, sol, sol.target, relleno);
 
 // ---------- escenarios ----------
-const jar = G.jardin();
-const grill = G.barbacoa();
-const nube = G.humo();
-const mesa = G.mesaPostre();
-const tenazas = G.pinzas(), pila = G.bateria(), tacho = G.cubo(), dossier = G.carpeta();
-const cocheP = D.coche(0xd6303f);
-const coche = cocheP;
-cocheP.g.position.set(1.6, 0, -6.2);
-cocheP.g.rotation.y = -0.55;
-escena.add(jar, grill, nube, mesa, tenazas, pila, tacho, dossier, cocheP.g);
+const sala = N.salon();
+const mesa = N.mesaNavidad();
+const exterior = N.nevada();
+const urbe = N.ciudad();
+const micro = N.microondas();
+const ciervo = N.reno();
+const cubito = N.hielo();
+const gamba = N.langostinoSuelto(), dulce = N.polvoron();
+const cocheP = D.coche(0xd6303f), cocheR = D.coche(0x2f62c9), cocheM = D.coche(0xd6303f);
+micro.plato.add(cocheM.g);
+cocheM.g.scale.setScalar(0.56);
+cocheM.g.position.y = 0.04;
+escena.add(sala, mesa, exterior, urbe, micro, ciervo, cubito, gamba, dulce, cocheP.g, cocheR.g);
 const paco = new Muneco({ cuerpo: 0x1fb6a6, gorro: 0xffc43d });
 const ramon = new Muneco({ cuerpo: 0xf47b20, gorro: 0x33384a, bigote: true, ancho: 1.22 });
 escena.add(paco.g, ramon.g);
 
 function ver(...cosas) {
-  for (const o of [jar, grill, mesa, cocheP.g]) o.visible = false;
+  for (const o of [sala, mesa, exterior, urbe, micro, ciervo, cocheP.g, cocheR.g]) o.visible = false;
   for (const o of cosas) o.visible = true;
 }
 
@@ -105,6 +83,11 @@ const salta = (v) => { v = clamp(v); const c = 1.9; return 1 + (c + 1) * (v - 1)
 const mix = (a, b, k) => a + (b - a) * k;
 const v3 = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)];
 const palabra = (id, trozo) => (L[id].palabras.find((p) => p.w.toLowerCase().includes(trozo)) || L[id].palabras[0]).t;
+// n-ésima aparición (0 = primera) de una palabra exacta dentro de una frase
+const palabraN = (id, w, n) => {
+  const c = L[id].palabras.filter((p) => p.w.toLowerCase() === w);
+  return (c[n] || c[0] || L[id].palabras[0]).t;
+};
 
 function habla(quien, t) {
   const voz = quien === ramon ? 'ramon' : 'paco';
@@ -121,7 +104,11 @@ function mano(m, i) {
   m.g.updateMatrixWorld(true);
   return m.brazos[i].mano.getWorldPosition(new THREE.Vector3()).toArray();
 }
-const suma = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+function agarra(objeto, m, i, dx = 0, dy = 0.1, dz = 0.12) {
+  const p = mano(m, i);
+  objeto.visible = true;
+  objeto.position.set(p[0] + dx, p[1] + dy, p[2] + dz);
+}
 function mira(pos, hacia, fov = 50) {
   camara.position.set(...pos);
   camara.fov = fov;
@@ -132,21 +119,59 @@ function cam(k, de, a, miraDe, miraA = miraDe, fov = 50, fovA = fov) {
   mira(v3(de, a, e), v3(miraDe, miraA, e), mix(fov, fovA, e));
 }
 
-// n: 0 = atardecer, 1 = noche
-const C = (h) => new THREE.Color(h);
-function ambiente(n) {
-  cieloU.arriba.value.copy(C(0x2f7fe0)).lerp(C(0x050a22), n);
-  cieloU.abajo.value.copy(C(0xffc58a)).lerp(C(0x23335e), n);
-  hemi.color.copy(C(0xdcecff)).lerp(C(0x7c92d8), n);
-  hemi.groundColor.copy(C(0x6b7a4a)).lerp(C(0x1d2430), n);
-  hemi.intensity = mix(1.35, 0.7, n);
-  sol.color.copy(C(0xffe0b0)).lerp(C(0x9db4ff), n);
-  sol.intensity = mix(2.1, 0.55, n);
-  sol.position.set(mix(7, -6, n), mix(11, 12, n), 9);
+// ---------- ambientes ----------
+function cieloDe(arriba, abajo) {
+  cieloU.arriba.value.setHex(arriba);
+  cieloU.abajo.value.setHex(abajo);
+}
+function iluminar(h1, h2, ih, cs, is, pos = [4, 10, 9]) {
+  hemi.color.setHex(h1);
+  hemi.groundColor.setHex(h2);
+  hemi.intensity = ih;
+  sol.color.setHex(cs);
+  sol.intensity = is;
+  sol.position.set(...pos);
   sol.target.position.set(0, 0, 0);
-  estrellas.material.opacity = ease(n * 1.4 - 0.4);
-  luna.position.set(-26, mix(8, 40, ease(n)), -95);
-  luna.visible = n > 0.55;
+}
+// salón: on = 1 con luz, 0 apagón
+function cena(t, on = 1, conMesa = true) {
+  cieloDe(0x1a1024, 0x2a1830);
+  ver(sala, ...(conMesa ? [mesa] : []));
+  sala.pinta(t, on);
+  mesa.vela(t);
+  mesa.position.set(0, 0, 0.35);
+  if (on > 0.5) iluminar(0xfff0dc, 0x6a3a30, 1.25, 0xffe2bc, 1.7);
+  else iluminar(0x7d93d8, 0x1a1c30, 0.75, 0x93aaff, 0.75, [-5, 9, 8]);
+  relleno.position.set(0.9, 2.6, 1.2);
+  relleno.color.setHex(0xffaa52);
+  relleno.intensity = on > 0.5 ? 0.9 : 1.15 + 0.15 * Math.sin(t * 13);
+}
+function invierno(t) {
+  cieloDe(0x08122e, 0x3a5288);
+  ver(exterior);
+  exterior.pon(t);
+  iluminar(0xb9ccff, 0x4a5680, 0.95, 0xcfdcff, 1.05, [-6, 11, 8]);
+}
+function atasco(t) {
+  invierno(t);
+  cocheP.g.visible = cocheR.g.visible = true;
+  cocheP.g.position.set(-2.7, 0, -4.6);
+  cocheP.g.rotation.set(0, 0.35, 0);
+  cocheR.g.position.set(2.8, 0, -6.4);
+  cocheR.g.rotation.set(0, -0.35, 0);
+  relleno.position.set(0.4, 2.9, 2.6);
+  relleno.color.setHex(0xffd2a0);
+  relleno.intensity = 1.25;
+  hemi.color.setHex(0xeee6e4);
+}
+function noche(t, f) {
+  cieloDe(0x070b22, 0x263566);
+  ver(urbe);
+  urbe.apaga(f);
+  iluminar(0xaebfff, 0x2a2c48, 1.0 - 0.25 * f, 0xdfe6ff, 1.2 - 0.4 * f);
+  relleno.position.set(0, 2.5, 2.2);
+  relleno.color.setHex(0xffc070);
+  relleno.intensity = 0.8 * (1 - f) + 0.25;
 }
 
 // ---------- rótulos 2D ----------
@@ -166,10 +191,6 @@ function texto(txt, x, y, tam, color = '#fff', escala = 1, ancho = 940) {
   cx.fillStyle = color;
   cx.fillText(txt, 0, 0, ancho);
   cx.restore();
-}
-function proyecta(p) {
-  const v = new THREE.Vector3(...p).project(camara);
-  return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H];
 }
 
 const trozos = [];
@@ -196,7 +217,7 @@ const PLANOS = [];
 const plano = (a, fn) => PLANOS.push({ a, fn });
 const rotulo = (t, desde, txt, y, tam, color) => { if (t > desde) texto(txt, W / 2, y, tam, color, salta((t - desde) / 0.3)); };
 
-function panel(x, y, w, h, color = 'rgba(8,12,30,.86)', r = 38) {
+function panel(x, y, w, h, color = 'rgba(8,12,30,.88)', r = 38) {
   cx.fillStyle = color;
   cx.beginPath();
   cx.roundRect(x, y, w, h, r);
@@ -235,7 +256,7 @@ function globo(x, y, txt, s) {
   cx.strokeStyle = '#08080c';
   cx.lineWidth = 10;
   cx.beginPath();
-  cx.roundRect(-165, -72, 330, 144, 70);
+  cx.roundRect(-190, -72, 380, 144, 70);
   cx.stroke();
   cx.fill();
   cx.beginPath();
@@ -244,347 +265,290 @@ function globo(x, y, txt, s) {
   cx.lineTo(34, 66);
   cx.fill();
   cx.fillStyle = '#10121c';
-  cx.font = `900 52px ${FUENTE}`;
+  cx.font = `900 50px ${FUENTE}`;
   cx.textAlign = 'center';
   cx.textBaseline = 'middle';
-  cx.fillText(txt, 0, 4, 290);
-  cx.restore();
-}
-function llamita(x, y, s, color) {
-  cx.save();
-  cx.translate(x, y);
-  cx.scale(s, s);
-  cx.fillStyle = color;
-  cx.beginPath();
-  cx.moveTo(0, -70);
-  cx.bezierCurveTo(20, -30, 52, -12, 46, 28);
-  cx.bezierCurveTo(40, 66, -40, 66, -46, 28);
-  cx.bezierCurveTo(-52, -4, -24, -14, -18, -36);
-  cx.bezierCurveTo(-6, -22, 2, -40, 0, -70);
-  cx.fill();
-  cx.fillStyle = '#ffe14d';
-  cx.beginPath();
-  cx.ellipse(0, 28, 18, 26, 0, 0, Math.PI * 2);
-  cx.fill();
+  cx.fillText(txt, 0, 4, 340);
   cx.restore();
 }
 
-// escena base: barbacoa en el jardín
-function fiesta(n = 0.22, quemado = 0, llama = 0.22, t = 0, fum = 0.25) {
-  ambiente(n);
-  ver(jar, grill, coche.g);
-  grill.pinta({ quemado, llama, t });
-  nube.pon(0, 1.35, 0.55, fum, t);
-  relleno.position.set(0, 1.7, 1.5);
-  relleno.color.set(0xff9a48);
-  relleno.intensity = 0.25 + llama * 0.8;
-}
-const RX = -1.15, PX = 1.35;
 function cunado(t, extra = {}) {
-  pon(ramon, extra.x ?? RX, 0, extra.z ?? -0.15, extra.ry ?? 0.22);
-  ramon.pose(extra.pose ?? { izq: [-0.7, 1.25, 0.45], der: [0.5, 1.55, 0.7] });
+  pon(ramon, extra.x ?? -1.15, 0, extra.z ?? -0.8, extra.ry ?? 0.28);
+  ramon.pose(extra.pose ?? { izq: [-0.8, 1.35, 0.5], der: [0.5, 1.75, 0.75] });
   ramon.cara(extra.cara ?? 'chulo', habla(ramon, t));
 }
-function conPinzas(t, abre = 0) {
-  const p = mano(ramon, 1);
-  tenazas.visible = true;
-  tenazas.position.set(p[0], p[1] + 0.05, p[2] + 0.05);
-  tenazas.rotation.set(0.15, 0, -0.35 + abre);
-}
 function listo(t, extra = {}) {
-  pon(paco, extra.x ?? PX, 0, extra.z ?? 0.15, extra.ry ?? -0.3);
-  paco.pose(extra.pose ?? { izq: [-0.5, 1.15, 0.45], der: [0.55, 1.0, 0.1] });
+  pon(paco, extra.x ?? 1.25, 0, extra.z ?? -0.8, extra.ry ?? -0.3);
+  paco.pose(extra.pose ?? { izq: [-0.55, 1.35, 0.65], der: [0.55, 1.35, 0.65] });
   paco.cara(extra.cara ?? 'feliz', habla(paco, t));
 }
-// Paco con la carpeta delante del pecho
-function conCarpeta(t, extra = {}, sube = 1) {
-  const y = mix(0.7, extra.alto ?? 1.5, sube);
-  listo(t, { ...extra, pose: { izq: [-0.45, y - 0.1, 0.55], der: [0.45, y - 0.1, 0.55], inclina: extra.inclina ?? 0 } });
-  paco.g.updateMatrixWorld(true);
-  const p = paco.g.localToWorld(new THREE.Vector3(0, y, 0.66));
-  dossier.visible = true;
-  dossier.position.copy(p);
-  dossier.rotation.set(-0.08, paco.g.rotation.y, 0);
-  dossier.scale.setScalar(extra.esc ?? 0.85);
+// Paco explicando: señala hacia arriba, bajo el panel de datos
+function explica(t, cara = 'chulo') {
+  const m = Math.sin(t * 5) * 0.07;
+  listo(t, { x: 1.25, z: 0.2, ry: -0.25, cara, pose: { izq: [-0.5, 1.15, 0.45], der: [0.7, 2.55 + m, 0.35] } });
 }
+const CAM_DATOS = [[1.5, 3.1, 8.4], [1.25, 3.0, 7.8], [1.3, 3.0, 0.2]];
+const camDatos = (k) => cam(k, CAM_DATOS[0], CAM_DATOS[1], CAM_DATOS[2], CAM_DATOS[2], 50, 49);
 
-// 1 · tres bulos antes de las chuletas
+// 1 · llega con tres bulos y ningún regalo
 plano(0, (t, k) => {
-  fiesta(0.15, 0.1, 0.3, t);
-  const m = Math.sin(t * 12);
-  cunado(t, { x: -0.25, ry: 0.05, pose: { izq: [-0.85, 1.9 + 0.2 * m, 0.4], der: [0.8, 1.9 - 0.2 * m, 0.5], inclina: -0.05 }, cara: 'risa' });
-  conPinzas(t, 0.2 * m);
-  cam(k, [0.5, 2.6, 6.4], [0.1, 2.5, 7.0], [-0.2, 2.35, 0], [-0.2, 2.4, 0], 50, 50);
+  cena(t, 1, false);
+  const m = Math.sin(t * 11);
+  const anda = ease(t / 1.4);
+  cunado(t, { x: -0.1, z: mix(-1.6, 0.4, anda), ry: 0.04, cara: 'risa', pose: { izq: [-1.0, 1.8 + 0.18 * m, 0.45], der: [1.0, 1.8 - 0.18 * m, 0.45], inclina: -0.05, paso: t < 1.4 ? t * 11 : 0 } });
+  cam(k, [0.5, 2.7, 7.4], [0.1, 2.5, 6.7], [-0.1, 2.4, 0], [-0.1, 2.35, 0.2], 50, 50);
   extras.push(() => {
-    const ini = palabra('gancho', 'tres') - 0.1;
-    globo(300, 480, '¡BATERÍA!', 1.45 * salta((t - ini) / 0.25));
-    globo(785, 650, '¡FUEGO!', 1.45 * salta((t - ini - 0.28) / 0.25));
-    globo(700, 350, '¡HUMO!', 1.45 * salta((t - ini - 0.56) / 0.25));
+    const ini = palabra('gancho', 'tres') - 0.15;
+    const g = (d) => 1.3 * salta((t - ini - d) / 0.25);
+    globo(285, 470, '¡NIEVE!', g(0));
+    globo(795, 640, '¡APAGÓN!', g(0.25));
+    globo(720, 340, '¡MICROONDAS!', g(0.5));
   });
 });
-plano(palabra('gancho', 'antes') - 0.1, (t, k) => {
-  fiesta(0.15, 0.15, 0.35, t);
+plano(palabra('gancho', 'ningún') - 0.12, (t, k) => {
+  cena(t, 1, false);
+  cunado(t, { x: -0.1, z: 0.4, ry: 0.05, cara: 'chulo', pose: { izq: [-1.15, 1.55, 0.5], der: [1.15, 1.55, 0.5], ladea: 0.1 } });
+  cam(k, [-0.1, 2.5, 6.3], [-0.1, 2.4, 5.6], [-0.1, 2.15, 0.4], undefined, 48, 46);
+  extras.push(() => rotulo(t, palabra('gancho', 'ningún'), '0 REGALOS 🎁', 440, 122, '#ffe14d'));
+});
+// 2 · antes de los langostinos
+plano(L.langostinos.t0 - 0.1, (t, k) => {
+  cena(t);
   cunado(t, { cara: 'risa' });
-  conPinzas(t);
+  agarra(gamba, ramon, 1);
   listo(t, { cara: 'duda' });
-  cam(k, [0.9, 2.9, 10.6], [0.2, 2.7, 9.4], [0, 1.8, -0.4], undefined, 50, 49);
-  extras.push(() => rotulo(t, palabra('gancho', 'antes'), '3 BULOS 🔥', 420, 130, '#ffe14d'));
+  cam(k, [0.8, 3.5, 10.4], [0.2, 3.1, 9.2], [0, 1.95, -0.4], undefined, 50, 49);
+  extras.push(() => rotulo(t, palabra('langostinos', 'soltado') - 0.1, 'BULO Nº 1…', 430, 108, '#ff5252'));
 });
-// 2 · Paco venía con datos
-plano(L.datos.t0 - 0.1, (t, k) => {
-  fiesta(0.2, 0.2, 0.2, t);
-  const sube = salta((t - palabra('datos', 'venía') + 0.1) / 0.45);
-  conCarpeta(t, { ry: -0.22, cara: 'chulo' }, sube);
-  cam(k, [0.9, 2.3, 6.4], [1.05, 2.15, 5.3], [1.25, 1.9, 0.2], undefined, 46, 42);
-  extras.push(() => rotulo(t, palabra('datos', 'datos') - 0.08, '📁 CON DATOS', 440, 104, '#7dff9b'));
+// 3a · yo no digo nada, pero…
+plano(L.atasco.t0 - 0.12, (t, k) => {
+  cena(t);
+  const e = ease(k);
+  cunado(t, { x: -0.85, z: -0.7, ry: 0.15, cara: 'chulo', pose: { izq: [-0.7, 1.3, 0.55], der: [0.8, 1.75, 0.7], inclina: 0.08 + 0.1 * e } });
+  agarra(gamba, ramon, 1);
+  cam(k, [-0.5, 2.9, 6.4], [-0.75, 2.7, 4.7], [-0.85, 2.4, -0.7], undefined, 46, 40);
 });
-// 3 · bulo 1: la batería a la basura
-plano(L.bateria.t0 - 0.12, (t, k) => {
-  fiesta(0.2, 0.25, 0.25, t);
-  const tira = ease((t - palabra('bateria', 'basura') + 0.3) / 0.5);
-  cunado(t, { x: -0.1, z: 0.9, ry: -0.15, pose: tira < 0.45
-    ? { izq: [-0.62, 2.95, 0.35], der: [0.62, 2.95, 0.35], inclina: -0.08 }
-    : { izq: [-1.05, 1.7, 0.45], der: [0.2, 1.8, 0.75], inclina: 0.1, ladea: 0.2 } });
-  tacho.visible = true;
-  tacho.position.set(-1.65, 0, 1.55);
-  pila.visible = true;
-  const a = [-0.15, 3.32, 1.25], b = [-1.65, 0.8, 1.55];
-  pila.position.set(mix(a[0], b[0], tira), mix(a[1], b[1], tira) + Math.sin(Math.PI * tira) * 0.9, mix(a[2], b[2], tira));
-  pila.rotation.set(0, -0.15, tira * 2.4);
-  cam(k, [-0.2, 2.9, 9.6], [-0.6, 2.7, 8.6], [-0.65, 2.05, 0.9], undefined, 50, 49);
-  extras.push(() => rotulo(t, L.bateria.t0, 'BULO Nº 1', 380, 100, '#ff5252'));
-});
-// 4a · sello y garantía
-plano(L.garantia.t0 - 0.1, (t, k) => {
-  fiesta(0.25, 0.3, 0.2, t);
-  conCarpeta(t, { ry: -0.2, cara: 'chulo', alto: 1.35 });
-  cam(k, [1.0, 2.9, 7.4], [1.15, 2.85, 6.6], [1.3, 2.75, 0.2], undefined, 50, 47);
+// 3b · nevada y atasco: Paco acaba hecho un cubito
+plano(palabra('atasco', 'te') - 0.1, (t, k) => {
+  atasco(t);
+  const f = palabra('atasco', 'congelas') - 0.1;
+  const helado = t > f;
+  listo(t, { x: 0.15, z: 0.2, ry: -0.05, cara: helado ? 'cegado' : 'sorpresa', pose: { izq: [-0.15, 1.55, 0.6], der: [0.2, 1.45, 0.62], ladea: Math.sin(t * 40) * 0.025 } });
+  if (helado) {
+    cubito.visible = true;
+    cubito.position.set(0.15, 0, 0.2);
+    cubito.scale.setScalar(0.6 + 0.4 * salta((t - f) / 0.3));
+  }
+  cam(k, [0.9, 3.3, 10.4], [0.35, 2.9, 8.6], [0.1, 2.05, 0], undefined, 50, 48);
   extras.push(() => {
-    const g = palabra('garantia', 'ocho') - 0.1;
-    sello(t, L.garantia.t0 - 0.05, W / 2, 430, 0.95);
-    if (t > g) {
-      const s = salta((t - g) / 0.3);
-      texto('8 AÑOS', W / 2, 660, 170, '#7dff9b', s);
-      texto('DE GARANTÍA', W / 2, 800, 84, '#fff', s);
-    }
+    rotulo(t, L.atasco.t0 + 1.0, 'ATASCO + NEVADA', 400, 90, '#9ff3ff');
+    rotulo(t, f, '−10 °C 🥶', 540, 140, '#fff');
   });
 });
-// 4b · 85 % a 320.000 km
-plano(palabra('garantia', 'y') - 0.1, (t, k) => {
-  fiesta(0.3, 0.35, 0.2, t);
-  conCarpeta(t, { ry: -0.2, cara: 'feliz', alto: 1.35 });
-  cam(k, [1.5, 3.1, 8.4], [1.25, 3.0, 7.8], [1.3, 3.0, 0.2], undefined, 50, 49);
+// 4a · lo que gasta la calefacción
+plano(L.calor.t0 - 0.1, (t, k) => {
+  atasco(t);
+  explica(t);
+  camDatos(k);
   extras.push(() => {
-    const ini = palabra('garantia', 'gran') - 0.15;
-    const km = palabra('garantia', 'trescientos') - 0.1;
-    const pct = palabra('garantia', 'ochenta') - 0.35;
-    const lleno = mix(1, 0.85, ease((t - pct) / 0.9));
-    panel(70, 280, 940, 700);
-    texto('MODEL 3 / Y DE GRAN AUTONOMÍA', W / 2, 345, 48, '#9ff3ff', salta((t - ini) / 0.3));
-    if (t > km) texto('A LOS 320.000 km', W / 2, 440, 76, '#fff', salta((t - km) / 0.3));
+    const horas = palabra('calor', 'doce') - 0.15;
+    const kwh = palabra('calor', 'veinte') - 0.3;
+    panel(70, 280, 940, 690);
+    texto('PARADO EN UN ATASCO', W / 2, 345, 62, '#9ff3ff', 1);
+    texto('con calefacción, a −10 °C', W / 2, 415, 44, '#cfd6e8', 1);
+    if (t <= horas) texto('❄️ 🚗 ❄️', W / 2, 640, 150, '#fff', 1 + 0.06 * Math.sin(t * 6));
+    if (t > horas) {
+      const h = Math.round(12 * ease((t - horas) / 1.1));
+      texto(`${h} HORAS`, W / 2, 545, 140, '#fff', salta((t - horas) / 0.3));
+    }
+    if (t > kwh) texto('18–24 kWh', W / 2, 720, 150, '#7dff9b', salta((t - kwh) / 0.3));
+    texto('Dato del ADAC, club del automóvil alemán (2023)', W / 2, 900, 34, '#cfd6e8', 1);
+    sello(t, L.calor.t0 + 0.05, 820, 1070, 0.6);
+  });
+});
+// 4b · menos de media batería
+plano(palabra('calor', 'menos') - 0.1, (t, k) => {
+  atasco(t);
+  explica(t, 'feliz');
+  camDatos(k);
+  extras.push(() => {
+    const m = palabra('calor', 'menos') - 0.05;
+    const gasto = 0.4 * ease((t - m) / 1.0);
+    panel(70, 280, 940, 690);
+    texto('EN UNA BATERÍA DE 60 kWh', W / 2, 345, 56, '#9ff3ff', 1);
     cx.strokeStyle = '#fff';
     cx.lineWidth = 14;
     cx.beginPath();
-    cx.roundRect(190, 520, 660, 230, 34);
+    cx.roundRect(190, 430, 660, 240, 34);
     cx.stroke();
     cx.fillStyle = '#fff';
-    cx.fillRect(862, 590, 30, 90);
+    cx.fillRect(862, 505, 30, 90);
     cx.fillStyle = '#35c96a';
     cx.beginPath();
-    cx.roundRect(210, 540, t > pct ? 620 * lleno : 1, 190, 20);
+    cx.roundRect(210, 450, 620 * (1 - gasto), 200, 20);
     cx.fill();
-    texto(t > pct ? `${Math.round(lleno * 100)} %` : '¿? %', 520, 638, 140);
-    texto('DE CAPACIDAD, DE MEDIA', W / 2, 820, 52, '#fff', 1);
-    texto('Dato de Tesla (informe de impacto)', W / 2, 910, 36, '#cfd6e8', 1);
+    texto(`${Math.round(100 - gasto * 100)} %`, 520, 553, 130);
+    texto('SOBRA MÁS DE LA MITAD', W / 2, 750, 60, '#ffe14d', salta((t - m - 0.8) / 0.3));
+    texto('Ejemplo gastando 24 kWh y saliendo llena', W / 2, 835, 38, '#cfd6e8', 1);
+    rotulo(t, palabra('calor', 'reserva') - 0.5, '⚠️ NO SALGAS EN RESERVA', 915, 50, '#ffb45e');
   });
 });
-// 5 · bulo 2: arden como cerillas
-plano(L.arden.t0 - 0.12, (t, k) => {
-  const f = salta((t - L.arden.t0 + 0.05) / 0.4);
-  fiesta(0.45, 0.55, 0.3 + 1.15 * f, t, 0.5);
-  cunado(t, { x: -1.35, z: 0.1, pose: { izq: [-1.0, 2.5, 0.3], der: [0.9, 2.6, 0.4], inclina: -0.2 }, cara: 'sorpresa' });
-  listo(t, { x: 1.55, cara: 'sorpresa', pose: { izq: [-0.5, 1.7, 0.6], der: [0.6, 1.5, 0.3], inclina: -0.12 } });
-  cam(k, [0.3, 2.7, 10.0], [-0.2, 2.6, 8.8], [-0.05, 2.0, 0.1], undefined, 50, 49);
-  extras.push(() => rotulo(t, L.arden.t0, 'BULO Nº 2', 380, 100, '#ff5252'));
-});
-// 6 · una llama frente a ocho
-plano(L.fuego.t0 - 0.1, (t, k) => {
-  fiesta(0.45, 0.6, 0.2, t, 0.3);
-  conCarpeta(t, { ry: -0.2, cara: 'chulo', alto: 1.35 });
-  cam(k, [1.5, 3.1, 8.4], [1.25, 3.0, 7.8], [1.3, 3.0, 0.2], undefined, 50, 49);
+// 5 · apagón en toda España
+plano(L.apagon.t0 - 0.12, (t, k) => {
+  const f = ease((t - palabra('apagon', 'luz') + 0.15) / 0.9);
+  noche(t, f);
+  cunado(t, { x: -0.15, z: 0.5, ry: 0.03, cara: f > 0.4 ? 'sorpresa' : 'enfado', pose: { izq: [-1.1, 2.4, 0.35], der: [1.05, 2.5, 0.35], inclina: -0.1 } });
+  cam(k, [0.4, 2.7, 9.2], [-0.1, 2.8, 8.0], [-0.1, 2.5, 0], undefined, 52, 50);
   extras.push(() => {
-    const ocho = palabra('fuego', 'ocho') - 0.2;
-    panel(70, 280, 940, 700);
-    texto('INCENDIOS POR KILÓMETRO', W / 2, 345, 56, '#9ff3ff', 1);
-    texto('(Estados Unidos)', W / 2, 410, 40, '#cfd6e8', 1);
-    texto('TESLA', 300, 500, 62, '#7dff9b', 1);
-    llamita(300, 670, 1.15, '#ff7a1a');
-    texto('MEDIA', 760, 500, 62, '#ff7b7b', 1);
-    for (let i = 0; i < 8; i++) {
-      const s = salta((t - ocho - i * 0.08) / 0.25);
-      if (s > 0) llamita(625 + (i % 4) * 92, 620 + Math.floor(i / 4) * 140, 0.7 * s, '#ff5a1a');
-    }
-    texto('≈ 8 VECES MENOS', W / 2, 875, 72, '#ffe14d', salta((t - ocho) / 0.3));
-    texto('Según Tesla, 2012-2024 (flota más nueva que la media)', W / 2, 940, 34, '#cfd6e8', 1);
-    sello(t, L.fuego.t0, 830, 1080, 0.6);
+    rotulo(t, L.apagon.t0, 'BULO Nº 2', 380, 100, '#ff5252');
+    rotulo(t, palabra('apagon', 'toda') - 0.1, '¡SE VA LA LUZ! 💡', 520, 90, '#ffe14d');
   });
 });
-// 7 · último cartucho
-plano(L.cartucho.t0 - 0.12, (t, k) => {
-  fiesta(0.6, 0.6, 0.25, t, 0.2);
-  cunado(t, { x: -1.15, z: 0.9, ry: 0.1, pose: { izq: [-0.6, 1.3, 0.55], der: [0.3, 1.6, 0.75], inclina: 0.08 }, cara: 'enfado' });
-  conPinzas(t);
-  cam(k, [-0.9, 2.1, 6.2], [-1.1, 2.3, 4.2], [-1.15, 2.1, 0.9], [-1.15, 2.2, 0.9], 46, 38);
-  extras.push(() => rotulo(t, palabra('cartucho', 'último') - 0.08, 'ÚLTIMO CARTUCHO', 430, 88, '#ffe14d'));
-});
-// 8 · bulo 3: contaminan más
-plano(L.humo.t0 - 0.1, (t, k) => {
-  fiesta(0.45, 0.8, 0.35, t, 0.15);
-  nube.pon(-1.5, 0.4, -0.7, 1, t, 1.5);
-  cunado(t, { x: -0.5, z: 0.9, ry: -0.05, pose: { izq: [-1.15, 2.15, 0.35], der: [0.95, 2.35, 0.4], inclina: -0.06 }, cara: 'enfado' });
-  cam(k, [0.2, 2.8, 9.8], [-0.2, 2.65, 8.8], [-0.5, 2.15, 0.5], undefined, 50, 49);
-  extras.push(() => rotulo(t, L.humo.t0, 'BULO Nº 3', 380, 100, '#ff5252'));
-});
-// 9 · 73 % menos
-plano(L.barras.t0 - 0.1, (t, k) => {
-  fiesta(0.5, 0.85, 0.2, t, 0.2);
-  conCarpeta(t, { ry: -0.2, cara: 'chulo', alto: 1.35 });
-  cam(k, [1.5, 3.1, 8.4], [1.25, 3.0, 7.8], [1.3, 3.0, 0.2], undefined, 50, 49);
+// 6 · un uno por ciento por cada millón
+plano(L.red.t0 - 0.1, (t, k) => {
+  noche(t, 0);
+  explica(t);
+  camDatos(k);
   extras.push(() => {
-    const ini = palabra('barras', 'europa') - 0.2;
-    const baja = ease((t - palabra('barras', 'setenta') + 0.3) / 0.9);
-    panel(70, 280, 940, 700);
-    texto('EMISIONES EN TODA SU VIDA', W / 2, 345, 56, '#9ff3ff', 1);
-    texto('(Unión Europea · con la batería)', W / 2, 410, 40, '#cfd6e8', 1);
-    const alto = 340, pie = 800;
-    cx.fillStyle = '#8b8f9c';
-    cx.fillRect(220, pie - alto * ease((t - ini) / 0.5), 230, alto * ease((t - ini) / 0.5));
+    const millon = palabra('red', 'millón') - 0.2;
+    const uno = palabra('red', 'uno') - 0.25;
+    const sube = ease((t - uno) / 0.5);
+    panel(70, 280, 940, 690);
+    texto('CONSUMO ELÉCTRICO DE ESPAÑA', W / 2, 345, 54, '#9ff3ff', 1);
+    rotulo(t, millon, 'con 1 millón más de eléctricos', 425, 46, '#fff');
+    cx.fillStyle = '#6d7690';
+    cx.fillRect(130, 500, 800, 120);
     cx.fillStyle = '#35c96a';
-    const h = alto * 0.27 * baja;
-    cx.fillRect(630, pie - h, 230, h);
-    texto('GASOLINA', 335, 845, 46, '#fff', 1);
-    texto('ELÉCTRICO', 745, 845, 46, '#7dff9b', 1);
-    if (baja > 0.97) texto(`−${Math.round(73 * baja)} %`, 745, pie - h - 80, 96, '#ffe14d', 1);
-    texto('ICCT, julio de 2025 · media de coches eléctricos', W / 2, 930, 34, '#cfd6e8', 1);
-    sello(t, L.barras.t0, 300, 1090, 0.6);
+    cx.fillRect(930, 500, 8 * sube, 120);
+    texto('LO DE SIEMPRE', 530, 562, 58, '#fff', 1);
+    if (t > uno) texto('≈ +1 %', W / 2, 745, 180, '#7dff9b', salta((t - uno) / 0.3));
+    texto('Estimación de Red Eléctrica (2018)', W / 2, 900, 38, '#cfd6e8', 1);
+    sello(t, L.red.t0 + 0.05, 820, 1070, 0.6);
   });
 });
-// 10a · algo rarísimo
-plano(L.callado.t0 - 0.12, (t, k) => {
-  fiesta(0.6, 0.9, 0.4, t, 0.7);
-  cunado(t, { cara: 'duda', pose: { izq: [-0.6, 1.0, 0.2], der: [0.55, 1.15, 0.5] } });
-  conPinzas(t);
-  listo(t, { cara: 'duda' });
-  cam(k, [0.4, 2.8, 10.2], [0.0, 2.6, 9.0], [0, 1.8, 0], undefined, 50, 49);
+// 7 · artillería pesada
+plano(L.artilleria.t0 - 0.12, (t, k) => {
+  cena(t);
+  cunado(t, { x: -0.7, z: -0.65, ry: 0.1, cara: 'enfado', pose: { izq: [-0.5, 1.6, 0.75], der: [0.45, 1.6, 0.75], inclina: 0.18 } });
+  cam(k, [-0.3, 2.6, 6.6], [-0.65, 2.55, 4.2], [-0.7, 2.35, -0.6], undefined, 46, 38);
+  extras.push(() => rotulo(t, palabra('artilleria', 'artillería') - 0.08, 'ARTILLERÍA DE CUÑADO', 430, 76, '#ffe14d'));
 });
-// 10b · se queda callado
-plano(palabra('callado', 'ramón') - 0.1, (t, k) => {
-  fiesta(0.65, 1, 0.45, t, 0.85);
-  cunado(t, { x: -1.15, z: 0.9, ry: 0.05, cara: 'duda', pose: { izq: [-0.6, 0.95, 0.15], der: [0.6, 0.95, 0.15] } });
-  const parp = Math.sin(t * 5.1) > 0.93;
-  if (parp) for (const o of ramon.ojos) o.pupila.scale.y = 0.1;
-  cam(k, [-1.0, 2.35, 6.0], [-1.15, 2.3, 4.6], [-1.15, 2.1, 0.9], undefined, 44, 40);
-  extras.push(() => {
-    const s = palabra('callado', 'callado') - 0.1;
-    for (let i = 0; i < 3; i++) { const e = salta((t - s - i * 0.22) / 0.25); if (e > 0) { cx.fillStyle = '#fff'; cx.strokeStyle = '#08080c'; cx.lineWidth = 12; cx.beginPath(); cx.arc(410 + i * 130, 400, 34 * e, 0, Math.PI * 2); cx.stroke(); cx.fill(); } }
-    if (t > L.callado.t1) texto('cri… cri…', 800, 540, 66, '#c8ffb0', salta((t - L.callado.t1) / 0.3));
-  });
-});
-// 11 · el truco: las dos líneas que se cruzan
-plano(L.truco.t0 - 0.15, (t, k) => {
-  fiesta(0.75, 1, 0.2, t, 0.3);
-  cam(k, [0.6, 3.4, 11.5], [-0.4, 3.2, 10.6], [0, 2.2, -1], undefined, 50, 49);
-  extras.push(() => {
-    const fab = palabra('truco', 'fabricar') - 0.1;
-    const con = palabra('truco', 'conduciendo') - 1.1;
-    cx.fillStyle = 'rgba(5,8,22,.72)';
-    cx.fillRect(0, 0, W, H);
-    texto('EL TRUCO', W / 2, 330, 110, '#ffe14d', salta((t - L.truco.t0) / 0.3));
-    panel(70, 430, 940, 720, 'rgba(18,26,56,.96)');
-    const x0 = 160, y0 = 1010, an = 760;
-    cx.strokeStyle = '#cfd6e8';
-    cx.lineWidth = 6;
-    cx.beginPath();
-    cx.moveTo(x0, 500);
-    cx.lineTo(x0, y0);
-    cx.lineTo(x0 + an, y0);
-    cx.stroke();
-    texto('KILÓMETROS →', x0 + an - 160, y0 + 62, 38, '#cfd6e8', 1);
-    texto('CO₂ ACUMULADO ↑', x0 + 190, 478, 36, '#cfd6e8', 1);
-    const av = 0.04 + 0.1 * ease((t - fab) / 0.8) + 0.86 * ease((t - con + 0.5) / 1.5);
-    const linea = (ini, fin, color) => {
-      cx.strokeStyle = color;
-      cx.lineWidth = 16;
-      cx.lineCap = 'round';
-      cx.beginPath();
-      cx.moveTo(x0, y0 - ini);
-      cx.lineTo(x0 + an * av, y0 - mix(ini, fin, av));
-      cx.stroke();
-    };
-    linea(70, 470, '#a7abb8');
-    linea(190, 290, '#3ddc76');
-    texto('GASOLINA', 780, 510, 46, '#c4c8d4', ease((av - 0.7) / 0.2));
-    texto('ELÉCTRICO', 780, 810, 46, '#7dff9b', ease((av - 0.7) / 0.2));
-    if (t > fab) texto('▼ empieza más alto', 390, 690, 42, '#7dff9b', salta((t - fab) / 0.3));
-    // cruce de las dos líneas: 70 + 400·v = 190 + 100·v  →  v = 0,4
-    if (av > 0.4) {
-      const px = x0 + an * 0.4, py = y0 - 230;
-      cx.fillStyle = '#ffe14d';
-      cx.beginPath();
-      cx.arc(px, py, 22 + 6 * Math.sin(t * 9), 0, Math.PI * 2);
-      cx.fill();
-      texto('SE COMPENSA', px + 40, 590, 60, '#ffe14d', 1);
-    }
-    texto('Esquema ilustrativo', W / 2, 1115, 32, '#cfd6e8', 1);
-  });
-});
-// 12a · Ramón paga las chuletas
-function postre(t) {
-  ambiente(0.7);
-  ver(jar, mesa, coche.g);
-  relleno.position.set(0, 2.9, 1.4);
-  relleno.color.set(0xffb45e);
-  relleno.intensity = 1.0 + 0.12 * Math.sin(t * 13);
-  mesa.cuenta.visible = false;
+// 8 · microondas con ruedas
+function enMicro(t) {
+  cieloDe(0x1b0f33, 0x5a2c52);
+  ver(micro, sala);
+  sala.pinta(t, 1);
+  micro.position.set(0.25, 0.9, -2.0);
+  micro.plato.rotation.y = t * 2.2;
+  iluminar(0xfff0dc, 0x5a3040, 1.1, 0xffe2bc, 1.5);
+  relleno.position.set(-0.2, 2.9, -1.0);
+  relleno.color.setHex(0xffc23d);
+  relleno.intensity = 1.1 + 0.4 * Math.sin(t * 20);
 }
-plano(L.postre.t0 - 0.12, (t, k) => {
-  postre(t);
-  pon(ramon, -0.95, 0, -0.8, 0.35);
-  pon(paco, 0.95, 0, -0.8, -0.35);
-  ramon.pose({ izq: [-0.15, 1.75, 0.75], der: [0.5, 1.55, 0.75] });
-  ramon.cara('triste');
-  paco.pose({ der: [0.1, 1.45 + 0.35 * Math.abs(Math.sin(t * 6)), 0.65] });
-  paco.cara('risa', 0.2);
-  const p = mano(ramon, 1);
-  mesa.cuenta.visible = true;
-  mesa.cuenta.position.set(p[0] + 0.1, p[1] + 0.22, p[2] + 0.12);
-  mesa.cuenta.rotation.set(-0.1, 0.12, -0.12);
-  cam(k, [0.3, 3.1, 9.4], [-0.2, 2.8, 8.0], [0, 1.8, -0.2], [-0.25, 1.9, -0.3], 48, 45);
+plano(L.micro.t0 - 0.1, (t, k) => {
+  enMicro(t);
+  cunado(t, { x: -1.25, z: 1.1, ry: 0.4, cara: 'risa', pose: { izq: [-0.7, 1.2, 0.4], der: [0.95, 2.45, -0.1], inclina: -0.05 } });
+  cam(k, [0.5, 3.3, 10.6], [0.1, 3.0, 9.4], [0, 2.4, -1], undefined, 50, 49);
+  extras.push(() => rotulo(t, L.micro.t0, 'BULO Nº 3', 380, 100, '#ff5252'));
 });
-// 12b · en el postre
-plano(palabra('postre', 'en') - 0.08, (t, k) => {
-  postre(t);
+plano(palabra('micro', 'me') - 0.08, (t, k) => {
+  enMicro(t);
+  cunado(t, { x: -1.2, z: 1.0, ry: 0.25, cara: 'chulo', pose: { izq: [-0.6, 1.2, 0.4], der: [0.35, 2.35, 0.7], inclina: 0.1 } });
+  cam(k, [-0.2, 2.7, 6.5], [-0.4, 2.6, 5.6], [-0.5, 2.35, 0.8], undefined, 47, 45);
+  extras.push(() => rotulo(t, palabra('micro', 'uno') - 0.15, '«UNO QUE ENTIENDE» 🤓', 430, 72, '#ffe14d'));
+});
+// 9 · once eléctricos medidos
+plano(L.campos.t0 - 0.1, (t, k) => {
+  cena(t, 1, false);
+  explica(t);
+  camDatos(k);
+  extras.push(() => {
+    const once = palabra('campos', 'once') - 0.2;
+    const todos = palabra('campos', 'todos') - 0.1;
+    panel(70, 280, 940, 690);
+    texto('CAMPOS MAGNÉTICOS', W / 2, 345, 62, '#9ff3ff', 1);
+    texto('Medición oficial en Alemania', W / 2, 415, 44, '#cfd6e8', 1);
+    if (t <= once) texto('🧲 🔍 🚗', W / 2, 610, 150, '#fff', 1 + 0.06 * Math.sin(t * 6));
+    for (let i = 0; i < 11; i++) {
+      const s = salta((t - once - i * 0.07) / 0.22);
+      if (s <= 0) continue;
+      const x = i < 6 ? 215 + i * 130 : 280 + (i - 6) * 130, y = i < 6 ? 530 : 665;
+      texto('🚗', x, y, 76, '#fff', s);
+      if (t > todos + i * 0.07) texto('✓', x + 40, y + 30, 70, '#3ddc76', salta((t - todos - i * 0.07) / 0.22));
+    }
+    rotulo(t, todos, '11 DE 11, DENTRO', 800, 78, '#7dff9b');
+    rotulo(t, todos, 'de las recomendaciones · BfS, 2025', 890, 40, '#fff');
+    sello(t, L.campos.t0 + 0.05, 820, 1070, 0.6);
+  });
+});
+// 10 · salta la luz de casa
+plano(L.salta.t0 - 0.12, (t, k) => {
+  const fuera = palabra('salta', 'luz') - 0.1;
+  const apagado = t > fuera;
+  cena(t, apagado ? 0 : 1);
+  cunado(t, { cara: apagado ? 'sorpresa' : 'chulo', pose: apagado ? { izq: [-1.0, 2.3, 0.4], der: [0.9, 2.4, 0.5], inclina: -0.12 } : undefined });
+  listo(t, { cara: apagado ? 'sorpresa' : 'feliz' });
+  cam(k, [0.4, 3.4, 10.4], [0.0, 3.1, 9.2], [0, 1.95, -0.4], undefined, 50, 49);
+  extras.push(() => rotulo(t, fuera, '¡CLAC! 🔌', 430, 140, '#ffe14d'));
+});
+// 11a · no era el coche
+plano(L.reno.t0 - 0.12, (t, k) => {
+  invierno(t);
+  cocheP.g.visible = true;
+  cocheP.g.position.set(0.1, 0, -1.6);
+  cocheP.g.rotation.set(0, -0.35, 0);
+  cam(k, [0.8, 3.4, 9.4], [0.3, 3.0, 8.0], [0, 1.2, -1.2], undefined, 50, 48);
+  extras.push(() => rotulo(t, L.reno.t0 - 0.1, 'EL COCHE, INOCENTE 😇', 430, 72, '#7dff9b'));
+});
+// 11b · era el reno
+plano(palabraN('reno', 'era', 1) - 0.12, (t, k) => {
+  invierno(t);
+  ciervo.visible = true;
+  ciervo.position.set(0.55, 0, -2.4);
+  ciervo.rotation.set(0, -0.1 + Math.sin(t * 2.4) * 0.05, Math.sin(t * 3.1) * 0.025);
+  ciervo.pinta(t, 1);
+  cunado(t, { x: -1.15, z: 0.5, ry: 0.45, cara: 'duda', pose: { izq: [-0.5, 1.0, 0.2], der: [0.75, 2.2, -0.1] } });
+  relleno.position.set(0.4, 3.0, 0.4);
+  relleno.color.setHex(0xffc060);
+  relleno.intensity = 1.3 + 0.3 * Math.sin(t * 9);
+  cam(k, [0.1, 2.0, 8.2], [0.2, 3.6, 11.6], [0.2, 2.8, -1.2], [0, 2.7, -1.4], 50, 50);
+  extras.push(() => {
+    const d = palabra('reno', 'diez') - 0.2;
+    if (t > d) {
+      const n = Math.round(10000 * ease((t - d) / 1.0));
+      texto(n.toLocaleString('de-DE'), W / 2, 380, 150, '#ffe14d', salta((t - d) / 0.3));
+      texto('LUCES', W / 2, 510, 90, '#fff', salta((t - d - 0.1) / 0.3));
+    }
+  });
+});
+// 12a · Ramón se calla
+plano(L.polvorones.t0 - 0.12, (t, k) => {
+  cena(t);
+  cunado(t, { x: -0.95, ry: 0.35, cara: 'triste', pose: { izq: [-0.6, 1.3, 0.6], der: [0.45, 1.7, 0.75] } });
+  agarra(dulce, ramon, 1);
+  listo(t, { x: 0.95, ry: -0.35, cara: 'risa', pose: { izq: [-0.35, 1.85, 0.65], der: [0.55, 1.35, 0.65] } });
+  cam(k, [0.3, 3.2, 9.4], [-0.15, 2.95, 8.0], [0, 1.95, -0.4], [-0.2, 2.0, -0.5], 48, 45);
+});
+// 12b · con los polvorones preguntó, bajito
+plano(palabra('polvorones', 'con') - 0.08, (t, k) => {
+  cena(t);
   const e = ease(k * 1.4);
-  pon(ramon, -0.95, 0, -0.7, 0.65);
-  pon(paco, 0.9, 0, -0.8, -0.55);
-  ramon.pose({ izq: [-0.3, 1.35, 0.7], der: [0.85, 1.45, 0.7], inclina: 0.12 + 0.2 * e, ladea: -0.22 * e });
-  ramon.cara('duda');
-  paco.pose({ izq: [-0.15, 1.45, 0.7] });
-  paco.cara('feliz');
-  cam(k, [0.1, 2.6, 8.0], [-0.1, 2.45, 7.0], [-0.05, 1.9, -0.4], undefined, 48, 45);
+  cunado(t, { x: -0.95, z: -0.7, ry: 0.65, cara: 'duda', pose: { izq: [-0.3, 1.35, 0.7], der: [0.85, 1.55, 0.7], inclina: 0.12 + 0.18 * e, ladea: -0.22 * e } });
+  agarra(dulce, ramon, 1);
+  listo(t, { x: 0.9, ry: -0.55, cara: 'feliz' });
+  cam(k, [0.1, 2.9, 8.2], [-0.1, 2.7, 7.2], [-0.05, 2.05, -0.5], undefined, 48, 45);
 });
 // 13 · el enlace
 plano(L.enlace.t0 - 0.12, (t, k) => {
-  postre(t);
-  pon(ramon, -0.9, 0, -0.45, 0.18);
-  ramon.pose({ izq: [-0.1, 1.55, 0.8], der: [0.35, 1.55, 0.8], inclina: 0.28, ladea: -0.12 });
-  ramon.cara(t > L.enlace.t1 ? 'feliz' : 'triste', habla(ramon, t));
-  cam(k, [-0.2, 2.45, 5.2], [-0.35, 2.4, 4.4], [-0.6, 2.05, -0.1], undefined, 42, 38);
+  cena(t);
+  cunado(t, { x: -0.9, z: -0.55, ry: 0.18, cara: t > L.enlace.t1 ? 'feliz' : 'triste', pose: { izq: [-0.15, 1.55, 0.8], der: [0.35, 1.55, 0.8], inclina: 0.25, ladea: -0.12 } });
+  agarra(dulce, ramon, 1);
+  cam(k, [-0.3, 2.75, 5.6], [-0.5, 2.65, 4.6], [-0.7, 2.25, -0.55], undefined, 42, 38);
 });
 // 14 · cierre: datos y fuentes
 plano(datos.final - 0.05, (t, k) => {
-  fiesta(0.75, 0.5, 0.3, t, 0.2);
-  cam(k, [0.4, 3.4, 11.8], [-0.2, 3.3, 11.3], [0, 2.2, -1], undefined, 50, 50);
+  cena(t, 1, false);
+  cam(k, [0.4, 3.4, 11.8], [-0.2, 3.3, 11.3], [0, 2.4, -1], undefined, 50, 50);
   extras.push(() => {
     const s = (d) => salta((t - datos.final - d) / 0.32);
     cx.fillStyle = 'rgba(5,8,22,.86)';
@@ -596,9 +560,9 @@ plano(datos.final - 0.05, (t, k) => {
       texto(nota, W / 2, y + 136, 40, '#cfe0ff', 1);
       texto(fuente, W / 2, y + 188, 36, '#9ff3ff', 1);
     };
-    bloque(465, 0.1, 'BATERÍA', '8 años de garantía', '160.000 o 192.000 km según versión · mín. 70 %', 'tesla.com · 85 % de media a 320.000 km (gran autonomía)');
-    bloque(755, 0.2, 'INCENDIOS', '≈ 8 veces menos', 'Tesla frente a la media de EE. UU., 2012-2024', 'Informe de seguridad de Tesla (flota más nueva)');
-    bloque(1045, 0.3, 'EMISIONES', '73 % menos', 'Eléctrico frente a gasolina en la UE, toda su vida', 'ICCT, julio de 2025 · theicct.org');
+    bloque(465, 0.1, 'ATASCO CON NIEVE', '12 h = 18–24 kWh', 'Calefacción a −10 °C, saliendo con batería suficiente', 'ADAC (Alemania), 2023');
+    bloque(755, 0.2, 'APAGÓN', '≈ +1 % de consumo', 'Por cada millón de coches eléctricos en España', 'Estimación de Red Eléctrica, 2018');
+    bloque(1045, 0.3, '«MICROONDAS»', 'Dentro de lo recomendado', 'Campos magnéticos, coches de 2019-2021', 'BfS (Alemania), 2025');
     texto('Fuentes enlazadas en la descripción', W / 2, 1380, 44, '#fff', s(0.4));
     texto('chollesla.es', W / 2, 1490, 108, '#ff5a5f', s(0.5));
     texto('Chollesla no es una web oficial de Tesla.', W / 2, 1595, 30, '#cfd6e8', 1);
@@ -611,9 +575,10 @@ window.DURACION = datos.dur;
 window.FPS = FPS;
 
 function reinicia() {
-  paco.g.visible = ramon.g.visible = tenazas.visible = pila.visible = tacho.visible = dossier.visible = false;
-  nube.visible = false;
+  paco.g.visible = ramon.g.visible = cubito.visible = gamba.visible = dulce.visible = false;
   cocheP.abre(0);
+  cocheR.abre(0);
+  cocheM.abre(0);
   relleno.intensity = 0;
   relleno.color.set(0xffffff);
   extras = [];
@@ -629,7 +594,7 @@ window.fotograma = (n) => {
   p.fn(t, k);
   // golpe de zoom en cada corte y temblor en los impactos
   if (i > 0) camara.fov *= 1 + 0.09 * (1 - ease((t - p.a) / 0.22));
-  for (const [cuando, fuerza] of [[L.garantia.t0 + 0.15, 0.09], [palabra('bateria', 'basura') + 0.2, 0.08], [L.arden.t0, 0.1], [L.fuego.t0 + 0.2, 0.06], [L.barras.t0 + 0.2, 0.06]]) {
+  for (const [cuando, fuerza] of [[L.calor.t0 + 0.25, 0.08], [palabra('atasco', 'congelas'), 0.08], [L.red.t0 + 0.25, 0.07], [L.campos.t0 + 0.25, 0.07], [palabra('salta', 'luz'), 0.12]]) {
     const d = t - cuando;
     if (d > 0 && d < 0.4) {
       camara.position.x += Math.sin(t * 97) * fuerza * (1 - d / 0.4);

@@ -1,4 +1,4 @@
-"""Guion y voces del episodio 2 (Gemini TTS, voces fijas de SERIE.md). Uso: py voz.py <carpeta_build>
+"""Guion y voces del episodio 4 (Gemini TTS, voces fijas de SERIE.md). Uso: py voz.py <carpeta_build>
 Entrada: <build>/gemini/{narra,ramon,paco}.wav, descargados de AI Studio con las frases separadas por <long pause>.
 Salida: voz/NN.wav y web/timeline.json con el tiempo de cada frase y (estimado) de cada palabra."""
 import array
@@ -12,21 +12,22 @@ import imageio_ffmpeg
 
 SR = 24000
 RITMO = 1.12  # leve aceleración sin cambiar el tono
+CALMA = {"micro": 0.88, "langostinos": 0.92}  # frases que salieron atropelladas: se frenan
 
 # (escena, voz, texto dicho, pausa posterior en s)
 GUION = [
-    ("gancho", "narra", "Su cuñado soltó tres bulos antes de que se hicieran las chuletas.", 0.15),
-    ("datos", "narra", "Pero Paco venía con datos.", 0.30),
-    ("bateria", "ramon", "¡Esa batería, a los tres años, a la basura!", 0.20),
-    ("garantia", "paco", "Tiene ocho años de garantía. Y en los de gran autonomía, a los trescientos veinte mil kilómetros queda de media un ochenta y cinco por ciento.", 0.30),
-    ("arden", "ramon", "¡Pero si arden como cerillas!", 0.20),
-    ("fuego", "paco", "Según Tesla, en Estados Unidos arden unas ocho veces menos que la media.", 0.30),
-    ("cartucho", "narra", "Ramón saca su último cartucho.", 0.20),
-    ("humo", "ramon", "¡Y contaminan más que uno de gasolina!", 0.20),
-    ("barras", "paco", "Contando la batería, en Europa un eléctrico emite un setenta y tres por ciento menos.", 0.35),
-    ("callado", "narra", "Entonces pasa algo rarísimo: Ramón se queda callado.", 1.00),
-    ("truco", "narra", "El truco: fabricar la batería contamina más al principio, pero se compensa conduciendo.", 0.35),
-    ("postre", "narra", "Ramón pagó las chuletas. Y en el postre preguntó, bajito:", 0.25),
+    ("gancho", "narra", "Su cuñado llegó a la cena con tres bulos y ningún regalo.", 0.15),
+    ("langostinos", "narra", "Antes de los langostinos ya había soltado el primero.", 0.25),
+    ("atasco", "ramon", "Yo no digo nada, pero te pilla una nevada en un atasco... ¡y te congelas!", 0.20),
+    ("calor", "paco", "El club del automóvil alemán lo midió: doce horas de calefacción a diez bajo cero son unos veinte kilovatios hora. Menos de media batería, si no sales en reserva.", 0.30),
+    ("apagon", "ramon", "¡Como todos enchufen el coche, se va la luz en toda España!", 0.20),
+    ("red", "paco", "Red Eléctrica calculó que cada millón de eléctricos sube el consumo del país un uno por ciento.", 0.30),
+    ("artilleria", "narra", "Ramón, acorralado, saca la artillería pesada.", 0.20),
+    ("micro", "ramon", "¡Eso es un microondas con ruedas! Me lo ha dicho uno que entiende.", 0.20),
+    ("campos", "paco", "En Alemania midieron once eléctricos. Todos cumplían las recomendaciones sobre campos magnéticos.", 0.30),
+    ("salta", "narra", "Y entonces pasa algo rarísimo: salta la luz de toda la casa.", 0.70),
+    ("reno", "narra", "No era el coche. Era el reno hinchable con diez mil luces de Ramón.", 0.35),
+    ("polvorones", "narra", "Ramón se calló, y con los polvorones preguntó, bajito:", 0.25),
     ("enlace", "ramon", "Oye... ¿me pasas el enlace?", 0.45),
 ]
 FINAL = 4.2  # tarjeta de cierre
@@ -149,6 +150,11 @@ def main(build):
     t, lineas = 0.12, []
     for n, (escena, quien, texto, pausa) in enumerate(GUION):
         x = cola[quien].pop(0)
+        if escena in CALMA:
+            lento = subprocess.run([ff, "-v", "error", "-f", "s16le", "-ac", "1", "-ar", str(SR), "-i", "-",
+                                    "-af", "atempo=%.3f" % CALMA[escena], "-f", "s16le", "-"],
+                                   input=x.tobytes(), stdout=subprocess.PIPE, check=True).stdout
+            x = array.array("h", lento)
         nombre = "%02d.wav" % n
         with wave.open(str(build / "voz" / nombre), "wb") as f:
             f.setnchannels(1)

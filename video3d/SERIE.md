@@ -77,6 +77,7 @@ Propias de cada episodio (se reescriben): `escena.js` (planos), `GUION` de `voz.
 1. `videos/short_frunk_luz_3d.mp4` — tira LED del maletero delantero. Publicado 30/11.
 2. `videos/short_pantalla_mate_3d.mp4` — protector mate LANTU 15,4″ (B0DSFDM7DH) y 16″ (B0H45CMGCG). Aprobado 30/11; programado 1/12 19:00. Código: commit `956d7e6`.
 3. `videos/short_bulos_electrico_3d.mp4` — «Los bulos del cuñado» (batería, incendios, emisiones; fuentes en `videos/guion_ep3_bulos.md`). **Sin producto por decisión de Vic** (excepción a «Producto y avisos»: tarjeta final con fuentes, sin precio ni «promoción de pago»). Hecho 30/11; pendiente del visto bueno.
+4. `videos/short_bulos_nochebuena_3d.mp4` — «El cuñado en Nochebuena» (atasco con nieve, apagón, «microondas con ruedas»; fuentes en `videos/guion_ep4_cena.md`). Sin producto por decisión de Vic. Decorado `decorado4.js`. Hecho 01/12; pendiente del visto bueno. El código del episodio 3 queda en el historial del repo (versión anterior a este cambio).
 
 Ritmo (Vic, 30/11): un episodio al día; cada uno se manda para aprobar antes de programarlo.
 Si `voz.py` corta mal una frase (letras/s muy dispares), fijar los cortes en `<build>/gemini/cortes.json`; comprobar con el reconocedor es-ES de Windows.
