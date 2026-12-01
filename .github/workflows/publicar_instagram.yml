@@ -11,6 +11,9 @@ on:
 jobs:
   publicar:
     # REACTIVADO 20/11/2026 por Vic: 2 publicaciones al dia (IG_CADA=16 = 1 de cada 16 franjas = cada 8 h, 2 dentro de la ventana). Si Meta devuelve 2207051, volver a pausar.
+    # PAUSADO 01/12/2026 por Vic: en Instagram solo vídeos (2 al día). Los disparos automáticos se saltan;
+    # solo publica si se lanza a mano con un ID de producto. Para reactivar, borrar la línea "if".
+    if: ${{ inputs.producto != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

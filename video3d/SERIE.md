@@ -89,12 +89,19 @@ Revisión: mirar fotos, corregir, volver a renderizar hasta que no haya fallos (
 
 Después de aprobar: publicar o programar según diga Vic, añadir el producto a `productos.json` + `precios.json` + `imagenes_ig.json` y su slug en `ULTIMOS` de `apps/web/src/app/enlaces/page.tsx` (repo teslachollos; antes de subir `npm run typecheck && npm test`).
 
-## Formato 2D sobre fondo 3D (prueba del 01/12; PENDIENTE de visto bueno de Vic)
+## Formato 2D sobre fondo 3D (estilo APROBADO por Vic el 01/12)
 - Idea de Vic: Paco y Ramón dibujados en 2D sobre el mundo 3D. Episodios previstos 6-9, todos con producto, 30-35 s; guiones propuestos en `videos/guiones_ep6_9.md`. Prueba: `videos/prueba_2d_sobre_3d.mp4`.
 - `personaje2d.js`: `dibuja2d(cx, 'paco'|'ramon', {x, y, s, t, cara, habla, mira, ladea, estira, izq, der})`. Pies en (x,y), `s` = píxeles por unidad; manos `[x, y, 'puno'|'indice'|'abierta']` respecto a la cadera. Caras: feliz, risa, sorpresa, panico, chulo, enfado, triste, duda.
 - `prueba2d.js` es la plantilla: pinta el decorado 3D (`decorado*.js`) desenfocado 3,5 px y encima los muñecos, anclados al suelo 3D con `actor()` (la escala sale de la cámara); `salto` para botes; rayas de cómic en los sustos. Subtítulos hacia y=1490, coloreados por voz. Logo fijo con `marca()`.
 - Cada episodio: su propio `epN2d.js` (copiar la plantilla, `FIN = datos.dur`, tarjeta final con producto, precio y aviso de afiliado), renderizado con `node render.js <build> --escena epN2d.js`. Voces, `voz.py`, `musica.py` y revisión como arriba (`voz.py` y `musica.py` se reescriben por episodio).
 - Rehacer la prueba en otro PC: `py preparar.py ep5`, `py voz.py <build>`, `py musica.py <build>`, `node render.js <build> --escena prueba2d.js --salida <build>/prueba2d.mp4`. Necesita `voz.py` y `musica.py` del episodio 5 (los actuales; versión del commit `ea5ddf9` del repo cuando se reescriban).
+
+### Tanda 2D (episodios 6-9, producidos el 01/12; ~30 s; falta el OK de Vic a los vídeos)
+- Motor común `motor2d.js` + objetos dibujados `objetos2d.js`; cada episodio es `epN.js`. Guiones y troceado de voces: `voz2d.py` (una toma por personaje con las 4 historias; WAV en `videos/voces_nuevas/tanda2d/`). Música: `musica2d.py`.
+- Orden: `py preparar.py tanda2d` → `py voz2d.py <build>` → por episodio `py musica2d.py <build>/epN`, `node render.js <build>/epN --escena epN.js --salida <build>/epN/video.mp4`, `py revisar.py <build>/epN`.
+- AI Studio: si el panel de modelo sale vacío, recargar en pestaña nueva al cabo de unos minutos. En ventana baja, el aviso de cookies tapa el botón de descarga: ocultarlo y comprobar que el WAV llegó a Descargas.
+- Este PC no tiene reconocedor es-ES: revisar cortes por pausas y letras/s.
+- 6 ganchos Spigen (B0GRDHLWH8, `short_ganchos_2d`) · 7 cargador retráctil (B0G5X7W6F6, `short_cargador_2d`) · 8 funda respaldo LANTU (B0DXTZRWZY, `short_respaldo_2d`) · 9 funda exterior Model Y (B0GD6R5CT8, `short_funda_2d`). Precios verificados en Amazon.es el 01/12.
 
 ## Lecciones del episodio 1
 - TikTok: tras pulsar o durante la revisión automática, comprobar en la lista de publicaciones que quedó con reloj y fecha; el episodio 1 salió publicado sin querer (causa no identificada).

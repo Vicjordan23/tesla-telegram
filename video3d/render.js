@@ -7,7 +7,9 @@ const { spawn, execFileSync } = require('child_process');
 
 const build = path.resolve(process.argv[2]);
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
-const puppeteer = require(path.join(build, 'node_modules', 'puppeteer-core'));
+// en las tandas 2D cada episodio es una subcarpeta y las librerías están en la carpeta de arriba
+const MODULOS = [build, path.dirname(build)].map((c) => path.join(c, 'node_modules')).find((c) => fs.existsSync(c));
+const puppeteer = require(path.join(MODULOS, 'puppeteer-core'));
 const CHROME = [process.env.CHROME_PATH,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
@@ -32,7 +34,7 @@ const servidor = http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
   if (url === '/') { res.writeHead(200, { 'content-type': 'text/html' }); return res.end(HTML); }
   let f;
-  if (url.startsWith('/three/')) f = path.join(build, 'node_modules', url);
+  if (url.startsWith('/three/')) f = path.join(MODULOS, url);
   else if (url === '/timeline.json') f = path.join(build, 'web', 'timeline.json');
   else f = path.join(__dirname, path.basename(url));
   fs.readFile(f, (e, d) => {
