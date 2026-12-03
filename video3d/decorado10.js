@@ -79,7 +79,7 @@ export function particulas(n, caja, tam, color = 0xffffff, vel = 0.9) {
   return p;
 }
 
-function arbolDesnudo(x, z, s = 1, escarcha = true) {
+export function arbolDesnudo(x, z, s = 1, escarcha = true) {
   const g = new THREE.Group();
   const corteza = std(0x4a3426, 0.95);
   g.add(cil(0.09, 0.16, 2.6, corteza, 0, 1.3, 0, 10));
@@ -98,7 +98,7 @@ function arbolDesnudo(x, z, s = 1, escarcha = true) {
   g.scale.setScalar(s);
   return g;
 }
-function pino(x, z, s = 1, nieve = 0xeef4fb) {
+export function pino(x, z, s = 1, nieve = 0xeef4fb) {
   const g = new THREE.Group();
   g.add(cil(0.12, 0.16, 0.7, std(0x5a3b25), 0, 0.35, 0, 8));
   [[1.2, 1.6, 1.2], [0.95, 1.4, 2.0], [0.65, 1.2, 2.75]].forEach(([r, h, y]) => {
@@ -110,7 +110,7 @@ function pino(x, z, s = 1, nieve = 0xeef4fb) {
   return g;
 }
 
-function casa(color, x, z, ry = 0, { nieve = true, luces = false } = {}) {
+export function casa(color, x, z, ry = 0, { nieve = true, luces = false } = {}) {
   const g = new THREE.Group();
   g.add(bloque(6.4, 4.4, 4.6, std(color, 0.9), 0, 2.2, 0, 0.06));
   const tejado = pieza(new THREE.CylinderGeometry(0.01, 4.9, 2.4, 4, 1), std(0x7a3a30, 0.8), 0, 5.6, 0);

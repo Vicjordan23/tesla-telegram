@@ -3,6 +3,7 @@
 Biblia de la serie. Todo vídeo nuevo la sigue. El episodio 1 (`videos/short_frunk_luz_3d.mp4`, tira LED del maletero delantero) es la plantilla.
 
 ## Personajes (siempre los mismos, no se rediseñan)
+- **Coches desde el ep16 (Vic, 02/12):** nada de imitar el Model 3/Y (no quedan logrados). Usar un coche normal y sencillo CON el símbolo de Tesla. Los vídeos ya hechos no se tocan.
 | | Paco | Ramón (el cuñado) |
 |---|---|---|
 | Código | `new Muneco({ cuerpo: 0x1fb6a6, gorro: 0xffc43d })` | `new Muneco({ cuerpo: 0xf47b20, gorro: 0x33384a, bigote: true, ancho: 1.22 })` |
@@ -115,3 +116,33 @@ Después de aprobar: publicar o programar según diga Vic, añadir el producto a
 - La mezcla sale a ~−15,6 LUFS: subir con `ffmpeg -i video.mp4 -c:v copy -af "volume=1.2dB,alimiter=limit=0.94:level=false" -c:a aac -b:a 192k final.mp4` (queda en −14,4/−14,6).
 - 10 inflador AstroAI (B0C1YKQYQ9, 25,99 €, `short_rueda_inflador_3d`; ya salió antes en `videos/12_inflador`) · 11 soporte de pared Graft Tipo 2 (B09KGW2J62, 22,95 €, `short_cable_garaje_3d`) · 12 divisores de frunk Spigen, pack de 2 (B0FVJW98P7, 31,99 €, `short_frunk_botellas_3d`; solo Model Y Juniper Premium/Performance 2025-26) · 13 protector de umbral Spigen (B0FBHD7RVT, 39,99 €, `short_maleta_umbral_3d`; sustituye al 3W B0FG2725QX del guion, cuya ficha decía «No para Standard y Premium AWD»; solo Model Y Juniper Premium/Performance 2025-26). Precios verificados en Amazon.es el 02/12.
 - Revisión: ep10 3 rondas (encuadres de la demo, cola, cartel tapado), ep11 3 (cámaras sobre el techo, Paco dentro del coche, plano del truco vacío partido en dos), ep12 3 (botellas de pie, isleta encima de los personajes, capó que tapaba la cámara 1 s), ep13 2 (raya escondida en el difusor y luego al revés).
+
+## Tanda estilo Ricks Clips (episodios 14-15, producidos el 02/12; 37 s; falta el OK de Vic)
+- Pedido de Vic: solo el fondo en 3D, con el estilo de @RicksClips3000. Análisis y reglas en `ESTILO_RICKCLIPS.md`:
+  - el gancho en el segundo 0 con el desastre de Ramón;
+  - un corte cada 1-2 s con un empuje lento de cámara;
+  - subtítulos blancos de 1-2 palabras;
+  - atrezo grande con carteles legibles.
+- Piezas nuevas (no tocan los episodios 1-13):
+  - `motor_rc.js`: `vista(nombre, monta)` monta la escena y la cámara. `fondo(nombre, k, {z, x, y, pan})` pinta la foto 3D, que se renderiza una vez a 1,3× y se guarda. `donde(nombre, [x,y,z], o, k)` da el punto 3D en pantalla. También tiene `pj()` (Paco con camiseta roja y logo negro), `cartel()`, `nube()` y `salpica()`, la tarjeta final y la marca.
+  - `vozrc.py`: guiones y troceo; una toma por personaje con los dos episodios.
+  - `ep14.js` y `ep15.js`.
+- Música: `musica2d.py`, sin cambios.
+- Orden:
+  1. `py preparar.py ep14-15`
+  2. `py vozrc.py <build>`
+  3. Por episodio: `py musica2d.py <build>/epN`, luego `node render.js <build>/epN --escena epN.js --fotos planos` para revisar, luego `--salida <build>/epN/video.mp4`. Tarda ~2 min por episodio con la GeForce 210.
+  4. Subir 1,9 dB con limitador (la mezcla sale a −15,9 LUFS).
+- 14 guardabarros x4 SincigAG (B0H6S8FSY2, 27,99 €, `short_guardabarros_barro_rc`; según el vendedor, Model Y Juniper 2025-26, sin taladrar). Paco lleva un Model Y rojo.
+- 15 filtro de habitáculo HEPA + carbón, pack de 2, CYBERBEANS (B0DS666HFL, 26,99 €, `short_filtro_hepa_rc`; Model 3 2017-26 con Highland y Model Y 2020-26 con Juniper).
+- Revisión: 2 rondas de fotos por episodio.
+  - ep14: barro que flotaba delante de las ruedas, bolsa enorme, chorro hacia el lado contrario, coche de atrás tapando al azul, cartel encima del subtítulo.
+  - ep15: esquema de aire fuera de cuadro, bosque quemado, coches cortados en el plano de los dos.
+
+
+## Episodios 16-17 (estilo Ricks Clips, producidos el 02/12; 40 s; programados el 09/12)
+- 16 llavero tarjetero Spigen, pack de 2 (B0CJD762WD, 22,99 €, `short_tarjeta_llavero_rc`): Ramón pierde la tarjeta llave (calcetín → lavadora). 09/12 16:30.
+- 17 soporte de móvil magnético MagSafe Spigen (B0FLRDQYV3, 28,99 €, `short_movil_soporte_rc`): chicle y goma elástica fallan. 09/12 tarde (TikTok 21:40).
+- Código: `ep16.js`, `ep17.js`, `cochet.js` (coche normal con emblema T circular), `vozrc16.py` (guiones y troceado; `--tomas` imprime las tomas para AI Studio). Voces en `videos/voces_nuevas/ep16-17/` (con `cortes.json`, hecho a mano porque «Oye... ¿me pasas el enlace?» se parte).
+- Sonido: la mezcla sale a −16 LUFS; subir con `-af "volume=1.9dB,alimiter=limit=0.94:level=false"` → −14,2. Copia web <10 MB: libx264 crf 23 maxrate 1350k.
+- `palabra(id, word)` de `motor_rc.js` exige la palabra EXACTA en minúsculas o cae a la primera de la línea.

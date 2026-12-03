@@ -32,11 +32,11 @@ function linea(c, puntos, ancho, color = TINTA) {
   c.strokeStyle = color; c.lineWidth = ancho; c.stroke();
 }
 
-function logoTesla(c, x, y, s) {
+function logoTesla(c, x, y, s, color = '#fff') {
   c.save();
   c.translate(x - s / 2, y - s / 2);
   c.scale(s / 512, s / 512);
-  c.fillStyle = '#fff';
+  c.fillStyle = color;
   c.beginPath();
   c.moveTo(52, 108); c.quadraticCurveTo(256, 18, 460, 108); c.lineTo(436, 150); c.quadraticCurveTo(256, 80, 76, 150); c.closePath();
   c.moveTo(96, 178); c.quadraticCurveTo(170, 140, 236, 138); c.lineTo(256, 176); c.lineTo(276, 138);
@@ -141,9 +141,10 @@ function gorra(c, p, mira) {
  * Dibuja un personaje. x,y: posición de los pies en píxeles; s: píxeles por unidad.
  * izq/der: [x, y, gesto] de cada mano en unidades, respecto a la cadera (y negativa hacia arriba).
  * habla 0..1, mira -1..1, ladea (radianes), estira (squash & stretch, 1 = normal).
+ * ropa: cambia colores solo en esa llamada (p. ej. Paco con camiseta roja y logo negro en la tanda Ricks Clips).
  */
-export function dibuja2d(c, quien, { x, y, s, t = 0, cara: nombre = 'feliz', habla = 0, mira = 0, ladea = 0, estira = 1, izq, der }) {
-  const p = PERSONAJES[quien];
+export function dibuja2d(c, quien, { x, y, s, t = 0, cara: nombre = 'feliz', habla = 0, mira = 0, ladea = 0, estira = 1, izq, der, ropa }) {
+  const p = { ...PERSONAJES[quien], ...(ropa || {}) };
   const a = p.ancho;
   c.save();
   c.translate(x, y);
@@ -182,7 +183,7 @@ export function dibuja2d(c, quien, { x, y, s, t = 0, cara: nombre = 'feliz', hab
     c.closePath();
   }, p.cuerpo, p.sombra);
   linea(c, [[-0.36 * a, -0.03], [0, 0.06], [0.36 * a, -0.03]], 0.085, '#222233');
-  if (p.logo) logoTesla(c, 0, -0.36, 0.38);
+  if (p.logo) logoTesla(c, 0, -0.36, 0.38, p.logoColor);
   // cabeza (las manos van después para que puedan ponerse delante de la cara)
   c.save();
   c.translate(mira * 0.05, -1.42 - habla * 0.035);
