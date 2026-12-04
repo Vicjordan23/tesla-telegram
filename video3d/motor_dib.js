@@ -43,8 +43,8 @@ function habla(quien, t) {
   const p = datos.lineas.filter((l) => l.voz === quien).flatMap((l) => l.palabras).find((x) => t >= x.t && t <= x.t + x.d);
   return p ? 0.35 + 0.65 * Math.abs(Math.sin((t - p.t) * 19)) : 0;
 }
-// Paco de la serie desde el ep10: camiseta ROJA con el símbolo de Tesla en NEGRO
-const ROPA = { paco: { cuerpo: '#d3222c', sombra: '#a3141c', logoColor: '#0d0d10' } };
+// Paco de la serie desde el ep10: camiseta ROJA con el símbolo de Tesla en BLANCO (Vic, 04/12)
+const ROPA = { paco: { cuerpo: '#d3222c', sombra: '#a3141c', logoColor: '#ffffff' } };
 // muñeco: pies en (x, y), s píxeles por unidad (mide ~3 unidades). bote: saltito suave en unidades.
 export function pj(quien, t, x, y, s, o = {}) {
   const h = habla(quien, t);

@@ -38,6 +38,17 @@ vozrc.GUIONES = {
         ("remate", "narra", "El coche de Paco amanece limpio. El de Ramón, con paloma nueva.", 0.25),
         ENLACE,
     ],
+    "ep27": [
+        ("gancho", "narra", "Con la lluvia, el pie de Ramón resbala del pedal de su Tesla. Y casi no frena.", 0.12),
+        ("grito", "ramon", "¡Frena! ¡Que no frena!", 0.18),
+        ("contexto", "narra", "Suela mojada, pedal liso y un semáforo en rojo. No es una buena combinación.", 0.20),
+        ("plan", "ramon", "Fácil. Conduzco con calcetines de lana.", 0.20),
+        ("fallo", "narra", "Con los calcetines resbalaba todavía más. Y el semáforo, cada vez más cerca.", 0.30),
+        ("producto", "paco", "Yo uso estos pedales antideslizantes de Spigen. Son de acero inoxidable, con relieve de goma que agarra, borde ancho y se ponen en un minuto.", 0.20),
+        ("tesla", "paco", "Están hechos para Tesla, así que ojo: no valen para cualquier coche.", 0.25),
+        ("remate", "narra", "El pie de Paco no se mueve de su sitio. El de Ramón, de momento, tampoco frena.", 0.25),
+        ENLACE,
+    ],
 }
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):

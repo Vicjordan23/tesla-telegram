@@ -153,3 +153,6 @@ Después de aprobar: publicar o programar según diga Vic, añadir el producto a
 
 ### ep26 y técnica «foto real del producto» (04/12/2026)
 Sin decir compatibilidades por modelo. Para que se entienda el producto: foto real a pantalla completa (`fotoProd`) con `flecha` + `cartel` por característica; la ficha final también usa la foto. Foto en `<build>/epN/fondos/producto.jpg`.
+
+### ep27 (04/12/2026)
+Paco: camiseta roja + símbolo Tesla BLANCO (Vic). Decir siempre que el producto es para Tesla (sin modelo) y que no vale para cualquier coche.
