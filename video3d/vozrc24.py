@@ -1,0 +1,40 @@
+"""Guiones y voces de la tanda «fondos dibujados» (episodios 24-25). Reusa vozrc.py.
+Uso: py vozrc24.py <build> --tomas | py vozrc24.py <build>"""
+import sys
+from pathlib import Path
+import vozrc
+
+ENLACE = vozrc.ENLACE
+vozrc.GUIONES = {
+    "ep24": [
+        ("gancho", "narra", "Ramón mete su maleta en el Tesla arrastrándola por el borde del maletero. Otra vez.", 0.12),
+        ("grito", "ramon", "¡Qué ruido! ¡Si solo es una maletita!", 0.18),
+        ("contexto", "narra", "El borde del maletero va forrado de tela, y cada maleta, caja o bolsa de Navidad lo deja lleno de arañazos y roces.", 0.20),
+        ("plan", "ramon", "Fácil. Pongo una toalla encima y listo.", 0.20),
+        ("fallo", "narra", "La toalla se resbaló con la primera maleta. Y el borde acabó con una raya nueva.", 0.30),
+        ("producto", "paco", "Yo uso este protector de umbral. Es de TPE, cubre el borde de lado a lado, se sujeta con velcro y se mete bajo el sello de goma, sin herramientas.", 0.20),
+        ("modelo", "paco", "Solo vale para el Model Y Juniper Premium y Performance. Para el Standard, no.", 0.25),
+        ("remate", "narra", "El maletero de Paco sigue como nuevo. El de Ramón ya lleva su firma.", 0.25),
+        ENLACE,
+    ],
+    "ep25": [
+        ("gancho", "narra", "Ramón trae el árbol de Navidad en el maletero del Tesla. Con barro y todo.", 0.12),
+        ("grito", "ramon", "¡Mi árbol! ¡Se me ha caído todo el pino!", 0.18),
+        ("contexto", "narra", "Un árbol deja agujas, tierra y agua por todo el maletero. Y esas manchas no se van con un par de pasadas.", 0.20),
+        ("plan", "ramon", "Fácil. Lo cubro con unos periódicos.", 0.20),
+        ("fallo", "narra", "El periódico se empapó en un minuto. Y el maletero acabó hecho un bosque.", 0.30),
+        ("producto", "paco", "Yo uso esta alfombrilla de maletero. Es de TPE, impermeable y antideslizante, y se limpia con una manguera.", 0.20),
+        ("modelo", "paco", "Es para el Model Y, incluido el Juniper, en cualquier versión.", 0.25),
+        ("remate", "narra", "El maletero de Paco sigue limpio. El de Ramón todavía huele a pino.", 0.25),
+        ENLACE,
+    ],
+}
+if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    if "--tomas" in sys.argv:
+        for quien, voz in (("narra", "Daro"), ("ramon", "Arlo"), ("paco", "Elio")):
+            print("\n=== %s.wav · voz %s ===" % (quien, voz))
+            print(" <long pause>\n".join(vozrc.frases(quien)))
+    else:
+        vozrc.main(Path(sys.argv[1]))

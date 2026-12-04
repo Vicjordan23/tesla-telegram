@@ -146,3 +146,7 @@ Después de aprobar: publicar o programar según diga Vic, añadir el producto a
 - Código: `ep16.js`, `ep17.js`, `cochet.js` (coche normal con emblema T circular), `vozrc16.py` (guiones y troceado; `--tomas` imprime las tomas para AI Studio). Voces en `videos/voces_nuevas/ep16-17/` (con `cortes.json`, hecho a mano porque «Oye... ¿me pasas el enlace?» se parte).
 - Sonido: la mezcla sale a −16 LUFS; subir con `-af "volume=1.9dB,alimiter=limit=0.94:level=false"` → −14,2. Copia web <10 MB: libx264 crf 23 maxrate 1350k.
 - `palabra(id, word)` de `motor_rc.js` exige la palabra EXACTA en minúsculas o cae a la primera de la línea.
+
+## ep22-25 (04/12/2026): fondos nítidos y fondos dibujados
+- ep22-23: `motor_ric.js`+`ric_props.js` (estilo Ricks Clips, fondos de imagen). ep24-25: `motor_dib.js`+`fondos_dib.js`+`dib_props.js`, fondos DIBUJADOS en código (orden de Vic), voces con `vozrc24.py`.
+- Publicar al momento: YouTube API `--privacidad public --promocion --ia`; Buffer `create_post mode:shareNow` (salta el límite 10/10), TikTok Studio «Ahora» + marca + IA, Pinterest `pin-creation-tool` con tablero + IA.
