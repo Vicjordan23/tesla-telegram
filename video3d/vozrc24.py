@@ -28,6 +28,16 @@ vozrc.GUIONES = {
         ("remate", "narra", "El maletero de Paco sigue limpio. El de Ramón todavía huele a pino.", 0.25),
         ENLACE,
     ],
+    "ep26": [
+        ("gancho", "narra", "Todas las mañanas, una paloma deja su firma en el Tesla de Ramón.", 0.12),
+        ("grito", "ramon", "¡Esa paloma me tiene manía!", 0.18),
+        ("contexto", "narra", "Pájaros, hojas, polvo, escarcha. Y Ramón lavando el coche cada dos días.", 0.20),
+        ("plan", "ramon", "Fácil. Lo tapo con una sábana.", 0.20),
+        ("fallo", "narra", "La sábana salió volando con el primer viento. Y la paloma, tan tranquila, mirando.", 0.30),
+        ("producto", "paco", "Yo uso esta funda exterior impermeable. Tiene abertura para cargar sin quitarla, cremallera en la puerta y correas antiviento. Y viene con su bolsa.", 0.20),
+        ("remate", "narra", "El coche de Paco amanece limpio. El de Ramón, con paloma nueva.", 0.25),
+        ENLACE,
+    ],
 }
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):

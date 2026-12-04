@@ -44,7 +44,7 @@ def efectos(dur, L, datos):
     poner(s, L["producto"]["t0"] - 0.45, subida(0.4), 0.25)
     poner(s, L["producto"]["t0"] + 0.15, campana(88, 1.0), 0.32)
     poner(s, L["producto"]["t0"] + 1.3, pop(), 0.35)
-    poner(s, L["modelo"]["t0"] + 0.2, campana(91, 0.8), 0.25)
+    if "modelo" in L: poner(s, L["modelo"]["t0"] + 0.2, campana(91, 0.8), 0.25)
     poner(s, L["remate"]["t0"] + 0.1, pop(), 0.40)
     poner(s, L["remate"]["t1"] - 0.5, risa_comica(), 0.20)
     poner(s, L["enlace"]["t1"] + 0.15, pop(), 0.5)

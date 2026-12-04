@@ -182,3 +182,39 @@ export function agujas(t, x, y, n = 14, r = 260) {
   cx.restore();
 }
 export { abeto } from './objetos2d.js';
+
+// --- ep26: foto REAL del producto + flechas dibujadas, y la paloma ---
+const FOTO = await new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = '/fondos/producto.jpg'; });
+export function fotoProd(x, y, w = 760, g = 0, pop = 1) {
+  if (!FOTO || pop <= 0) return;
+  en(x, y, pop, g, () => {
+    cx.save(); cx.shadowColor = 'rgba(0,0,0,.45)'; cx.shadowBlur = 40; cx.shadowOffsetY = 18;
+    forma(cx, () => cx.roundRect(-w / 2 - 22, -w / 2 - 22, w + 44, w + 44, 46), '#ffffff', 12);
+    cx.restore();
+    cx.save(); cx.beginPath(); cx.roundRect(-w / 2, -w / 2, w, w, 30); cx.clip();
+    cx.drawImage(FOTO, -w / 2, -w / 2, w, w); cx.restore();
+  });
+}
+export function flecha(x1, y1, x2, y2, color = '#ffe14d', t = 0) {
+  const a = Math.atan2(y2 - y1, x2 - x1), p = 1 + 0.06 * Math.sin(t * 9);
+  cx.save(); cx.lineCap = 'round'; cx.lineJoin = 'round';
+  for (const [c, w] of [['#0b0b10', 26], [color, 14]]) {
+    cx.strokeStyle = c; cx.fillStyle = c; cx.lineWidth = w;
+    cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke();
+    cx.beginPath(); cx.moveTo(x2, y2);
+    cx.lineTo(x2 - Math.cos(a - 0.5) * 62 * p, y2 - Math.sin(a - 0.5) * 62 * p);
+    cx.moveTo(x2, y2); cx.lineTo(x2 - Math.cos(a + 0.5) * 62 * p, y2 - Math.sin(a + 0.5) * 62 * p); cx.stroke();
+  }
+  cx.restore();
+}
+export function paloma(x, y, s = 1, g = 0, t = 0, caca = 0) {
+  en(x, y, s, g, () => {
+    forma(cx, () => cx.ellipse(0, 0, 130, 90, 0, 0, 7), '#b9bfcc', 9);
+    forma(cx, () => cx.arc(105, -70, 52, 0, 7), '#aab1c1', 9);
+    forma(cx, () => { cx.moveTo(150, -72); cx.lineTo(205, -58); cx.lineTo(150, -46); cx.closePath(); }, '#f2a83a', 7);
+    forma(cx, () => cx.arc(120, -82, 11, 0, 7), '#0b0b10', 3);
+    forma(cx, () => { cx.moveTo(-120, 10); cx.lineTo(-215, 55 + 8 * Math.sin(t * 6)); cx.lineTo(-110, 60); cx.closePath(); }, '#9aa1b3', 8);
+    forma(cx, () => cx.ellipse(-10, -5, 80, 44, -0.3 + 0.25 * Math.sin(t * 8), 0, 7), '#8f97aa', 8);
+    if (caca > 0) { forma(cx, () => cx.ellipse(-80, 110 + 90 * caca, 14, 22, 0, 0, 7), '#ffffff', 5); }
+  });
+}
