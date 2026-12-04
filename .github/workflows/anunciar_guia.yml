@@ -2,6 +2,11 @@ name: Anunciar guia en Telegram
 
 on:
   workflow_dispatch:
+    inputs:
+      guias:
+        description: "Slugs de anuncios_guias.json separados por comas (vacio = guia de regalos)"
+        required: false
+        default: ""
   push:
     paths: [anuncio_guia.txt]
 
@@ -15,4 +20,6 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 anunciar_guia.py
+          GUIAS: ${{ inputs.guias }}
+        run: |
+          if [ -n "$GUIAS" ]; then python3 anunciar_guia.py --guia "$GUIAS"; else python3 anunciar_guia.py; fi
