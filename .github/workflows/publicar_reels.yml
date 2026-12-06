@@ -2,6 +2,17 @@ name: Publicar Reels
 
 # Solo manual (o disparado desde cron-job.org). Publica como mucho un video de reels/cola.json.
 on:
+  # 06/12/2026 (hora UTC; Madrid = UTC+1): promo-2 a las 13:00, 3 a las 15:30, 4 a las 18:00, 5 a las 20:30, con un segundo intento 15 min despues. Solo corre ese dia.
+  schedule:
+    - cron: "5 12 6 12 *"
+    - cron: "20 12 6 12 *"
+    - cron: "35 14 6 12 *"
+    - cron: "50 14 6 12 *"
+    - cron: "5 17 6 12 *"
+    - cron: "20 17 6 12 *"
+    - cron: "35 19 6 12 *"
+    - cron: "50 19 6 12 *"
+
   workflow_dispatch:
     inputs:
       prueba:
