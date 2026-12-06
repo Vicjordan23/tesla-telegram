@@ -27,3 +27,31 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python3 publicar_siguiente.py --canales
+
+  # 06/12/2026: los Reels de Facebook e Instagram salen de aquí. Este flujo SÍ se dispara a tiempo cada 30 min
+  # (disparo externo), mientras que los «schedule» de GitHub no se ejecutaban. Publica como mucho 1 Reel por disparo,
+  # el de reels/cola.json cuya hora ya pasó (hora de Madrid). Es independiente de la publicación en Telegram.
+  reels:
+    if: ${{ !inputs.producto }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    concurrency:
+      group: publicar-reels
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Identidad para guardar el estado
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+      - name: Publicar el Reel que toque
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_TOKEN: ""
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GUARDAR_GIT: "1"
+        run: python3 publicar_reels.py
