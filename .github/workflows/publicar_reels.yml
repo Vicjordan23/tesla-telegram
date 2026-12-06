@@ -12,6 +12,15 @@ on:
     - cron: "20 17 6 12 *"
     - cron: "35 19 6 12 *"
     - cron: "50 19 6 12 *"
+    # 07/12/2026 (UTC): promo-6 a las 09:00 Madrid, 7 a las 12:00, 8 a las 15:00, 9 a las 18:00, con segundo intento 15 min despues.
+    - cron: "5 8 7 12 *"
+    - cron: "20 8 7 12 *"
+    - cron: "5 11 7 12 *"
+    - cron: "20 11 7 12 *"
+    - cron: "5 14 7 12 *"
+    - cron: "20 14 7 12 *"
+    - cron: "5 17 7 12 *"
+    - cron: "20 17 7 12 *"
 
   workflow_dispatch:
     inputs:
