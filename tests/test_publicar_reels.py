@@ -40,7 +40,7 @@ class Meta:
             return "fb_inicio" if datos["upload_phase"] == "start" else "fb_publicar"
         if "instagram_business_account" in url:
             return "ig_usuario"
-        if url.endswith("/media"):
+        if "/media?" in url or url.endswith("/media"):
             return "ig_contenedor"
         if url.endswith("/media_publish"):
             return "ig_publicar"
