@@ -612,8 +612,9 @@
   },
   "real-soporte-graft-tipo2": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-08 19:02 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-08 19:02 UTC",
+      "id": "1815012126219695"
     }
   }
 }
