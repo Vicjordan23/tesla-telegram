@@ -18,5 +18,8 @@
   "real-promo-9": {
     "estado": "enviado",
     "id": "6b18001fe562c0a294bbd9d6"
+  },
+  "real-cargador-schuko-bolsa": {
+    "estado": "revisar"
   }
 }
