@@ -492,8 +492,9 @@
   },
   "real-promo-7": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-08 09:01 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-08 09:01 UTC",
+      "id": "29592171950436989"
     }
   }
 }
