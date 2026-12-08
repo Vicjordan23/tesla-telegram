@@ -7,8 +7,7 @@ on:
         description: "Escribir los precios en precios.json y precios_tesery.json (si no, solo prueba)"
         type: boolean
         default: false
-  schedule:
-    - cron: "20 5-20/3 * * *"     # 08/12/2026: cada 3 horas (06:20 a 21:20 Madrid); GitHub puede retrasarlo un poco
+  # El horario (cada 3 horas) lo lanza cron-job.org: el «schedule» de GitHub no se ejecutaba.
 
 permissions:
   contents: write                 # para guardar los precios
