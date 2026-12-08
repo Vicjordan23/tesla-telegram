@@ -600,8 +600,9 @@
   },
   "real-cable-goneo-22kw": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-08 18:02 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-08 18:02 UTC",
+      "id": "1834667551079279"
     }
   }
 }
