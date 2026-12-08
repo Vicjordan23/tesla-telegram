@@ -272,8 +272,7 @@ def main():
         print("\nModo prueba (sin --aplicar / APLICAR): no se escribe nada.")
         return
     if STOCK_AMAZON:
-        (AQUI / "stock_amazon.json").write_text(json.dumps({"f": HOY, "items": STOCK_AMAZON}, ensure_ascii=False), encoding="utf-8", newline="
-")
+        (AQUI / "stock_amazon.json").write_text(json.dumps({"f": HOY, "items": STOCK_AMAZON}, ensure_ascii=False), encoding="utf-8", newline="\n")
         print("Disponibilidad de Amazon guardada:", len(STOCK_AMAZON), "| tipos:", sorted({v.get("t") for v in STOCK_AMAZON.values()}, key=str))
     (AQUI / "precios.json").write_text(json.dumps(precios, ensure_ascii=False), encoding="utf-8", newline="\n")
     (AQUI / "precios_tesery.json").write_text(json.dumps(precios_t, ensure_ascii=False), encoding="utf-8", newline="\n")
