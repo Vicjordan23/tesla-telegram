@@ -8,7 +8,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "30 7 * * *"          # cada dia 07:30 UTC (la web importa el catalogo a las 08:30); si GitHub no lo lanza, usar el boton
+    - cron: "20 5-20/3 * * *"     # 08/12/2026: cada 3 horas (06:20 a 21:20 Madrid); GitHub puede retrasarlo un poco
 
 permissions:
   contents: write                 # para guardar los precios
@@ -30,11 +30,13 @@ jobs:
         run: python3 historial_precios.py
       - name: Guardar cambios
         run: |
-          if [ -n "$(git status --porcelain precios.json precios_tesery.json precios_yeslak.json historial_precios.json)" ]; then
+          if [ -n "$(git status --porcelain precios.json precios_tesery.json precios_yeslak.json historial_precios.json stock_amazon.json)" ]; then
             git config user.name "github-actions"
             git config user.email "github-actions@users.noreply.github.com"
             git add precios.json precios_tesery.json precios_yeslak.json historial_precios.json
-            git commit -m "Actualizar precios (diario)"
+            [ -f stock_amazon.json ] && git add stock_amazon.json
+            git commit -m "Actualizar precios (cada 3 h)"
+            git pull --rebase
             git push
           else
             echo "Sin cambios en los precios"

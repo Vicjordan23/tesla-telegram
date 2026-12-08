@@ -121,6 +121,12 @@ def handle_de(p):
     return None
 
 
+# Disponibilidad y ofertas flash de Amazon (08/12/2026): {ASIN: {"t": tipo, "m": mensaje, "deal": {...}}}.
+# Solo datos que da la propia API de Amazon: la web los usa para avisos reales («quedan pocas», «oferta flash»).
+STOCK_AMAZON = {}
+NO_DISPONIBLE = ("OUT_OF_STOCK", "UNAVAILABLE")
+
+
 def precios_amazon(asins):
     """{ASIN: (precio, precio)} con la Creators API (getItems). {} si no hay credenciales o la API no da precio."""
     if not (os.environ.get("CREATORS_API_CREDENTIAL_ID") and os.environ.get("CREATORS_API_CREDENTIAL_SECRET")):
@@ -131,10 +137,16 @@ def precios_amazon(asins):
     out, muestra = {}, True
     for i in range(0, len(asins), 10):
         lote = asins[i:i + 10]
-        cuerpo = {"itemIds": lote, "partnerTag": bp.TAG, "marketplace": bp.MARKET,
-                  "resources": ["offersV2.listings.price", "offersV2.listings.availability"]}
+        recursos = ["offersV2.listings.price", "offersV2.listings.availability", "offersV2.listings.dealDetails"]
+        cuerpo = {"itemIds": lote, "partnerTag": bp.TAG, "marketplace": bp.MARKET, "resources": recursos}
         try:
-            r = bp.post_json(bp.GET_ITEMS, cuerpo, {"Authorization": f"Bearer {token}", "x-marketplace": bp.MARKET})
+            try:
+                r = bp.post_json(bp.GET_ITEMS, cuerpo, {"Authorization": f"Bearer {token}", "x-marketplace": bp.MARKET})
+            except urllib.error.HTTPError as e:
+                if e.code != 400:
+                    raise
+                cuerpo["resources"] = recursos[:2]  # por si la API no admite dealDetails: precio y stock igualmente
+                r = bp.post_json(bp.GET_ITEMS, cuerpo, {"Authorization": f"Bearer {token}", "x-marketplace": bp.MARKET})
         except urllib.error.HTTPError as e:
             print(f"  Amazon getItems HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:300]}")
             time.sleep(2)
@@ -149,8 +161,14 @@ def precios_amazon(asins):
             for o in listings:
                 if not isinstance(o, dict):
                     continue
-                if (o.get("availability") or {}).get("type") not in (None, "IN_STOCK"):
+                disp = o.get("availability") or {}
+                if disp.get("type") in NO_DISPONIBLE:
                     continue
+                info = {k: v for k, v in (("t", disp.get("type")), ("m", disp.get("message")), ("max", disp.get("maxOrderQuantity"))) if v}
+                if o.get("dealDetails"):
+                    info["deal"] = o["dealDetails"]
+                if info:
+                    STOCK_AMAZON[it.get("asin")] = info
                 money = (o.get("price") or {}).get("money") or {}
                 amount = money.get("amount")
                 if isinstance(amount, (int, float)) and amount > 0 and money.get("currency", "EUR") == "EUR":
@@ -253,6 +271,10 @@ def main():
     if not aplicar:
         print("\nModo prueba (sin --aplicar / APLICAR): no se escribe nada.")
         return
+    if STOCK_AMAZON:
+        (AQUI / "stock_amazon.json").write_text(json.dumps({"f": HOY, "items": STOCK_AMAZON}, ensure_ascii=False), encoding="utf-8", newline="
+")
+        print("Disponibilidad de Amazon guardada:", len(STOCK_AMAZON), "| tipos:", sorted({v.get("t") for v in STOCK_AMAZON.values()}, key=str))
     (AQUI / "precios.json").write_text(json.dumps(precios, ensure_ascii=False), encoding="utf-8", newline="\n")
     (AQUI / "precios_tesery.json").write_text(json.dumps(precios_t, ensure_ascii=False), encoding="utf-8", newline="\n")
     (AQUI / "precios_yeslak.json").write_text(json.dumps(precios_y, ensure_ascii=False), encoding="utf-8", newline="\n")
