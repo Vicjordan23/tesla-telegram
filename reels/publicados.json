@@ -564,8 +564,9 @@
   },
   "real-wallbox-de-74": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-08 15:02 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-08 15:02 UTC",
+      "id": "1182342327782339"
     }
   }
 }
