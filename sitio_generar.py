@@ -16,7 +16,7 @@ BASE = "https://vicjordan23.github.io/tesla-tarjetas"
 TAG = "teslaaccesorios-21"
 TG = "https://t.me/teslaaccesorios"
 FB = "https://www.facebook.com/profile.php?id=61596316649956"
-IG = "https://www.instagram.com/tesla.accesorios/"
+IG = "https://www.instagram.com/chollesla/"
 PIN = "https://es.pinterest.com/accesoriosteslaes/"
 HOY = date.today().isoformat()
 

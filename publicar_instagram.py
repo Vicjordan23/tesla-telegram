@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publica en Instagram (@tesla.accesorios) la FOTO REAL del accesorio de la franja actual.
+"""Publica en Instagram (@chollesla) la FOTO REAL del accesorio de la franja actual.
 
 Misma rotacion que Telegram/Facebook (una tienda por franja de 30 min: Amazon, Jowua, Hansshow, y dentro
 de cada una su lista barajada con semilla 2026), asi que el mismo producto sale en los tres canales.
