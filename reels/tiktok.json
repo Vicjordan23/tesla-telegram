@@ -86,5 +86,8 @@
   "real-rejillas-asiento-model-y": {
     "estado": "enviado",
     "id": "6b197bfa448bb21b6591fbd6"
+  },
+  "real-cargador-trasero-usb": {
+    "estado": "revisar"
   }
 }
