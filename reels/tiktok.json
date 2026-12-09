@@ -70,5 +70,8 @@
   "real-parasol-techo-juniper": {
     "estado": "enviado",
     "id": "6b19437b68f7037a5cd1764a"
+  },
+  "real-filtro-hepa-cyberbeans": {
+    "estado": "revisar"
   }
 }
