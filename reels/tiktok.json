@@ -74,5 +74,8 @@
   "real-filtro-hepa-cyberbeans": {
     "estado": "enviado",
     "id": "6b195184458ff35f2f6b8499"
+  },
+  "real-protector-camara-juniper": {
+    "estado": "revisar"
   }
 }
