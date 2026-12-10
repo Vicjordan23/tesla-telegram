@@ -114,5 +114,8 @@
   "real-canal-1": {
     "estado": "enviado",
     "id": "6b1a63f75249862a548ffe21"
+  },
+  "real-canal-2": {
+    "estado": "revisar"
   }
 }
