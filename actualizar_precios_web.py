@@ -96,6 +96,24 @@ def rango_precio(p):
 FOTOS = {}
 
 
+EN = {}
+TIENDAS_EN = ("tesery", "hansshow", "jowua")  # envían a EE. UU. y su afiliación vale allí
+
+
+def guardar_catalogo_en(activos, leidas):
+    """Escribe catalogo_en.json; si una tienda no se pudo leer, conserva lo que tenía."""
+    ruta = AQUI / "catalogo_en.json"
+    antes = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
+    nuevo = {a: d for a, d in antes.items() if d["tienda"] not in leidas}
+    for p in activos:
+        t = p.get("tienda", "amazon")
+        d = EN.get((t, handle_de(p))) if t in TIENDAS_EN else None
+        if d:
+            nuevo[p["asin"]] = d
+    ruta.write_text(json.dumps(nuevo, ensure_ascii=False), encoding="utf-8", newline=chr(10))
+    print("Catálogo en inglés:", len(nuevo), "productos")
+
+
 def precios_shopify(tienda):
     """{handle (es-es o ingles): (min, max)} en EUR para una tienda Shopify."""
     base_es, base_en = TIENDAS_WEB[tienda]
@@ -112,6 +130,13 @@ def precios_shopify(tienda):
         out[p["handle"]] = r
         if pid in en:  # el mismo producto con el handle en ingles (el de las URL de afiliado)
             out[en[pid]["handle"]] = r
+        # Catálogo del canal en inglés (publicar_en.py): título y precio en USD de la tienda sin idioma.
+        e = en.get(pid)
+        if e and e.get("images") and any(v.get("available") for v in e.get("variants", [])):
+            usd = rango_precio(e)
+            if usd:
+                dato = {"tienda": tienda, "h": e["handle"], "t": e["title"], "p": usd[0], "d": 1 if usd[1] != usd[0] else 0, "img": e["images"][0]["src"]}
+                EN[(tienda, p["handle"])] = EN[(tienda, e["handle"])] = dato
     return out
 
 
@@ -306,6 +331,7 @@ def main():
     (AQUI / "precios_yeslak.json").write_text(json.dumps(precios_y, ensure_ascii=False), encoding="utf-8", newline="\n")
     print("precios.json, precios_tesery.json y precios_yeslak.json escritos.")
     actualizar_fotos_yeslak(por_tienda.get("yeslak", []))
+    guardar_catalogo_en(activos, leidas)
 
 
 if __name__ == "__main__":
