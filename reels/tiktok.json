@@ -110,5 +110,8 @@
   "real-protector-mate-asz-juniper": {
     "estado": "enviado",
     "id": "6b1a5cecdaef79825d8840fc"
+  },
+  "real-canal-1": {
+    "estado": "revisar"
   }
 }
