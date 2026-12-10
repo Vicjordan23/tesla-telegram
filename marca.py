@@ -19,9 +19,9 @@ PIE_TELEGRAM = f"🌐 Más chollos: {WEB}"  # en Telegram no se enlaza el canal:
 PIE_X = f"🌐 {WEB}\n✈️ {CANAL}"
 
 
-def web_utm(canal, campana="post"):
+def web_utm(canal, campana="post", detalle=""):
     """Enlace a la web con UTM para medir de que canal viene cada visita (GA4 lo agrupa solo)."""
-    return f"{WEB.rstrip('/')}/?utm_source={canal}&utm_medium=social&utm_campaign={campana}"
+    return f"{WEB.rstrip('/')}/?utm_source={canal}&utm_medium=social&utm_campaign={campana}" + (f"&utm_content={detalle}" if detalle else "")
 
 
 # Facebook: el enlace de la web es clicable, asi que lleva UTM. Instagram no (el texto no es clicable)

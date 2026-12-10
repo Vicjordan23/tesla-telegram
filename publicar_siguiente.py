@@ -379,18 +379,24 @@ PIE = f'🌐 Más chollos: <a href="{html.escape(marca.web_utm("telegram", "pie"
 LIMITE_TEXTO = 1024 - len(PIE_VISIBLE) - 2  # pie de foto de Telegram: 1024 caracteres con el pie
 
 
+def nombre_canal(chat):
+    """Canal al que se publica, para saber en el panel de la web desde cual entra cada visita."""
+    return next((tienda for tienda, c in CANALES.items() if c == chat), "principal")
+
+
 def enviar(token, chat, texto, url, boton="🛒 Comprar en Amazon", imagen=None, extra=None, silencio=False):
     """Publica SIEMPRE con foto (sendPhoto). Si no hay foto o no se puede enviar, no publica nada (regla de Vic, 20/11/2026).
     La foto lleva el logo de Chollesla. Botones: Comprar (enlace de afiliado de SU tienda) y Mas chollos (chollesla.es) + Facebook.
     El pie con la web va en el texto de TODAS las publicaciones. 'texto' ya viene acortado por construir(max_len=LIMITE_TEXTO)."""
     teclado = {"inline_keyboard": [
         [{"text": boton, "url": url}],
-        [{"text": "🔥 Más chollos en chollesla.es", "url": marca.web_utm("telegram", "boton")}],
+        [{"text": "🔥 Más chollos en chollesla.es", "url": marca.web_utm("telegram", nombre_canal(chat), "boton")}],
         [extra or {"text": "📘 Síguenos en Facebook", "url": FACEBOOK}],
     ]}
     if not imagen:  # solo el aviso fijo (--aviso) va sin foto
         return _telegram(token, "sendMessage", {"chat_id": chat, "text": texto, "parse_mode": "HTML", "reply_markup": teclado})
-    caption = texto + "\n\n" + PIE  # construir() ya dejo el texto dentro de LIMITE_TEXTO (no recortar aqui: partiria las etiquetas HTML)
+    pie = PIE.replace("utm_campaign=pie", f"utm_campaign={nombre_canal(chat)}&amp;utm_content=pie")
+    caption = texto + "\n\n" + pie  # construir() ya dejo el texto dentro de LIMITE_TEXTO (no recortar aqui: partiria las etiquetas HTML)
     if len(texto) + 2 + len(PIE_VISIBLE) > 1024:  # Telegram cuenta el texto visible, no el HTML del enlace del pie
         raise ValueError(f"Pie de foto de {len(texto) + 2 + len(PIE_VISIBLE)} caracteres (> 1024)")
     return _subir_foto(token, chat, imagen, caption, teclado, silencio)
