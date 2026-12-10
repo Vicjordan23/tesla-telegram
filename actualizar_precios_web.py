@@ -18,6 +18,7 @@ Uso (desde proyecto/):
   python actualizar_precios_web.py --aplicar  escribe precios.json y precios_tesery.json (o APLICAR=1)
   python actualizar_precios_web.py --solo tesery,jowua   limita las tiendas
 """
+from urllib.parse import quote
 import datetime
 import json
 import os
@@ -91,12 +92,19 @@ def rango_precio(p):
     return (min(precios), max(precios)) if precios else None
 
 
+# Foto principal actual de cada producto, por tienda y handle: las tiendas cambian sus fotos y las URL viejas dan 404.
+FOTOS = {}
+
+
 def precios_shopify(tienda):
     """{handle (es-es o ingles): (min, max)} en EUR para una tienda Shopify."""
     base_es, base_en = TIENDAS_WEB[tienda]
     es = catalogo_shopify(base_es)
     en = catalogo_shopify(base_en) if base_en else {}
     out = {}
+    for p in es.values():
+        if p.get("images"):
+            FOTOS.setdefault(tienda, {})[p["handle"]] = p["images"][0]["src"]
     for pid, p in es.items():
         r = rango_precio(p)
         if not r:
@@ -176,6 +184,25 @@ def precios_amazon(asins):
                     out[it.get("asin")] = (c, c)
                     break
     return out
+
+
+def actualizar_fotos_yeslak(productos):
+    """Reescribe imagenes_yeslak.json con las fotos de hoy; si un producto no aparece, conserva la que tenia."""
+    ruta = AQUI / "imagenes_yeslak.json"
+    fotos = FOTOS.get("yeslak")
+    if not fotos or not ruta.exists():
+        return
+    imgs = json.loads(ruta.read_text(encoding="utf-8"))
+    cambiadas = 0
+    for p in productos:
+        src = fotos.get(p["asin"][len("YESLAK-"):])
+        if not src:
+            continue
+        nueva = "https://wsrv.nl/?url=" + quote(src, safe="") + "&output=jpg&w=1080&h=1080&fit=contain&cbg=white&q=90"
+        cambiadas += imgs.get(p["asin"]) != nueva
+        imgs[p["asin"]] = nueva
+    ruta.write_text(json.dumps(imgs, ensure_ascii=False), encoding="utf-8", newline="\n")
+    print(f"Fotos de Yeslak cambiadas: {cambiadas}")
 
 
 def main():
@@ -278,6 +305,7 @@ def main():
     (AQUI / "precios_tesery.json").write_text(json.dumps(precios_t, ensure_ascii=False), encoding="utf-8", newline="\n")
     (AQUI / "precios_yeslak.json").write_text(json.dumps(precios_y, ensure_ascii=False), encoding="utf-8", newline="\n")
     print("precios.json, precios_tesery.json y precios_yeslak.json escritos.")
+    actualizar_fotos_yeslak(por_tienda.get("yeslak", []))
 
 
 if __name__ == "__main__":
