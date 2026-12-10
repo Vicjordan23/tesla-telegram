@@ -824,5 +824,11 @@
       "fecha": "2026-12-10 08:03 UTC",
       "id": "18683134732016315"
     }
+  },
+  "real-canal-1": {
+    "facebook": {
+      "estado": "revisar",
+      "fecha": "2026-12-10 08:33 UTC"
+    }
   }
 }
