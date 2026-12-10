@@ -34,33 +34,6 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python3 publicar_en.py
 
-  # 10/12/2026: aviso diario (21:00 Madrid) por privado con los suscriptores nuevos de los canales.
-  suscriptores:
-    if: ${{ !inputs.producto }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 4
-    permissions:
-      contents: write
-    concurrency:
-      group: aviso-suscriptores
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Avisar de suscriptores nuevos
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 aviso_suscriptores.py
-      - name: Guardar el estado
-        run: |
-          git add suscriptores_estado.json 2>/dev/null || exit 0
-          git diff --cached --quiet && exit 0
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          git commit -qm "Aviso de suscriptores [skip ci]"
-          git pull --rebase -q && git push -q
-
   # 06/12/2026: los Reels de Facebook e Instagram salen de aquí. Este flujo SÍ se dispara a tiempo cada 30 min
   # (disparo externo), mientras que los «schedule» de GitHub no se ejecutaban. Publica como mucho 1 Reel por disparo,
   # el de reels/cola.json cuya hora ya pasó (hora de Madrid). Es independiente de la publicación en Telegram.
