@@ -896,5 +896,11 @@
       "fecha": "2026-12-10 13:32 UTC",
       "id": "17935580433162562"
     }
+  },
+  "real-sin-bateria": {
+    "facebook": {
+      "estado": "revisar",
+      "fecha": "2026-12-10 14:01 UTC"
+    }
   }
 }
