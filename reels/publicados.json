@@ -971,8 +971,9 @@
   },
   "real-canal-10": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-10 17:31 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-10 17:31 UTC",
+      "id": "1180512171173504"
     }
   }
 }
