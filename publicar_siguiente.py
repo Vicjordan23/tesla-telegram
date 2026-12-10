@@ -437,30 +437,40 @@ def de_canal(productos, tienda, franja=None):
 
 
 def publicar_canales(productos, token, prueba=False):
-    """Publica en cada canal de marca. Un fallo en uno no impide los demas; al final sale con error si alguno fallo."""
+    """Publica en cada canal de marca. Si un producto falla (foto caida, corte de red) prueba con el siguiente, hasta 3.
+    Un fallo en un canal no impide los demas; al final sale con error si alguno se quedo sin publicar."""
     fallos = []
+    franja = int(time.time() // 1800)
     for tienda, chat in CANALES.items():
-        try:
-            asin = de_canal(productos, tienda)
-            nombre = f"canal {tienda}"
-            if not asin:
-                print(f"canal {tienda}: sin productos con foto")
-                continue
-            p = next(x for x in productos if x["asin"] == asin)
-            texto, url = construir(p, LIMITE_TEXTO)
-            if tienda == "amazon":
-                url = url.replace(f"tag={TAG}", f"tag={TAG_CANAL}")
-            if prueba:
-                print(f"== canal {tienda} {asin}\n{texto}\nBOTON -> {url}\n")
-                continue
-            res = enviar(token, chat, texto, url, BOTONES[tienda], imagen_de(asin),
-                         {"text": "📢 Canal principal: todas las marcas", "url": CANAL_PRINCIPAL}, silencio=True)
-            if res.get("ok"):
-                print(f"{nombre}: publicado {asin}")
-            else:
-                fallos.append(f"{nombre}: {res.get('description')}")
-        except Exception as e:  # foto caida, red...: seguir con los demas canales
-            fallos.append(f"canal {tienda}: {type(e).__name__} {e}")
+        error = None
+        for intento in range(3):
+            try:
+                asin = de_canal(productos, tienda, franja + intento)
+                if not asin:
+                    print(f"canal {tienda}: sin productos con foto")
+                    break
+                p = next(x for x in productos if x["asin"] == asin)
+                texto, url = construir(p, LIMITE_TEXTO)
+                if tienda == "amazon":
+                    url = url.replace(f"tag={TAG}", f"tag={TAG_CANAL}")
+                if prueba:
+                    print("== canal", tienda, asin)
+                    print(texto)
+                    print("BOTON ->", url)
+                    break
+                res = enviar(token, chat, texto, url, BOTONES[tienda], imagen_de(asin),
+                             {"text": "📢 Canal principal: todas las marcas", "url": CANAL_PRINCIPAL}, silencio=True)
+                if res.get("ok"):
+                    print(f"canal {tienda}: publicado {asin}")
+                    error = None
+                    break
+                error = f"{asin}: {res.get('description')}"
+            except Exception as e:  # foto caida, red...: probar con el siguiente producto
+                error = f"{asin}: {type(e).__name__} {e}"
+            print(f"canal {tienda}: fallo {error}")
+            time.sleep(2)
+        if error:
+            fallos.append(f"canal {tienda}: {error}")
         time.sleep(1)
     if fallos:
         sys.exit("Canales con error:\n" + "\n".join(fallos))
