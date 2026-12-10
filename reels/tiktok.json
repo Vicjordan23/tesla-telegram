@@ -142,5 +142,8 @@
   "real-canal-7": {
     "estado": "enviado",
     "id": "6b1ab7f16361313eb9d3143e"
+  },
+  "real-canal-8": {
+    "estado": "revisar"
   }
 }
