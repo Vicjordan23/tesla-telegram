@@ -27,8 +27,10 @@ def tipo(titulo):
     t = titulo.lower()
     if re.search(r"\b(libro|recetario|recetas)\b", t) and "freidora de aire sin" not in t:
         return "libro"
+    if re.search(r"\baccesorios?\b|accessory", t[:45]):
+        return "accesorio"
     # Si el titulo empieza por la freidora (con o sin marca), es el aparato aunque cite accesorios.
-    if re.match(r"\s*(\w+\s+){0,3}?(freidora|air ?fryer)", t) and not t.startswith(("accesorio", "papel", "molde")):
+    if re.match(r"\s*(\w+\s+){0,3}?(freidora|air ?fryer)", t) and not t.startswith(("papel", "molde")):
         return "doble" if re.search(DOBLE, t) else "freidora"
     if re.search(ACCESORIO, t):
         return "accesorio"
