@@ -23,9 +23,11 @@ ACCESORIO = (r"accesorio|\bpapel\b|\bmoldes?\b|rejilla|pinzas|pulverizador|term[
 DOBLE = r"doble (cesta|caj[oó]n)|dos (cestas|cajones)|2 (cestas|cajones)|\bdual\b"
 
 
-def tipo(titulo):
+def tipo(titulo, asin=""):
     t = titulo.lower()
-    if re.search(r"\b(libro|recetario|recetas)\b", t) and "freidora de aire sin" not in t:
+    # Los libros en papel tienen por codigo su ISBN (empieza por numero).
+    if asin[:1].isdigit() or (re.search(r"\b(libro|recetario)\b|mis (mejores )?recetas", t)
+                              and not re.search(r"\d ?(l|w)\b", t)):
         return "libro"
     if re.search(r"\baccesorios?\b|accessory", t[:45]):
         return "accesorio"
@@ -58,7 +60,7 @@ def producto(item):
         antes = antes if isinstance(antes, (int, float)) and antes > p else 0
         return {"a": item.get("asin"), "t": titulo, "img": img, "p": round(p * 100),
                 "antes": round(antes * 100), "d": int((antes - p) * 100 / antes) if antes else 0,
-                "c": tipo(titulo)}
+                "c": tipo(titulo, item.get("asin") or "")}
     return None
 
 
