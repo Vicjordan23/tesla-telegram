@@ -3,7 +3,7 @@ name: Actualizar precios
 on:
   push:
     branches: [main]
-    paths: ["actualizar_precios_web.py", "ofertas_dia.py"]
+    paths: ["actualizar_precios_web.py", "ofertas_dia.py", "ofertas_recetas.py"]
   workflow_dispatch:
     inputs:
       aplicar:
@@ -30,6 +30,21 @@ jobs:
       - name: Registrar historial de precios (para detectar bajadas reales)
         if: github.event_name != 'workflow_dispatch' || inputs.aplicar
         run: python3 historial_precios.py && python3 ofertas_dia.py
+      - name: Precios de la web de recetas (recetasdeairfryer.com)
+        continue-on-error: true
+        env:
+          CREATORS_API_CREDENTIAL_ID: ${{ secrets.CREATORS_API_CREDENTIAL_ID }}
+          CREATORS_API_CREDENTIAL_SECRET: ${{ secrets.CREATORS_API_CREDENTIAL_SECRET }}
+        run: |
+          python3 ofertas_recetas.py
+          if [ -n "$(git status --porcelain ofertas_recetas.json)" ]; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add ofertas_recetas.json
+            git commit -m "Precios del dia de recetas"
+            git pull --rebase --autostash
+            git push
+          fi
       - name: Guardar cambios
         run: |
           if [ -n "$(git status --porcelain precios.json historial_precios.json stock_amazon.json ofertas_dia.json)" ]; then

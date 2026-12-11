@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Precios del dia para recetasdeairfryer.com, con la Creators API de Amazon (la misma de Tesla).
+
+Lee recetas_asins.json (productos enlazados en la web, de mas a menos usado) y escribe
+ofertas_recetas.json, que la web descarga sola. Los enlaces (y su tag) los pone la web.
+"""
+import datetime
+import json
+import re
+import sys
+import time
+import urllib.error
+from pathlib import Path
+
+import buscar_productos as bp
+
+AQUI = Path(__file__).resolve().parent
+TAG = "freidoras002-21"
+RECURSOS = ["itemInfo.title", "images.primary.large", "offersV2.listings.price",
+            "offersV2.listings.availability"]
+ACCESORIO = (r"accesorio|\bpapel\b|\bmoldes?\b|rejilla|pinzas|pulverizador|term[oó]metro|silicona|pinchos|"
+             r"brochetas|forro|bandeja|aceitero|spray|b[aá]scula|guantes?\b|\bkit\b|para freidora")
+DOBLE = r"doble (cesta|caj[oó]n)|dos (cestas|cajones)|2 (cestas|cajones)|\bdual\b"
+
+
+def tipo(titulo):
+    t = titulo.lower()
+    if re.search(r"\b(libro|recetario|recetas)\b", t) and "freidora de aire sin" not in t:
+        return "libro"
+    # Si el titulo empieza por la freidora (con o sin marca), es el aparato aunque cite accesorios.
+    if re.match(r"\s*(\w+\s+){0,3}?(freidora|air ?fryer)", t) and not t.startswith(("accesorio", "papel", "molde")):
+        return "doble" if re.search(DOBLE, t) else "freidora"
+    if re.search(ACCESORIO, t):
+        return "accesorio"
+    if re.search(r"\bhorno\b", t):
+        return "horno"
+    if re.search(r"freidora|air ?fryer", t):
+        return "doble" if re.search(DOBLE, t) else "freidora"
+    return "otro"
+
+
+def producto(item):
+    """Ficha corta de un item de la API, o None si hoy no tiene precio y disponibilidad."""
+    titulo = (((item.get("itemInfo") or {}).get("title") or {}).get("displayValue") or "").strip()
+    img = ((((item.get("images") or {}).get("primary") or {}).get("large") or {}).get("url") or "")
+    ofertas = item.get("offersV2") or {}
+    for o in (ofertas.get("listings", []) if isinstance(ofertas, dict) else ofertas):
+        if (o.get("availability") or {}).get("type") in ("OUT_OF_STOCK", "UNAVAILABLE"):
+            continue
+        precio = o.get("price") or {}
+        money = precio.get("money") or {}
+        p = money.get("amount")
+        if not (titulo and img and isinstance(p, (int, float)) and p > 0 and money.get("currency", "EUR") == "EUR"):
+            continue
+        antes = ((precio.get("savingBasis") or {}).get("money") or {}).get("amount")
+        antes = antes if isinstance(antes, (int, float)) and antes > p else 0
+        return {"a": item.get("asin"), "t": titulo, "img": img, "p": round(p * 100),
+                "antes": round(antes * 100), "d": int((antes - p) * 100 / antes) if antes else 0,
+                "c": tipo(titulo)}
+    return None
+
+
+def leer(asins):
+    token, out = bp.obtener_token(), []
+    for i in range(0, len(asins), 10):
+        cuerpo = {"itemIds": asins[i:i + 10], "partnerTag": TAG, "marketplace": bp.MARKET, "resources": RECURSOS}
+        try:
+            r = bp.post_json(bp.GET_ITEMS, cuerpo, {"Authorization": f"Bearer {token}", "x-marketplace": bp.MARKET})
+        except urllib.error.HTTPError as e:
+            print(f"  getItems HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]}")
+            time.sleep(3)
+            continue
+        out += [x for x in map(producto, (r.get("itemsResult") or {}).get("items") or []) if x]
+        time.sleep(1.2)
+    return out
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    asins = json.loads((AQUI / "recetas_asins.json").read_text(encoding="utf-8"))
+    productos = leer(asins)
+    print(f"Con precio hoy: {len(productos)} de {len(asins)}")
+    if len(productos) < 0.3 * len(asins):
+        sys.exit("AVISO: muy pocos precios; no se toca ofertas_recetas.json.")
+    salida = {"f": datetime.date.today().isoformat(), "productos": productos}
+    (AQUI / "ofertas_recetas.json").write_text(json.dumps(salida, ensure_ascii=False), encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    main()
