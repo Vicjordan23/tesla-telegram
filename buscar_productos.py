@@ -27,7 +27,7 @@ MARKET = "www.amazon.es"
 TOKEN_URLS = ["https://api.amazon.co.uk/auth/o2/token", "https://api.amazon.com/auth/o2/token"]
 API = "https://creatorsapi.amazon/catalog/v1/searchItems"
 GET_ITEMS = "https://creatorsapi.amazon/catalog/v1/getItems"
-POR_TIPO = int(os.environ.get("POR_TIPO", "16"))
+POR_TIPO = int(os.environ.get("POR_TIPO", "30"))
 APLICAR = os.environ.get("APLICAR", "").lower() in ("1", "true", "yes")
 RECURSOS = ["itemInfo.title", "itemInfo.features", "images.primary.large",
             "offersV2.listings.price", "offersV2.listings.availability"]
@@ -69,7 +69,9 @@ TIPOS = {
     "interior": (r"embellecedor|consola|salpicadero|reposabrazos|almohada|coj[ií]n|reposacabezas|colch[oó]n|ambientador|filtro|limpieza|gancho|puerta|ventilaci[oó]n",
                  ["embellecedor interior", "filtro de aire habitaculo", "almohada cuello reposacabezas", "colchon camping"]),
 }
-COCHES = ["tesla model y juniper", "tesla model 3 highland"]
+COCHES = ["tesla model y juniper", "tesla model 3 highland", "tesla model y 2025", "tesla model 3 2024", "tesla"]
+# En estos tipos la pieza no depende de la carroceria: basta con que el titulo diga Tesla (y no sea de un modelo antiguo).
+UNIVERSALES = {"carga", "soportes-movil", "fundas-llave"}
 ACTUAL = re.compile(r"juniper|highland|2024|2025|2026", re.I)
 ANTIGUO = re.compile(r"(2017|2018|2019|2020|2021)\s*[-–]\s*(2022|2023)\b")
 EXCLUIR = re.compile(r"juguete|miniatura|escala|1[:/]\d{2}\b|libro|camiseta|taza|peluche|lego|\brc\b|"
@@ -189,15 +191,17 @@ def _modelos_base(t):
         return "Model 3 y Model Y (2025-2026)"
     if re.search(r"model\s*y", t, re.I):
         return "Model Y 2025-2026"
-    return "Model 3 2024-2026"
+    if re.search(r"model\s*3", t, re.I):
+        return "Model 3 2024-2026"
+    return "Model 3 y Model Y"
 
 
 def tipo_de(titulo):
     return next((tipo for tipo, (patron, _) in TIPOS.items() if re.search(patron, titulo, re.I)), "otros")
 
 
-def vale(titulo):
-    return bool(re.search(r"tesla", titulo, re.I) and ACTUAL.search(titulo)
+def vale(titulo, tipo=""):
+    return bool(re.search(r"tesla", titulo, re.I) and (tipo in UNIVERSALES or ACTUAL.search(titulo))
                 and not ANTIGUO.search(titulo) and not EXCLUIR.search(titulo))
 
 
@@ -242,7 +246,7 @@ def main():
     nuevos = []
     for tipo, (_, consultas) in TIPOS.items():
         for consulta in [f"{coche} {q}" for q in consultas for coche in COCHES]:
-            for pagina in (1, 2):
+            for pagina in (1, 2, 3):
                 if cuenta[tipo] >= POR_TIPO:
                     break
                 r = pedir(token, API, {"partnerTag": TAG, "marketplace": MARKET, "keywords": consulta, "searchIndex": "All",
@@ -252,7 +256,7 @@ def main():
                 for it in items:
                     asin, t = it.get("asin", ""), titulo_de(it)
                     precio, foto = precio_de(it), foto_de(it)
-                    if (not re.fullmatch(r"[A-Z0-9]{10}", asin) or asin in conocidos or not vale(t)
+                    if (not re.fullmatch(r"[A-Z0-9]{10}", asin) or asin in conocidos or not vale(t, tipo_de(t))
                             or not precio or not foto):
                         continue
                     real = tipo_de(t)  # el producto cuenta en su tipo, no en el de la consulta que lo encontro
