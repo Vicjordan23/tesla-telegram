@@ -22,6 +22,12 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PRODUCTO_FORZADO: ${{ inputs.producto }}
         run: python3 publicar_siguiente.py
+      # 11/12/2026 (Vic): vuelve el canal en inglés, solo Amazon, 7 ofertas al día (el propio script mira la hora).
+      - name: Publicar en el canal en inglés
+        if: ${{ !cancelled() && !inputs.producto }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 publicar_en.py
 
   # 06/12/2026: los Reels de Facebook e Instagram salen de aquí. Este flujo SÍ se dispara a tiempo cada 30 min
   # (disparo externo), mientras que los «schedule» de GitHub no se ejecutaban. Publica como mucho 1 Reel por disparo,
