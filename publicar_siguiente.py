@@ -359,12 +359,22 @@ def nombre_canal(chat):
     return "principal"
 
 
+def fila_cesta(url):
+    """Botón «Añadir a la cesta» (formulario de afiliado de Amazon) para un enlace amazon.es/dp con tag; si no, nada."""
+    m = re.search(r"amazon\.es/(?:[^?]*/)?dp/([A-Z0-9]{10})[^#]*?[?&]tag=([\w-]+)", url)
+    if not m:
+        return []
+    return [[{"text": "➕ Añadir a la cesta", "url": "https://www.amazon.es/gp/aws/cart/add.html?"
+              f"AssociateTag={m[2]}&ASIN.1={m[1]}&Quantity.1=1"}]]
+
+
 def enviar(token, chat, texto, url, boton="🛒 Comprar en Amazon", imagen=None, extra=None, silencio=False):
     """Publica SIEMPRE con foto (sendPhoto). Si no hay foto o no se puede enviar, no publica nada (regla de Vic, 20/11/2026).
     La foto lleva el logo de Chollesla. Botones: Comprar (enlace de afiliado de SU tienda) y Mas chollos (chollesla.es) + Facebook.
     El pie con la web va en el texto de TODAS las publicaciones. 'texto' ya viene acortado por construir(max_len=LIMITE_TEXTO)."""
     teclado = {"inline_keyboard": [
         [{"text": boton, "url": url}],
+        *fila_cesta(url),
         [{"text": "🔥 Más chollos en chollesla.es", "url": marca.web_utm("telegram", nombre_canal(chat), "boton")}],
         [extra or {"text": "📘 Síguenos en Facebook", "url": FACEBOOK}],
     ]}
