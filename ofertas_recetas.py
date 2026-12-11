@@ -20,7 +20,7 @@ RECURSOS = ["itemInfo.title", "images.primary.large", "offersV2.listings.price",
             "offersV2.listings.availability"]
 ACCESORIO = (r"accesorio|\bpapel\b|\bmoldes?\b|rejilla|pinzas|pulverizador|term[oó]metro|silicona|pinchos|"
              r"brochetas|forro|bandeja|aceitero|spray|b[aá]scula|guantes?\b|\bkit\b|para freidora")
-DOBLE = r"doble (cesta|caj[oó]n)|dos (cestas|cajones)|2 (cestas|cajones)|\bdual\b"
+DOBLE = r"compartimento doble|doble (cesta|caj[oó]n)|dos (cestas|cajones)|2 (cestas|cajones)|\bdual\b"
 
 
 def tipo(titulo, asin=""):
@@ -32,7 +32,8 @@ def tipo(titulo, asin=""):
     if re.search(r"\baccesorios?\b|accessory", t[:45]):
         return "accesorio"
     # Si el titulo empieza por la freidora (con o sin marca), es el aparato aunque cite accesorios.
-    if re.match(r"\s*(\w+\s+){0,3}?(freidora|air ?fryer)", t) and not t.startswith(("papel", "molde")):
+    m = re.match(r"\s*(\S+\s+){0,3}?(freidora|air ?fryer)", t)
+    if m and not re.search(ACCESORIO, t[:m.end()]):
         return "doble" if re.search(DOBLE, t) else "freidora"
     if re.search(ACCESORIO, t):
         return "accesorio"
