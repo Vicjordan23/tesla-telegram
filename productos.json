@@ -592,7 +592,7 @@
    "Estéticamente agradable: protección de ventilación de malla para asientos para el modelo 3Y…",
    "Prevención de polvo y bloqueo"
   ],
-  "tipo": "otros",
+  "tipo": "rejillas-ventilacion",
   "v": 2
  },
  {
@@ -729,7 +729,7 @@
    "Creado con precisión",
    "El diseño minimalista encaja estéticamente con el del modelo 3 (2024~) y modelo Y (~2025)"
   ],
-  "tipo": "interior",
+  "tipo": "reposabrazos",
   "v": 2
  },
  {
@@ -1170,7 +1170,7 @@
    "Protección eficaz del sistema de aire acondicionado",
    "Flujo de aire optimizado y uniforme"
   ],
-  "tipo": "interior",
+  "tipo": "rejillas-ventilacion",
   "v": 2
  },
  {
@@ -1692,7 +1692,7 @@
    "Fácil instalación y limpieza",
    "Sin acumulación de calor: la estructura de panal precisa garantiza una distribución uniforme del…"
   ],
-  "tipo": "exterior",
+  "tipo": "rejillas-ventilacion",
   "v": 2
  },
  {
@@ -1808,7 +1808,7 @@
    "Montaje Sin Herramientas: los clips laterales encajan directamente en las aberturas existentes sin…",
    "Paso de Aire Abierto: las ranuras longitudinales y el refuerzo central crean una pantalla frente al…"
   ],
-  "tipo": "interior",
+  "tipo": "rejillas-ventilacion",
   "v": 2
  },
  {
@@ -2726,7 +2726,7 @@
    "Mejora la comodidad de conducción",
    "Excelente material: diseño de escaneo láser 3D de fibra de carbono PU, reforzado con bandas de…"
   ],
-  "tipo": "interior",
+  "tipo": "reposabrazos",
   "v": 2
  },
  {
@@ -3163,7 +3163,7 @@
    "Diseñada para durar: hecha de TPU de primera calidad, esta funda evita arañazos y soporta años de…",
    "Diseñado para mayor comodidad"
   ],
-  "tipo": "interior",
+  "tipo": "reposabrazos",
   "v": 2
  },
  {
@@ -3801,7 +3801,7 @@
    "Material ABS duradero: fabricada con material ABS resistente, esta cubierta de ventilación trasera…",
    "Previene los bloqueos de la ventilación trasera"
   ],
-  "tipo": "interior",
+  "tipo": "rejillas-ventilacion",
   "v": 2
  },
  {
@@ -3952,7 +3952,7 @@
    "NO AFECTA LA VENTILACIÓN: los orificios del filtro de la rejilla están estratégicamente…",
    "MATERIALES SUPERIORES: el panel de la rejilla frontal está fabricado en ABS resistente, lo que…"
   ],
-  "tipo": "interior",
+  "tipo": "rejillas-ventilacion",
   "v": 2
  },
  {
@@ -4054,7 +4054,7 @@
    "Mejora del Confort de Conducción",
    "No Afecta al Almacenamiento Inferior"
   ],
-  "tipo": "interior",
+  "tipo": "reposabrazos",
   "v": 2
  },
  {
@@ -5488,7 +5488,7 @@
   "modelos": "Model Y Juniper",
   "pausado": false,
   "auto": true,
-  "tipo": "interior",
+  "tipo": "rejillas-ventilacion",
   "puntos": [
    "Calidad OEM: la cubierta de ventilación Model Y Juniper está hecha de plástico ABS de alta densidad…",
    "Hecho a medida para Tesla Model Y Juniper",
@@ -5757,7 +5757,7 @@
   "modelos": "Model Y Juniper",
   "pausado": false,
   "auto": true,
-  "tipo": "interior",
+  "tipo": "rejillas-ventilacion",
   "puntos": [
    "Ajuste perfecto: compatible con los modelos Tesla Model Y Juniper 2025, 2026, 2027",
    "Protección integral 3 en 1",
@@ -5944,7 +5944,7 @@
   "modelos": "Model 3 2024-2026",
   "pausado": false,
   "auto": true,
-  "tipo": "interior",
+  "tipo": "reposabrazos",
   "puntos": [
    "Modelos aplicables: una Cubierta de Reposabrazos Central, adaptada para Tesla Model 3 Highland…",
    "Protege completamente el reposabrazos",
@@ -6063,7 +6063,7 @@
   "modelos": "Model Y Juniper y Model 3 Highland",
   "pausado": false,
   "auto": true,
-  "tipo": "interior",
+  "tipo": "rejillas-ventilacion",
   "puntos": [
    "Protección perfecta de las rejillas de ventilación debajo del asiento – Juego de 2 rejillas…",
    "Compatibles con Tesla Model 3 y Model Y (Juniper, Highland)",
@@ -6232,7 +6232,7 @@
   "modelos": "Model Y 2025-2026",
   "pausado": false,
   "auto": true,
-  "tipo": "interior",
+  "tipo": "rejillas-ventilacion",
   "puntos": [
    "Ajuste Personalizado Perfecto",
    "Instalación Rápida Sin Herramientas",
@@ -6363,7 +6363,7 @@
   "modelos": "Model 3 Highland",
   "pausado": false,
   "auto": true,
-  "tipo": "interior",
+  "tipo": "reposabrazos",
   "puntos": [
    "Reposabrazos Protector Personalizados para Model 3 Highland",
    "Protección Total del Reposabrazos",
@@ -6938,7 +6938,7 @@
   "modelos": "Model Y Juniper",
   "pausado": false,
   "auto": true,
-  "tipo": "interior",
+  "tipo": "rejillas-ventilacion",
   "puntos": [
    "Diseñada a medida para Tesla Model Y Juniper 2025/2026",
    "Bloquea eficazmente la suciedad",

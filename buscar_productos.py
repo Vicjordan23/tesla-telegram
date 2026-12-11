@@ -66,6 +66,8 @@ TIPOS = {
               ["cable carga tipo 2", "soporte cable cargador pared"]),
     "exterior": (r"embellecedor|logo|emblema|maneta|manilla|retrovisor|matr[ií]cula|parachoques|protector.{0,20}puerta|v[aá]lvula|funda exterior|antirrobo|limpiaparabrisas|cadenas|barras|portaequipajes",
                  ["embellecedor exterior", "tapones valvula", "protector paragolpes"]),
+    "rejillas-ventilacion": (r"rejilla|(cubierta|funda).{0,25}ventilaci", ["rejillas ventilacion asiento", "rejilla frontal"]),
+    "reposabrazos": (r"reposabrazos", ["funda reposabrazos"]),
     "interior": (r"embellecedor|consola|salpicadero|reposabrazos|almohada|coj[ií]n|reposacabezas|colch[oó]n|ambientador|filtro|limpieza|gancho|puerta|ventilaci[oó]n",
                  ["embellecedor interior", "filtro de aire habitaculo", "almohada cuello reposacabezas", "colchon camping"]),
 }
