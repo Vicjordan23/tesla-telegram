@@ -169,6 +169,18 @@ def textos(c, items, fecha):
     return {"hora": c["hora"], "slug": c["slug"], "titulo": c["titulo"], "ig": ig, "fb": fb, "paginas": len(items) + 2}
 
 
+def historia(carpeta):
+    """Story 1080x1920 a partir de la portada. La Story automatica no admite enlace pulsable: la web va escrita."""
+    im = Image.new("RGB", (W, 1920), NEGRO)
+    portada_ = Image.open(Path(carpeta) / "1.jpg").convert("RGB")
+    im.paste(portada_.crop((0, 160, W, 1262)), (0, 320))  # sin contador ni «Desliza»
+    d = ImageDraw.Draw(im)
+    bloque(d, "NUEVAS OFERTAS TESLA", 80, 74, AMARILLO, "titular", 1)
+    pastilla(d, 1660, "CHOLLESLA.ES", 82, ROJO)
+    bloque(d, "Enlace en nuestro perfil", 1760, 42, BLANCO, "negra", 1)
+    im.save(Path(carpeta) / "story.jpg", quality=90)
+
+
 def main(plan, salida):
     plan = json.loads(Path(plan).read_text(encoding="utf-8"))
     salida = Path(salida)
