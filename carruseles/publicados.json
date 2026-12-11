@@ -174,5 +174,8 @@
   "2026-12-11/detalles/instagram_story": {
     "estado": "enviado",
     "id": "6b1c3ac1b64bd9c0f1db7488"
+  },
+  "2026-12-11/detalles/facebook_story": {
+    "estado": "revisar"
   }
 }
