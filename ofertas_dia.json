@@ -20,6 +20,15 @@
    "fin": "2026-12-20T22:59:59Z"
   },
   {
+   "asin": "B0H36TQKXN",
+   "ahora": 499,
+   "antes": 699,
+   "pct": 29,
+   "ref": "antes",
+   "flash": false,
+   "fin": ""
+  },
+  {
    "asin": "B0GKKMYKVF",
    "ahora": 3759,
    "antes": 4699,
@@ -101,6 +110,15 @@
    "fin": ""
   },
   {
+   "asin": "B0CW7DYS9W",
+   "ahora": 2549,
+   "antes": 2999,
+   "pct": 15,
+   "ref": "antes",
+   "flash": false,
+   "fin": ""
+  },
+  {
    "asin": "B0FPPXCZ7Y",
    "ahora": 2379,
    "antes": 2799,
@@ -155,15 +173,6 @@
    "fin": ""
   },
   {
-   "asin": "B0CVNM1YTM",
-   "ahora": 2959,
-   "antes": 3699,
-   "pct": 20,
-   "ref": "pvpr",
-   "flash": false,
-   "fin": ""
-  },
-  {
    "asin": "B0DKNH9MVF",
    "ahora": 2639,
    "antes": 3299,
@@ -200,18 +209,9 @@
    "fin": ""
   },
   {
-   "asin": "B0GRDHLWH8",
-   "ahora": 2974,
-   "antes": 3499,
-   "pct": 15,
-   "ref": "pvpr",
-   "flash": false,
-   "fin": ""
-  },
-  {
-   "asin": "B0FVJW98P7",
-   "ahora": 2719,
-   "antes": 3199,
+   "asin": "B0GYV8X592",
+   "ahora": 4249,
+   "antes": 4999,
    "pct": 15,
    "ref": "pvpr",
    "flash": false,
