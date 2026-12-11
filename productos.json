@@ -83,7 +83,7 @@
   "asin": "B0DLLN9BJX",
   "emoji": "📱",
   "titulo": "Soporte de móvil de aleación VION",
-  "descripcion": "Según el vendedor: amplia compatibilidad con Tesla Model 3 Highland Diseñado para…; posición práctica en el lado del conductor Se instala en el punto de…; potente sujeción magnética con doble anillo N52 Equipado con imanes….",
+  "descripcion": "Según el vendedor: amplia compatibilidad con Tesla Model 3 Highland Diseñado para vehículos Tesla Model 3 Highland…; posición práctica en el lado del conductor Se instala en el punto de montaje original para mantener…; potente sujeción magnética con doble anillo N52 Equipado con imanes N52 de doble anillo diseñados….",
   "modelos": "Model 3 Highland 2024-2026",
   "pausado": false,
   "puntos": [
@@ -519,7 +519,7 @@
    "Fijación estable y segura: diseñado a medida, el protector de umbral se mantiene en su lugar…",
    "Fácil instalación: simplemente se instala deslizándolo debajo del sello de goma del maletero, sin…"
   ],
-  "tipo": "alfombrillas-maletero",
+  "tipo": "umbrales",
   "v": 2
  },
  {
@@ -1774,7 +1774,7 @@
    "Diseño de instalación sin daños",
    "Limpieza fácil: el polvo, la suciedad y la arena se pueden limpiar fácilmente de las protecciones…"
   ],
-  "tipo": "alfombrillas-maletero",
+  "tipo": "umbrales",
   "v": 2
  },
  {
@@ -5791,7 +5791,7 @@
   "modelos": "Model Y Juniper",
   "pausado": false,
   "auto": true,
-  "tipo": "fundas-asiento",
+  "tipo": "umbrales",
   "puntos": [
    "Modelos aplicables: para Tesla Model Y Juniper 2025 2026 estándar, premium y rendimiento, no para…",
    "Incluye: 4 alfombrillas de protección en el umbral interior de las cuatro puertas de la puerta…",
@@ -6683,7 +6683,7 @@
   "modelos": "Model 3 Highland",
   "pausado": false,
   "auto": true,
-  "tipo": "pedales",
+  "tipo": "umbrales",
   "puntos": [
    "1.Maximum Protection Para Tesla Model 3 Highland Door Sill Protector se puede instalar casi sin…",
    "2.Fácil de InstalarLimpie el umbral de la puerta con una toalla húmeda, alinee el borde del…",

@@ -37,6 +37,7 @@ RECURSOS = ["itemInfo.title", "itemInfo.features", "images.primary.large",
 TIPOS = {
     "protectores-pantalla": (r"protector.{0,20}pantalla|cristal templado|pel[ií]cula.{0,20}pantalla|screen protector",
                              ["protector pantalla", "cristal templado pantalla"]),
+    "umbrales": (r"^.{0,70}(umbral|estribo)", ["protector umbral puerta"]),
     "alfombrillas-maletero": (r"(alfombr|protector|esterilla|bandeja).{0,40}(maletero|frunk|delantero)|(maletero|frunk).{0,30}(alfombr|esterilla)",
                               ["alfombrilla maletero", "protector maletero frunk"]),
     "alfombrillas": (r"alfombr", ["alfombrillas", "alfombrillas TPE"]),
@@ -54,7 +55,6 @@ TIPOS = {
                        ["soporte movil", "soporte magsafe"]),
     "parasoles": (r"parasol|cortina|persiana|sombrilla|protector solar", ["parasol techo", "cortinillas ventanas parasol"]),
     "iluminacion": (r"\bLED\b|\bluz\b|\bluces\b|ambiental|proyector", ["luces ambiente LED", "luz LED maletero puerta"]),
-    "umbrales": (r"umbral|estribo|reposapies puerta", ["protector umbral puerta"]),
     "guardabarros": (r"guardabarros|faldill?[oó]n|mud ?flap|antibarro", ["guardabarros faldillas"]),
     "tapacubos": (r"tapacubo|embellecedor.{0,20}(rueda|llanta)|protector.{0,20}llanta", ["tapacubos", "protector llantas"]),
     "alerones": (r"aler[oó]n|spoiler", ["aleron maletero"]),
@@ -223,7 +223,8 @@ def vale(titulo, tipo=""):
 
 
 def descripcion_de(puntos):
-    return f"Según el vendedor: {'; '.join(p[0].lower() + p[1:] for p in puntos[:3])}." if puntos else "Accesorio para tu Tesla."
+    trozos = [p[0].lower() + p[1:] if p[1:2].islower() else p for p in puntos[:3]]  # sin tocar siglas ni MAYUSCULAS
+    return f"Según el vendedor: {'; '.join(trozos)}." if puntos else "Accesorio para tu Tesla."
 
 
 def completar(token, productos, imagenes):
