@@ -73,7 +73,9 @@ COCHES = ["tesla model y juniper", "tesla model 3 highland", "tesla model y 2025
 # En estos tipos la pieza no depende de la carroceria: basta con que el titulo diga Tesla (y no sea de un modelo antiguo).
 UNIVERSALES = {"carga", "soportes-movil", "fundas-llave"}
 ACTUAL = re.compile(r"juniper|highland|2024|2025|2026", re.I)
-ANTIGUO = re.compile(r"(2017|2018|2019|2020|2021)\s*[-–]\s*(2022|2023)\b")
+VERSION_NUEVA = re.compile(r"juniper|highland", re.I)
+ANTIGUO = re.compile(r"\b20(1[7-9]|2[0-3])\b")  # anos anteriores a Highland/Juniper
+VERSION = 2  # subir para que se recalculen puntos y compatibilidad de todo el catalogo
 EXCLUIR = re.compile(r"juguete|miniatura|escala|1[:/]\d{2}\b|libro|camiseta|taza|peluche|lego|\brc\b|"
                      r"model s\b|model x\b|cybertruck|roadster|model\s*y\s*l\b|\bBYD\b|polestar|\bMG4\b", re.I)
 
@@ -148,15 +150,21 @@ def foto_de(item):
 
 
 def puntos_de(item, maximo=4):
-    """Las ventajas que anuncia el vendedor, acortadas: el encabezado 【...】 si lo trae, o la primera frase."""
+    """Las ventajas que anuncia el vendedor, acortadas. Un encabezado suelto ("Material") no dice nada:
+    si es corto se le pega la primera frase de la explicacion."""
     salida = []
     for texto in (((item.get("itemInfo") or {}).get("features") or {}).get("displayValues") or []):
-        texto = re.sub(r"\s+", " ", str(texto)).strip(" -•·✅✔★🚗")
-        m = re.match(r"^[【\[]([^】\]]{4,70})[】\]]", texto)
-        corto = m.group(1) if m else re.split(r"[:：]|\. ", texto)[0]
-        corto = re.sub(r"[【】\[\]✅✔★🔥⭐]", "", corto).strip(" .,;-–")
-        if len(corto) > 70:
-            corto = corto[:70].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
+        texto = re.sub(r"\s+", " ", str(texto)).strip(" -•·✅✔★🚗🔥⭐")
+        m = re.match(r"^[【\[]([^】\]]{3,90})[】\]]\s*|^([^:：.]{3,60})[:：]\s*", texto)
+        cabeza = (m.group(1) or m.group(2)).strip() if m else ""
+        frase = re.split(r"\. |[。;；]", texto[m.end():] if m else texto)[0].strip(" :：-–.")
+        if cabeza and len(cabeza) < 28 and frase:
+            corto = f"{cabeza}: {frase[0].lower() + frase[1:]}"
+        else:
+            corto = cabeza or frase
+        corto = re.sub(r"[【】\[\]✅✔★🔥⭐]", "", corto).strip(" .,;:-–")
+        if len(corto) > 100:
+            corto = corto[:100].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
         if len(corto) >= 8 and corto.lower() not in (s.lower() for s in salida):
             salida.append(corto[0].upper() + corto[1:])
         if len(salida) == maximo:
@@ -201,8 +209,17 @@ def tipo_de(titulo):
 
 
 def vale(titulo, tipo=""):
-    return bool(re.search(r"tesla", titulo, re.I) and (tipo in UNIVERSALES or ACTUAL.search(titulo))
-                and not ANTIGUO.search(titulo) and not EXCLUIR.search(titulo))
+    """Tesla, modelo actual y nada de piezas anteriores a Highland/Juniper (salvo lo que sirve para cualquiera)."""
+    if not re.search(r"tesla", titulo, re.I) or EXCLUIR.search(titulo):
+        return False
+    if tipo in UNIVERSALES:
+        return True
+    if VERSION_NUEVA.search(titulo):
+        return True
+    if ANTIGUO.search(titulo) or not ACTUAL.search(titulo):
+        return False
+    solo_y = re.search(r"model\s*y", titulo, re.I) and not re.search(r"model\s*3", titulo, re.I)
+    return not solo_y or bool(re.search(r"2025|2026", titulo))  # un Model Y "2024" es el anterior a Juniper
 
 
 def descripcion_de(puntos):
@@ -211,7 +228,7 @@ def descripcion_de(puntos):
 
 def completar(token, productos, imagenes):
     """A los productos que ya habia les pone tipo, puntos, descripcion y foto (getItems de 10 en 10)."""
-    faltan = [p for p in productos if not p.get("pausado") and "puntos" not in p]
+    faltan = [p for p in productos if not p.get("pausado") and p.get("v") != VERSION]
     print(f"Completando {len(faltan)} productos que ya estaban...")
     for i in range(0, len(faltan), 10):
         lote = {p["asin"]: p for p in faltan[i:i + 10]}
@@ -222,8 +239,13 @@ def completar(token, productos, imagenes):
             if not p:
                 continue
             p["puntos"] = puntos_de(it)
-            p["tipo"] = tipo_de(titulo_de(it) or p["titulo"])
-            if p["puntos"] and "bien valorado" in p["descripcion"]:
+            completo = titulo_de(it) or p["titulo"]
+            p["tipo"] = tipo_de(completo)
+            p["v"] = VERSION
+            if p.get("auto") and not vale(completo, p["tipo"]):
+                p["pausado"] = True
+                print(f"  fuera (modelo antiguo): {p['asin']} {p['titulo']}")
+            if p["puntos"] and (p.get("auto") or "bien valorado" in p["descripcion"]):
                 p["descripcion"] = descripcion_de(p["puntos"])
             if foto_de(it):
                 imagenes[p["asin"]] = foto_de(it)
@@ -266,7 +288,7 @@ def main():
                     cuenta[real] += 1
                     puntos = puntos_de(it)
                     nuevos.append({"asin": asin, "emoji": "🚗", "titulo": titulo_corto(t), "descripcion": descripcion_de(puntos),
-                                   "modelos": modelos_de(t), "pausado": False, "auto": True, "tipo": real, "puntos": puntos})
+                                   "modelos": modelos_de(t), "pausado": False, "auto": True, "tipo": real, "puntos": puntos, "v": VERSION})
                     precios[asin] = {"p": precio, "d": 0, "f": hoy}
                     imagenes[asin] = foto
                 if len(items) < 10:

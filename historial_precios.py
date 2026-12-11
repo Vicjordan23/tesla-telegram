@@ -2,7 +2,7 @@
 """Historial minimo de precios para detectar BAJADAS REALES (solo datos guardados, nada inventado).
 
 Se ejecuta justo despues de actualizar_precios_web.py (workflow "Actualizar precios"): compara los precios actuales
-(precios.json, precios_tesery.json, precios_aliexpress.json) con lo guardado en historial_precios.json y registra:
+(precios.json) con lo guardado en historial_precios.json y registra:
   p    precio actual (centimos, el de la tienda, sin codigo)        f    fecha de ese precio
   ant  precio anterior distinto (si cambio)  fant  su fecha         fc   dia en que se detecto el cambio
   alta dia en que el producto aparecio por primera vez (solo si ya existia historial: asi no hay falsas novedades)
@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-ARCHIVOS = ("precios.json", "precios_tesery.json", "precios_aliexpress.json", "precios_yeslak.json")
+ARCHIVOS = ("precios.json",)
 SALIDA = "historial_precios.json"
 
 

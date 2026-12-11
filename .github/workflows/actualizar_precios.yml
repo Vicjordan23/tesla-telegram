@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       aplicar:
-        description: "Escribir los precios en precios.json y precios_tesery.json (si no, solo prueba)"
+        description: "Escribir los precios en precios.json (si no, solo prueba)"
         type: boolean
         default: false
-  # El horario (cada 3 horas) lo lanza cron-job.org: el «schedule» de GitHub no se ejecutaba.
+  # El horario (cada dia a las 9:00) lo lanza cron-job.org: el «schedule» de GitHub no se ejecutaba.
 
 permissions:
   contents: write                 # para guardar los precios
@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Leer los precios de las tiendas
+      - name: Leer los precios de Amazon
         env:
           CREATORS_API_CREDENTIAL_ID: ${{ secrets.CREATORS_API_CREDENTIAL_ID }}
           CREATORS_API_CREDENTIAL_SECRET: ${{ secrets.CREATORS_API_CREDENTIAL_SECRET }}
@@ -29,13 +29,12 @@ jobs:
         run: python3 historial_precios.py
       - name: Guardar cambios
         run: |
-          if [ -n "$(git status --porcelain precios.json precios_tesery.json precios_yeslak.json historial_precios.json stock_amazon.json imagenes_yeslak.json catalogo_en.json)" ]; then
+          if [ -n "$(git status --porcelain precios.json historial_precios.json stock_amazon.json)" ]; then
             git config user.name "github-actions"
             git config user.email "github-actions@users.noreply.github.com"
-            git add precios.json precios_tesery.json precios_yeslak.json imagenes_yeslak.json historial_precios.json
+            git add precios.json historial_precios.json
             [ -f stock_amazon.json ] && git add stock_amazon.json
-            [ -f catalogo_en.json ] && git add catalogo_en.json
-            git commit -m "Actualizar precios (cada 3 h)"
+            git commit -m "Actualizar precios (diario)"
             git pull --rebase
             git push
           else

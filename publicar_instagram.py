@@ -8,7 +8,7 @@ Si el producto de la franja no tiene imagen conocida, no se publica nada en esa 
 
 Secretos (GitHub Actions): IG_USER_ID (id de la cuenta de Instagram profesional) y
 IG_TOKEN (token con instagram_content_publish; si falta se usa FB_PAGE_TOKEN).
-Opcionales: VENTANA ("08:00-23:30"), TIENDAS_IG (p. ej. "jowua,hansshow" para excluir Amazon).
+Opcionales: VENTANA ("08:00-23:30").
 
 Uso:  python publicar_instagram.py [--prueba] [--forzar]
 """
@@ -28,8 +28,8 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 API = "https://graph.facebook.com/v21.0"
 CANAL = "t.me/teslaaccesorios"
-TIENDAS = ("amazon", "jowua", "hansshow", "tesery", "aliexpress", "temu", "yeslak")
-TURNO = ("amazon", "amazon", "aliexpress", "aliexpress", "amazon", "amazon", "amazon", "hansshow", "amazon", "amazon", "jowua", "amazon", "yeslak", "tesery", "amazon", "amazon", "hansshow", "temu", "amazon", "amazon") * 7  # 140 franjas, ciclo de 20: Amazon 12 (60 %), AliExpress y Hansshow 2, Jowua, Tesery, Temu y Yeslak 1. 26/11 (Vic): mayoria Amazon. 27/11: entra Yeslak.
+TIENDAS = ("amazon",)  # 11/12/2026 (Vic): solo Amazon
+TURNO = ("amazon",)
 
 
 def dentro_de_ventana(texto):
@@ -59,14 +59,14 @@ def elegir(productos):
     return lista[k % len(lista)]
 
 
-DESCUENTOS = {"amazon": 0.0, "jowua": 0.05, "hansshow": 0.20, "tesery": 0.05, "aliexpress": 0.0, "temu": 0.0, "yeslak": 0.15}  # descuento de cada tienda con su codigo
-CODIGOS = {"jowua": "ACCESORIOSTESLA", "hansshow": "VICTOR", "tesery": "ACCESORIOSTESLA", "yeslak": "VICTORMARTINJUA"}
+DESCUENTOS = {"amazon": 0.0}
+CODIGOS = {}
 
 
 def con_precio(productos):
     """Regla de Vic: producto sin precio = no se publica. Si no se puede leer ningun precio, no se filtra (para no parar todo)."""
     ids = set()
-    for nombre in ("precios.json", "precios_tesery.json", "precios_aliexpress.json", "precios_temu.json", "precios_yeslak.json"):
+    for nombre in ("precios.json",):
         try:
             ids |= set(json.loads((AQUI / nombre).read_text(encoding="utf-8")))
         except Exception:
@@ -82,7 +82,7 @@ def lista_tienda(productos, tienda):
     los de precio igual o superior a la mediana de la tienda (barajados, semilla 2027): los caros dan mas comision
     y salen el doble. IDENTICA en publicar_siguiente.py, publicar_facebook.py y publicar_instagram.py."""
     precios = {}
-    for nombre in ("precios.json", "precios_tesery.json", "precios_aliexpress.json", "precios_temu.json", "precios_yeslak.json"):
+    for nombre in ("precios.json",):
         try:
             precios.update(json.loads((AQUI / nombre).read_text(encoding="utf-8")))
         except Exception:
@@ -107,7 +107,7 @@ def lista_tienda(productos, tienda):
 def linea_precio(p):
     """Precio FINAL (con el descuento de la tienda) a partir de precios.json (se actualiza cada semana). '' si no hay precio."""
     d = None
-    for nombre in ("precios.json", "precios_tesery.json", "precios_aliexpress.json", "precios_temu.json", "precios_yeslak.json"):  # Tesery tiene su propio archivo de precios
+    for nombre in ("precios.json",):
         try:
             d = d or json.loads((AQUI / nombre).read_text(encoding="utf-8")).get(p["asin"])
         except Exception:
@@ -142,18 +142,6 @@ def leyenda(p):
         if opinion:
             partes.append(f"💬 Opiniones de compradores en Amazon: {opinion}")
         partes.append("Enlace de afiliado de Amazon: a ti no te cuesta nada más.")
-    elif tienda == "jowua":
-        partes.append("🏷️ 5 % de descuento con el código ACCESORIOSTESLA (con el enlace del canal se aplica solo).")
-    elif tienda == "hansshow":
-        partes.append("🏷️ 20 % de descuento con el código VICTOR al pagar.")
-    elif tienda == "tesery":
-        partes.append("🏷️ 5 % de descuento con el código ACCESORIOSTESLA al pagar.")
-    elif tienda == "yeslak":
-        partes.append("🏷️ 15 % de descuento con el código VICTORMARTINJUA al pagar.")
-    elif tienda == "aliexpress":
-        partes.append("🏷️ Enlace de afiliado de AliExpress: a ti no te cuesta nada más. Revisa la variante y el envío en la ficha.")
-    elif tienda == "temu":
-        partes.append("🏷️ Enlace de afiliado de Temu: a ti no te cuesta nada más. Revisa la variante y el envío en la ficha.")
     partes.append("🛒 Enlace de compra en la bio y en el canal de Telegram. Un accesorio nuevo cada 30 minutos.\n\n" + marca.PIE_TEXTO)
     partes.append("#tesla #teslamodel3 #teslamodely #accesoriostesla #teslaespaña")
     return "\n\n".join(partes)[:2200]
@@ -188,10 +176,6 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     args = set(sys.argv[1:])
     productos = json.loads((AQUI / "productos.json").read_text(encoding="utf-8"))
-    for nombre in ("productos_jowua.json", "productos_hansshow.json", "productos_tesery.json", "productos_aliexpress.json", "productos_temu.json", "productos_yeslak.json"):  # otras tiendas de afiliado
-        extra = AQUI / nombre
-        if extra.exists():
-            productos += json.loads(extra.read_text(encoding="utf-8"))
     productos = con_precio([p for p in productos if not p.get("pausado")])
     if "--forzar" not in args and not os.environ.get("PRODUCTO_FORZADO") and not dentro_de_ventana(os.environ.get("VENTANA", "")):
         print("Fuera de la ventana horaria; no se publica.")
@@ -208,7 +192,7 @@ def main():
         print(f"Tienda {tienda_de(p)} excluida de Instagram (TIENDAS_IG); no se publica {asin}.")
         return
     imagenes = {}
-    for nombre in ("imagenes_ig.json", "imagenes_tesery.json", "imagenes_aliexpress.json", "imagenes_temu.json", "imagenes_yeslak.json"):  # fotos reales por producto (Tesery en su propio archivo)
+    for nombre in ("imagenes_ig.json",):  # fotos reales por producto (Tesery en su propio archivo)
         try:
             imagenes.update(json.loads((AQUI / nombre).read_text(encoding="utf-8")))
         except Exception:

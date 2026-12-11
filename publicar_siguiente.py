@@ -28,25 +28,12 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 TAG = "teslatelegram-21"  # ID de seguimiento de Amazon propio de este canal (24/11/2026): sus clics y ventas salen por separado en el informe de Afiliados
-TAG_CANAL = "teslacanal-21"  # canal de Amazon (27/11/2026): sus ventas salen aparte de las del canal principal
 FACEBOOK = "https://www.facebook.com/profile.php?id=61596316649956"
 CANAL_PRINCIPAL = "https://t.me/teslaaccesorios"
-# Un canal por marca (27/11/2026, Vic): cada 30 min publica un producto SOLO de su tienda. El bot debe ser administrador.
-# Se usa el ID numerico (-100...), que no cambia aunque se cambie el nombre publico (t.me/Chollesla<Marca>).
-CANALES = {
-    "amazon": "-1005606869684",      # @CholleslaAmzn (Amazon rechaza «amazon» en la direccion)
-    "aliexpress": "-1005891680293",  # @CholleslaAliExpress
-    "hansshow": "-1005685744788",    # @CholleslaHansshow
-    "jowua": "-1005889712220",       # @CholleslaJowua
-    "tesery": "-1005951115171",      # @CholleslaTesery
-    "temu": "-1005798977552",        # @CholleslaTemu
-    "yeslak": "-1005708952251",      # @CholleslaYeslak
-}
 AVISO = (
     "🔥 <b>CHOLLESLA: los chollos para tu Tesla</b> 🔥\n\n"
-    "⚡ Un accesorio nuevo cada 30 minutos para Model 3 y Model Y, con el precio final ya rebajado.\n"
-    "🏪 Amazon.es, AliExpress, Temu, Jowua, Hansshow, Tesery y Yeslak, todo en un sitio.\n"
-    "🏷️ Códigos de descuento: ACCESORIOSTESLA (Jowua y Tesery) VICTOR (Hansshow) y VICTORMARTINJUA (Yeslak).\n\n"
+    "⚡ Un accesorio nuevo cada 30 minutos para Model 3 y Model Y, con su precio en Amazon.es.\n"
+    "🛒 Todo en Amazon.es, con los precios revisados cada día.\n\n"
     "👉 <b>Mira TODOS los chollos, busca por modelo, guarda los tuyos y crea alertas gratis:</b>\n"
     f"🌐 {marca.web_utm('telegram', 'aviso')}\n\n"
     "<i>Enlaces de afiliado. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas "
@@ -83,23 +70,23 @@ def url_producto(asin):
     return f"https://www.amazon.es/dp/{asin}?tag={TAG}"
 
 
-TIENDAS = ("amazon", "jowua", "hansshow", "tesery", "aliexpress", "temu", "yeslak")
-TURNO = ("amazon", "amazon", "aliexpress", "aliexpress", "amazon", "amazon", "amazon", "hansshow", "amazon", "amazon", "jowua", "amazon", "yeslak", "tesery", "amazon", "amazon", "hansshow", "temu", "amazon", "amazon") * 7  # 140 franjas, ciclo de 20: Amazon 12 (60 %), AliExpress y Hansshow 2, Jowua, Tesery, Temu y Yeslak 1. 26/11 (Vic): mayoria Amazon. 27/11: entra Yeslak.
-BOTONES = {"amazon": "🛒 Comprar en Amazon", "jowua": "🛒 Comprar en Jowua", "hansshow": "🛒 Comprar en Hansshow", "tesery": "🛒 Comprar en Tesery", "aliexpress": "🛒 Comprar en AliExpress", "temu": "🛒 Comprar en Temu", "yeslak": "🛒 Comprar en Yeslak"}
+TIENDAS = ("amazon",)  # 11/12/2026 (Vic): solo Amazon
+TURNO = ("amazon",)
+BOTONES = {"amazon": "🛒 Comprar en Amazon"}
 
 
 def tienda_de(p):
     return p.get("tienda", "amazon")
 
 
-DESCUENTOS = {"amazon": 0.0, "jowua": 0.05, "hansshow": 0.20, "tesery": 0.05, "aliexpress": 0.0, "temu": 0.0, "yeslak": 0.15}  # descuento de cada tienda con su codigo
-CODIGOS = {"jowua": "ACCESORIOSTESLA", "hansshow": "VICTOR", "tesery": "ACCESORIOSTESLA", "yeslak": "VICTORMARTINJUA"}
+DESCUENTOS = {"amazon": 0.0}
+CODIGOS = {}
 
 
 def con_precio(productos):
     """Regla de Vic: producto sin precio = no se publica. Si no se puede leer ningun precio, no se filtra (para no parar todo)."""
     ids = set()
-    for nombre in ("precios.json", "precios_tesery.json", "precios_aliexpress.json", "precios_temu.json", "precios_yeslak.json"):
+    for nombre in ("precios.json",):
         try:
             ids |= set(json.loads((AQUI / nombre).read_text(encoding="utf-8")))
         except Exception:
@@ -115,7 +102,7 @@ def lista_tienda(productos, tienda):
     los de precio igual o superior a la mediana de la tienda (barajados, semilla 2027): los caros dan mas comision
     y salen el doble. IDENTICA en publicar_siguiente.py, publicar_facebook.py y publicar_instagram.py."""
     precios = {}
-    for nombre in ("precios.json", "precios_tesery.json", "precios_aliexpress.json", "precios_temu.json", "precios_yeslak.json"):
+    for nombre in ("precios.json",):
         try:
             precios.update(json.loads((AQUI / nombre).read_text(encoding="utf-8")))
         except Exception:
@@ -172,7 +159,7 @@ def _final(c, tienda):
 
 def datos_precio(p):
     """Precio de un producto: {'tienda','p','final','dto','desde','f'} o None. Fuente: precios*.json (los actualiza el workflow Actualizar precios)."""
-    d = _precios_de(("precios.json", "precios_tesery.json", "precios_aliexpress.json", "precios_temu.json", "precios_yeslak.json")).get(p["asin"])
+    d = _precios_de(("precios.json",)).get(p["asin"])
     if not d:
         return None
     t = tienda_de(p)
@@ -216,11 +203,10 @@ def es_novedad(p, hoy=None):
 
 
 PACK_RE = re.compile(r"\b(pack|set|kit|juego|combo|lote|bundle|conjunto)\b|\b\d+\s*(piezas|pcs|uds|unidades|pzas)\b", re.I)
-PEDIDOS_RE = re.compile(r"([\d.]+) pedidos seg[uú]n AliExpress", re.I)
 
 
 def tipo_de(p, baja):
-    """bajada (dato real) > novedad (dato real) > opinion (Amazon con resumen en opiniones.json) > pedidos (AliExpress con >=1.000 pedidos segun AliExpress) > pack > chollo."""
+    """bajada (dato real) > novedad (dato real) > opinion (resumen en opiniones.json) > pack > chollo."""
     if baja:
         return "bajada"
     if es_novedad(p):
@@ -228,10 +214,6 @@ def tipo_de(p, baja):
     t = tienda_de(p)
     if t == "amazon" and _json("opiniones.json").get(p["asin"]):
         return "opinion"
-    if t == "aliexpress":
-        m = PEDIDOS_RE.search(p.get("descripcion", ""))
-        if m and int(m.group(1).replace(".", "")) >= 1000:
-            return "pedidos"
     if PACK_RE.search(p.get("titulo", "")):
         return "pack"
     return "chollo"
@@ -246,7 +228,6 @@ TITULARES = {
     "bajada": ["🔴🔥 <b>BAJADA DE PRECIO</b> 🔥🔴", "🔴💥 <b>¡HA BAJADO!</b> 💥🔴", "📉🔴 <b>BAJÓ EL PRECIO</b> 🔴📉"],
     "novedad": ["🟢🆕 <b>NOVEDAD EN CHOLLESLA</b> 🆕🟢", "🟢✨ <b>NUEVO CHOLLO PARA TU TESLA</b> ✨🟢"],
     "opinion": ["💬🟢 <b>OPINIONES REALES DE COMPRADORES</b> 🟢💬", "🗣️✅ <b>LO CUENTAN QUIENES YA LO TIENEN</b> ✅🗣️"],
-    "pedidos": ["🏆🟢 <b>DE LOS MÁS PEDIDOS</b> 🟢🏆", "🏆🔥 <b>MUCHOS PEDIDOS EN ALIEXPRESS</b> 🔥🏆"],
     "pack": ["🎁🟡 <b>PACK CHOLLAZO</b> 🟡🎁", "📦🔥 <b>TODO EN UNO, AL MEJOR PRECIO</b> 🔥📦"],
     "chollo": ["🔥🟡 <b>CHOLLO PARA TU TESLA</b> 🟡🔥", "💥✅ <b>CHOLLAZO DEL MOMENTO</b> ✅💥", "🟡🔥 <b>OFERTA PARA TU MODEL 3 / Y</b> 🔥🟡"],
 }
@@ -278,18 +259,6 @@ def bloque_precio(pr, baja):
     return "\n".join(lineas)
 
 
-def nota_tienda(t):
-    if t == "jowua":
-        return "🟡 Con este enlace el 5 % se aplica solo."
-    if t in ("hansshow", "tesery", "yeslak"):
-        return "✍️ Pon el código al pagar."
-    if t == "aliexpress":
-        return "🚚 Revisa la variante y el envío en la ficha."
-    if t == "temu":
-        return "🚚 Revisa la variante y el envío en la ficha."
-    return ""
-
-
 def construir(p, max_len=None):
     """Mensaje de chollo en HTML de Telegram: titular con semaforo segun el tipo (bajada / novedad / opinion / pack / chollo),
     precio final destacado, codigo de la tienda y modelos. Todo viene de los JSON: nada inventado.
@@ -317,8 +286,6 @@ def construir(p, max_len=None):
         partes.append(f"✅ {modelos}")
         if op_txt:
             partes.append(f"💬 Lo que dicen los compradores en Amazon: {_esc(op_txt)}")
-        if nota_tienda(tienda):
-            partes.append(nota_tienda(tienda))
         return "\n\n".join(partes + notas)
 
     texto = armar(titulo_es, desc, opinion)
@@ -380,8 +347,8 @@ LIMITE_TEXTO = 1024 - len(PIE_VISIBLE) - 2  # pie de foto de Telegram: 1024 cara
 
 
 def nombre_canal(chat):
-    """Canal al que se publica, para saber en el panel de la web desde cual entra cada visita."""
-    return next((tienda for tienda, c in CANALES.items() if c == chat), "principal")
+    """Canal al que se publica, para el panel de visitas de la web."""
+    return "principal"
 
 
 def enviar(token, chat, texto, url, boton="🛒 Comprar en Amazon", imagen=None, extra=None, silencio=False):
@@ -403,7 +370,7 @@ def enviar(token, chat, texto, url, boton="🛒 Comprar en Amazon", imagen=None,
 
 
 def imagen_de(asin):
-    for nombre in ("imagenes_ig.json", "imagenes_tesery.json", "imagenes_aliexpress.json", "imagenes_temu.json", "imagenes_yeslak.json"):
+    for nombre in ("imagenes_ig.json",):
         try:
             u = json.loads((AQUI / nombre).read_text(encoding="utf-8")).get(asin)
         except Exception:
@@ -426,54 +393,6 @@ def siguiente_sin_estado(productos):
     lista = lista_tienda(productos, tienda)  # los caros (>= mediana de la tienda) salen el doble
     k = (franja // len(turno)) * turno.count(tienda) + turno[:pos].count(tienda)
     return lista[k % len(lista)]
-
-
-def de_canal(productos, tienda, franja=None):
-    """Producto de la franja para el canal de una marca: su propia lista (la misma rotacion de la tienda), desplazada
-    media vuelta para no coincidir con el canal principal. Solo productos con foto. None si no hay ninguno."""
-    franja = int(time.time() // 1800) if franja is None else franja
-    lista = [a for a in lista_tienda(productos, tienda) if imagen_de(a)]
-    return lista[(franja + len(lista) // 2) % len(lista)] if lista else None
-
-
-def publicar_canales(productos, token, prueba=False):
-    """Publica en cada canal de marca. Si un producto falla (foto caida, corte de red) prueba con el siguiente, hasta 3.
-    Un fallo en un canal no impide los demas; al final sale con error si alguno se quedo sin publicar."""
-    fallos = []
-    franja = int(time.time() // 1800)
-    for tienda, chat in CANALES.items():
-        error = None
-        for intento in range(3):
-            try:
-                asin = de_canal(productos, tienda, franja + intento)
-                if not asin:
-                    print(f"canal {tienda}: sin productos con foto")
-                    break
-                p = next(x for x in productos if x["asin"] == asin)
-                texto, url = construir(p, LIMITE_TEXTO)
-                if tienda == "amazon":
-                    url = url.replace(f"tag={TAG}", f"tag={TAG_CANAL}")
-                if prueba:
-                    print("== canal", tienda, asin)
-                    print(texto)
-                    print("BOTON ->", url)
-                    break
-                res = enviar(token, chat, texto, url, BOTONES[tienda], imagen_de(asin),
-                             {"text": "📢 Canal principal: todas las marcas", "url": CANAL_PRINCIPAL}, silencio=True)
-                if res.get("ok"):
-                    print(f"canal {tienda}: publicado {asin}")
-                    error = None
-                    break
-                error = f"{asin}: {res.get('description')}"
-            except Exception as e:  # foto caida, red...: probar con el siguiente producto
-                error = f"{asin}: {type(e).__name__} {e}"
-            print(f"canal {tienda}: fallo {error}")
-            time.sleep(2)
-        if error:
-            fallos.append(f"canal {tienda}: {error}")
-        time.sleep(1)
-    if fallos:
-        sys.exit("Canales con error:\n" + "\n".join(fallos))
 
 
 def siguiente(productos):
@@ -501,10 +420,6 @@ def main():
         if os.environ.get(k):
             env[k] = os.environ[k]
     productos = json.loads((AQUI / "productos.json").read_text(encoding="utf-8"))
-    for nombre in ("productos_jowua.json", "productos_hansshow.json", "productos_tesery.json", "productos_aliexpress.json", "productos_temu.json", "productos_yeslak.json"):  # otras tiendas de afiliado
-        extra = AQUI / nombre
-        if extra.exists():
-            productos += json.loads(extra.read_text(encoding="utf-8"))
     productos = con_precio([p for p in productos if not p.get("pausado")])
     token, chat = env.get("TELEGRAM_BOT_TOKEN", ""), env.get("TELEGRAM_CHAT_ID", "")
 
@@ -517,12 +432,6 @@ def main():
 
     if "--forzar" not in args and not dentro_de_ventana(env.get("VENTANA", "")):
         print("Fuera de la ventana horaria; no se publica.")
-        return
-
-    if "--canales" in args:
-        if "--prueba" not in args and not token:
-            sys.exit("Falta TELEGRAM_BOT_TOKEN")
-        publicar_canales(productos, token, "--prueba" in args)
         return
 
     sin_estado = bool(os.environ.get("GITHUB_ACTIONS"))
