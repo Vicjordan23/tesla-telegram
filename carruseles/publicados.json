@@ -154,5 +154,8 @@
   "2026-12-11/viaje/instagram_story": {
     "estado": "enviado",
     "id": "6b1c2ca8b64bd9c0f1d7102f"
+  },
+  "2026-12-11/viaje/facebook_story": {
+    "estado": "revisar"
   }
 }
