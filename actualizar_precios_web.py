@@ -60,6 +60,11 @@ def precios_amazon(asins):
                 if disp.get("type") in NO_DISPONIBLE:
                     continue
                 info = {k: v for k, v in (("t", disp.get("type")), ("m", disp.get("message")), ("max", disp.get("maxOrderQuantity"))) if v}
+                precio = o.get("price") or {}
+                base = precio.get("savingBasis") or {}
+                antes = (base.get("money") or {}).get("amount")
+                if isinstance(antes, (int, float)) and antes > 0:  # precio de referencia que muestra Amazon (para los chollos del dia)
+                    info["ref"] = {"p": round(float(antes) * 100), "t": base.get("savingBasisType", "")}
                 if o.get("dealDetails"):
                     info["deal"] = o["dealDetails"]
                 if info:

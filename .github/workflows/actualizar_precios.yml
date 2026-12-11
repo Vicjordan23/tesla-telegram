@@ -1,6 +1,9 @@
 name: Actualizar precios
 
 on:
+  push:
+    branches: [main]
+    paths: ["actualizar_precios_web.py", "ofertas_dia.py"]
   workflow_dispatch:
     inputs:
       aplicar:
@@ -22,17 +25,18 @@ jobs:
         env:
           CREATORS_API_CREDENTIAL_ID: ${{ secrets.CREATORS_API_CREDENTIAL_ID }}
           CREATORS_API_CREDENTIAL_SECRET: ${{ secrets.CREATORS_API_CREDENTIAL_SECRET }}
-          APLICAR: ${{ (github.event_name == 'schedule' || inputs.aplicar) && '1' || '' }}
+          APLICAR: ${{ (github.event_name != 'workflow_dispatch' || inputs.aplicar) && '1' || '' }}
         run: python3 actualizar_precios_web.py
       - name: Registrar historial de precios (para detectar bajadas reales)
-        if: github.event_name == 'schedule' || inputs.aplicar
-        run: python3 historial_precios.py
+        if: github.event_name != 'workflow_dispatch' || inputs.aplicar
+        run: python3 historial_precios.py && python3 ofertas_dia.py
       - name: Guardar cambios
         run: |
-          if [ -n "$(git status --porcelain precios.json historial_precios.json stock_amazon.json)" ]; then
+          if [ -n "$(git status --porcelain precios.json historial_precios.json stock_amazon.json ofertas_dia.json)" ]; then
             git config user.name "github-actions"
             git config user.email "github-actions@users.noreply.github.com"
             git add precios.json historial_precios.json
+            [ -f ofertas_dia.json ] && git add ofertas_dia.json
             [ -f stock_amazon.json ] && git add stock_amazon.json
             git commit -m "Actualizar precios (diario)"
             git pull --rebase

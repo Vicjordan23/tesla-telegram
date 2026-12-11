@@ -267,7 +267,11 @@ def construir(p, max_len=None):
     url = url_producto(p["asin"]) if tienda == "amazon" else p["url"]
     pr = datos_precio(p)
     baja = bajada_real(p, pr)
-    titular = _var(p, TITULARES[tipo_de(p, baja)])
+    oferta = ofertas_de_hoy().get(p["asin"])
+    if oferta and (not pr or oferta["ahora"] != pr["p"]):
+        oferta = None
+    titular = (f"🔥🔥 <b>{'OFERTA FLASH' if oferta['flash'] else 'CHOLLO DEL DÍA'} −{oferta['pct']} %</b> 🔥🔥"
+               if oferta else _var(p, TITULARES[tipo_de(p, baja)]))
     titulo_es = html.unescape(a_espanol(p["titulo"]))  # algunos titulos de tienda traen &amp; ya escapado
     desc = re.sub(r",? bien valorado en Amazon\.es \(\d+ estrellas o más\)", "", html.unescape(a_espanol(p["descripcion"]))).strip()  # sin notas ni estrellas (regla de Vic)
     if desc in ("Accesorio para tu Tesla.", "Accesorio para tu Tesla"):  # frase generica sin informacion
@@ -279,7 +283,11 @@ def construir(p, max_len=None):
 
     def armar(titulo, desc_txt, op_txt):
         partes = [titular, f"{p.get('emoji', '🔥')} <b>{_esc(titulo)}</b>"]
-        if pr:
+        if oferta:
+            referencia = "PVPR" if oferta["ref"] == "pvpr" else "Antes"
+            partes.append(f"💶 {referencia} <s>{eur(oferta['antes'])}</s> ➜ <b>{eur(oferta['ahora'])}</b>\n"
+                          f"🟢 Ahorras {eur(oferta['antes'] - oferta['ahora'])} · precio de hoy, puede cambiar")
+        elif pr:
             partes.append(bloque_precio(pr, baja))
         if desc_txt:
             partes.append(_esc(desc_txt))
@@ -380,11 +388,47 @@ def imagen_de(asin):
     return None
 
 
+def hora_madrid():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("Europe/Madrid"))
+    except Exception:  # Windows sin tzdata: la hora del equipo
+        return datetime.now()
+
+
+def ofertas_de_hoy():
+    """{asin: oferta} de ofertas_dia.json solo si es de hoy (si el precio no se ha actualizado, no se anuncia ningun chollo)."""
+    d = _json("ofertas_dia.json")
+    if d.get("f") != datetime.utcnow().strftime("%Y-%m-%d"):
+        return {}
+    return {o["asin"]: o for o in d.get("items", [])}
+
+
+def chollo_de_la_franja(productos, ahora=None):
+    """Prioridad a los chollos del dia: desde las 9:30 salen uno detras de otro (el mayor primero) y de 19:00 a 22:00 se
+    repiten los mejores en franjas alternas. None = toca la rotacion normal."""
+    ofertas = ofertas_de_hoy()
+    ids = {p["asin"] for p in productos}
+    lista = [a for a in ofertas if a in ids]
+    if not lista:
+        return None
+    t = ahora or hora_madrid()
+    n = (t.hour * 60 + t.minute - 9 * 60 - 30) // 30
+    if 0 <= n < len(lista):
+        return lista[n]
+    if 19 <= t.hour < 22 and t.minute < 30:
+        return lista[(t.hour - 19) % min(len(lista), 3)]
+    return None
+
+
 def siguiente_sin_estado(productos):
     """Para GitHub Actions (no guarda archivos): el producto depende de la hora.
     Cada franja de 30 min toca el siguiente de una lista barajada con semilla fija,
     asi no se repite hasta completar la vuelta."""
     # Cada franja de 30 min toca un producto de Amazon de la lista rotativa (los caros salen el doble).
+    chollo = chollo_de_la_franja(productos)
+    if chollo:
+        return chollo
     franja = int(time.time() // 1800)
     turno = [t for t in TURNO if any(tienda_de(p) == t for p in productos)]
     pos = franja % len(turno)
