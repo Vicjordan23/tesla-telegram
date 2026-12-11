@@ -1,3 +1,5 @@
 .env
 estado.json
 registro.log
+__pycache__/
+.copias/

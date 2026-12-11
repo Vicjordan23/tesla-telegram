@@ -47,8 +47,7 @@ def dentro_de_ventana(texto):
 
 
 def elegir(productos):
-    # Misma logica que publicar_siguiente.py (Telegram): una tienda por franja (Amazon, Jowua, Hansshow por
-    # turnos = 1/3 cada una), cada una con su lista barajada (semilla 2026). Telegram y Facebook publican lo mismo a la vez.
+    # Misma logica que publicar_siguiente.py (Telegram).
     franja = int(time.time() // 1800)
     turno = [t for t in TURNO if any(tienda_de(p) == t for p in productos)]
     pos = franja % len(turno)

@@ -384,8 +384,7 @@ def siguiente_sin_estado(productos):
     """Para GitHub Actions (no guarda archivos): el producto depende de la hora.
     Cada franja de 30 min toca el siguiente de una lista barajada con semilla fija,
     asi no se repite hasta completar la vuelta."""
-    # Cada franja de 30 min toca una tienda (Amazon, Jowua, Hansshow, por turnos = 1/3 cada una) y dentro de
-    # ella el siguiente de su lista barajada (semilla 2026). Misma logica en Facebook.
+    # Cada franja de 30 min toca un producto de Amazon de la lista rotativa (los caros salen el doble).
     franja = int(time.time() // 1800)
     turno = [t for t in TURNO if any(tienda_de(p) == t for p in productos)]
     pos = franja % len(turno)

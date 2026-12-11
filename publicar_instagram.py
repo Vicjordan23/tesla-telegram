@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Publica en Instagram (@chollesla) la FOTO REAL del accesorio de la franja actual.
 
-Misma rotacion que Telegram/Facebook (una tienda por franja de 30 min: Amazon, Jowua, Hansshow, y dentro
-de cada una su lista barajada con semilla 2026), asi que el mismo producto sale en los tres canales.
-La imagen es la foto del producto (imagenes_ig.json: id -> URL publica JPEG). Sin tarjetas dibujadas.
-Si el producto de la franja no tiene imagen conocida, no se publica nada en esa franja.
+Misma rotacion que Telegram/Facebook (solo productos de Amazon).
+La imagen es la foto del producto (imagenes_ig.json: id -> URL publica JPEG).
 
 Secretos (GitHub Actions): IG_USER_ID (id de la cuenta de Instagram profesional) y
 IG_TOKEN (token con instagram_content_publish; si falta se usa FB_PAGE_TOKEN).
@@ -192,7 +190,7 @@ def main():
         print(f"Tienda {tienda_de(p)} excluida de Instagram (TIENDAS_IG); no se publica {asin}.")
         return
     imagenes = {}
-    for nombre in ("imagenes_ig.json",):  # fotos reales por producto (Tesery en su propio archivo)
+    for nombre in ("imagenes_ig.json",):  # fotos reales por producto
         try:
             imagenes.update(json.loads((AQUI / nombre).read_text(encoding="utf-8")))
         except Exception:

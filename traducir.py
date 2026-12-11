@@ -1,4 +1,4 @@
-"""Traduce al español lo que venga en otro idioma (títulos de AliExpress, Hansshow, Tesery... en inglés u holandés).
+"""Traduce al español lo que venga en otro idioma (títulos en inglés u holandés).
 Solo biblioteca estándar. Si el texto ya está en español, o el traductor falla, devuelve el original (nunca rompe la publicación)."""
 import json
 import urllib.parse
