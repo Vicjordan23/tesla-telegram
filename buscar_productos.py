@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Busca accesorios Tesla en Amazon.es con la Creators API y los anade a productos.json.
+"""Busca accesorios Tesla en Amazon.es con la Creators API y amplia el catalogo (11/12/2026: solo Amazon).
 
 Variables de entorno (secretos de GitHub, NUNCA en el codigo ni en archivos):
   CREATORS_API_CREDENTIAL_ID, CREATORS_API_CREDENTIAL_SECRET
 Opcionales:
-  APLICAR=1      escribe productos.json (sin esto solo muestra lo que anadiria)
-  MAX_NUEVOS=12  maximo de productos nuevos por ejecucion
+  APLICAR=1        escribe productos.json, precios.json e imagenes_ig.json (sin esto solo informa)
+  POR_TIPO=16      cuantos productos se quieren tener como maximo en cada tipo
 
-Reglas del proyecto: solo ASIN que existen y estan en stock, el titulo debe decir
-Tesla + modelo actual (Highland/Juniper/2025/2026), sin precios, enlace solo con
-el tag teslaaccesorios-21 (lo pone publicar_siguiente.py). Amazon filtra
-minReviewsRating=4 (4 estrellas o mas); la API no devuelve nota ni n.o de opiniones.
+Reglas: solo ASIN en stock, con precio en euros y foto; el titulo debe decir Tesla + modelo actual
+(Highland/Juniper/2024-2026). Amazon filtra minReviewsRating=4; la API no da nota ni n.o de opiniones.
+De cada producto se guardan el tipo (el de las comparativas de la web) y los puntos que anuncia el vendedor.
 """
+import datetime
 import json
 import os
 import re
@@ -26,40 +26,54 @@ TAG = "teslaaccesorios-21"
 MARKET = "www.amazon.es"
 TOKEN_URLS = ["https://api.amazon.co.uk/auth/o2/token", "https://api.amazon.com/auth/o2/token"]
 API = "https://creatorsapi.amazon/catalog/v1/searchItems"
-MAX_NUEVOS = int(os.environ.get("MAX_NUEVOS", "12"))
-CAND_MAX = MAX_NUEVOS * 4  # se recogen mas candidatos porque luego se filtran por opiniones
+GET_ITEMS = "https://creatorsapi.amazon/catalog/v1/getItems"
+POR_TIPO = int(os.environ.get("POR_TIPO", "16"))
 APLICAR = os.environ.get("APLICAR", "").lower() in ("1", "true", "yes")
+RECURSOS = ["itemInfo.title", "itemInfo.features", "images.primary.large",
+            "offersV2.listings.price", "offersV2.listings.availability"]
 
-CONSULTAS = [
-    "tesla model y juniper accesorios", "tesla model 3 highland accesorios",
-    "tesla model y juniper alfombrillas", "tesla model 3 highland alfombrillas",
-    "tesla model y juniper maletero", "tesla model y juniper consola central",
-    "tesla model y juniper protector pantalla", "tesla model 3 highland protector",
-    "tesla model y juniper asiento", "tesla model y juniper luces led",
-    "tesla model y juniper funda", "tesla model y juniper organizador",
-    "tesla model y juniper soporte", "tesla model 3 highland interior",
-    "tesla model y juniper exterior", "tesla model y juniper cable carga",
-    "tesla model y juniper parasol", "tesla model y juniper limpieza",
-    # 17/11/2026: mas categorias para ampliar el catalogo de Amazon
-    "tesla model y juniper reposabrazos", "tesla model y juniper red maletero",
-    "tesla model y juniper organizador maletero", "tesla model y juniper ambientador",
-    "tesla model y juniper guardabarros", "tesla model y juniper tapacubos",
-    "tesla model y juniper cargador movil", "tesla model y juniper soporte telefono",
-    "tesla model y juniper reposacabezas", "tesla model y juniper almohada",
-    "tesla model y juniper cortina", "tesla model y juniper llavero",
-    "tesla model y juniper pedales", "tesla model y juniper nevera",
-    "tesla model 3 highland maletero", "tesla model 3 highland consola central",
-    "tesla model 3 highland luces ambiente", "tesla model 3 highland cargador",
-    "tesla model 3 highland organizador", "tesla model 3 highland parasol",
-    "tesla model 3 highland reposabrazos", "tesla model 3 highland guardabarros",
-    "tesla model 3 highland cubierta asiento", "tesla model 3 highland llavero",
-    "tesla model y 2025 accesorios", "tesla model y 2026 accesorios",
-    "tesla model 3 2024 accesorios", "tesla model 3 2025 accesorios",
-]
-ACTUAL = re.compile(r"juniper|highland|2025|2026|nuevo|new model", re.I)
+# tipo: (lo que tiene que decir el titulo, consultas sin modelo). Cada consulta se hace para los dos coches.
+# El orden importa: gana el primer tipo cuya expresion encaja (de lo mas concreto a lo mas general).
+TIPOS = {
+    "protectores-pantalla": (r"protector.{0,20}pantalla|cristal templado|pel[ií]cula.{0,20}pantalla|screen protector",
+                             ["protector pantalla", "cristal templado pantalla"]),
+    "alfombrillas-maletero": (r"(alfombr|protector|esterilla|bandeja).{0,40}(maletero|frunk|delantero)|(maletero|frunk).{0,30}(alfombr|esterilla)",
+                              ["alfombrilla maletero", "protector maletero frunk"]),
+    "alfombrillas": (r"alfombr", ["alfombrillas", "alfombrillas TPE"]),
+    "pantallas-tras-volante": (r"(pantalla|monitor|display).{0,40}(instrumentos|volante|HUD|carplay)|\bHUD\b|heads.?up|cuadro de instrumentos",
+                               ["pantalla cuadro instrumentos", "HUD pantalla carplay"]),
+    "fundas-volante": (r"(funda|cubierta|protector).{0,20}volante", ["funda volante"]),
+    "volantes": (r"volante.{0,30}(yoke|deportivo|carbono)|\byoke\b", ["volante yoke"]),
+    "pedales": (r"pedal", ["pedales", "cubrepedales aluminio"]),
+    "fundas-asiento": (r"(funda|cubierta|protector).{0,30}asiento|asiento.{0,20}(funda|protector)|respaldo",
+                       ["funda asiento", "protector respaldo asiento"]),
+    "fundas-llave": (r"llave|llavero|tarjeta llave|key ?(card|fob)|tarjetero", ["funda llave tarjeta", "llavero"]),
+    "carga-movil-usb": (r"\bhub\b|\busb\b|cargador.{0,30}(m[oó]vil|inal[aá]mbric)|carga inal[aá]mbrica|dock de carga",
+                        ["hub USB consola", "cargador inalambrico movil"]),
+    "soportes-movil": (r"soporte.{0,40}(m[oó]vil|tel[eé]fono|magsafe|smartphone)|(m[oó]vil|magsafe).{0,20}soporte",
+                       ["soporte movil", "soporte magsafe"]),
+    "parasoles": (r"parasol|cortina|persiana|sombrilla|protector solar", ["parasol techo", "cortinillas ventanas parasol"]),
+    "iluminacion": (r"\bLED\b|\bluz\b|\bluces\b|ambiental|proyector", ["luces ambiente LED", "luz LED maletero puerta"]),
+    "umbrales": (r"umbral|estribo|reposapies puerta", ["protector umbral puerta"]),
+    "guardabarros": (r"guardabarros|faldill?[oó]n|mud ?flap|antibarro", ["guardabarros faldillas"]),
+    "tapacubos": (r"tapacubo|embellecedor.{0,20}(rueda|llanta)|protector.{0,20}llanta", ["tapacubos", "protector llantas"]),
+    "alerones": (r"aler[oó]n|spoiler", ["aleron maletero"]),
+    "organizadores-maletero": (r"(organizador|caja|bolsa|red|gancho|almacenamiento|compartimento).{0,45}(maletero|frunk|trasero)|(maletero|frunk).{0,30}(organizador|gancho|red|caja|bolsa)",
+                               ["organizador maletero", "ganchos red maletero"]),
+    "organizadores-consola": (r"(organizador|bandeja|caja|almacenamiento|portavasos|compartimento).{0,45}(consola|reposabrazos|guantera|central)|consola.{0,30}(organizador|bandeja)|portavasos|papelera",
+                              ["organizador consola central", "bandeja reposabrazos", "papelera portavasos"]),
+    "carga": (r"cable.{0,30}(carga|tipo ?2)|cargador.{0,30}(port[aá]til|coche el[eé]ctrico|tipo ?2)|wallbox|schuko|mennekes|soporte.{0,20}cable|enganche.{0,20}carga",
+              ["cable carga tipo 2", "soporte cable cargador pared"]),
+    "exterior": (r"embellecedor|logo|emblema|maneta|manilla|retrovisor|matr[ií]cula|parachoques|protector.{0,20}puerta|v[aá]lvula|funda exterior|antirrobo|limpiaparabrisas|cadenas|barras|portaequipajes",
+                 ["embellecedor exterior", "tapones valvula", "protector paragolpes"]),
+    "interior": (r"embellecedor|consola|salpicadero|reposabrazos|almohada|coj[ií]n|reposacabezas|colch[oó]n|ambientador|filtro|limpieza|gancho|puerta|ventilaci[oó]n",
+                 ["embellecedor interior", "filtro de aire habitaculo", "almohada cuello reposacabezas", "colchon camping"]),
+}
+COCHES = ["tesla model y juniper", "tesla model 3 highland"]
+ACTUAL = re.compile(r"juniper|highland|2024|2025|2026", re.I)
 ANTIGUO = re.compile(r"(2017|2018|2019|2020|2021)\s*[-–]\s*(2022|2023)\b")
-EXCLUIR = re.compile(r"juguete|miniatura|escala|1[:/]\d{2}|libro|camiseta|taza|peluche|lego|rc\b|mando a distancia|"
-                     r"model s\b|model x\b|cybertruck|roadster|model\s*y\s*l\b", re.I)
+EXCLUIR = re.compile(r"juguete|miniatura|escala|1[:/]\d{2}\b|libro|camiseta|taza|peluche|lego|\brc\b|"
+                     r"model s\b|model x\b|cybertruck|roadster|model\s*y\s*l\b|\bBYD\b|polestar|\bMG4\b", re.I)
 
 
 def post_json(url, cuerpo, cabeceras):
@@ -91,80 +105,69 @@ def obtener_token():
     sys.exit("No se pudo obtener el token. " + ultimo)
 
 
-def buscar(token, consulta, pagina, rating):
-    cuerpo = {
-        "partnerTag": TAG, "marketplace": MARKET, "keywords": consulta, "searchIndex": "All",
-        "itemCount": 10, "itemPage": pagina, "minReviewsRating": rating, "sortBy": "Relevance",
-        "languagesOfPreference": ["es_ES"],
-        "resources": ["itemInfo.title", "offersV2.listings.availability"],
-    }
-    return post_json(API, cuerpo, {"Authorization": f"Bearer {token}", "x-marketplace": MARKET})
-
-
-def buscar_seguro(token, consulta, pagina):
-    for rating in (4, "4"):  # la doc es ambigua: entero o cadena
+def pedir(token, url, cuerpo):
+    """Llamada a la API respetando 1 peticion por segundo; reintenta los 429."""
+    for intento in range(4):
         try:
-            return buscar(token, consulta, pagina, rating)
+            r = post_json(url, cuerpo, {"Authorization": f"Bearer {token}", "x-marketplace": MARKET})
+            time.sleep(1.1)
+            return r
         except urllib.error.HTTPError as e:
-            cuerpo = e.read().decode("utf-8", "replace")[:400]
-            if e.code == 429:
-                time.sleep(5)
-                continue
+            texto = e.read().decode("utf-8", "replace")[:300]
             if e.code in (401, 403):
-                sys.exit(f"Sin acceso a la API (HTTP {e.code}): {cuerpo}")
-            print(f"  consulta '{consulta}' rating={rating!r}: HTTP {e.code} {cuerpo}")
+                sys.exit(f"Sin acceso a la API (HTTP {e.code}): {texto}")
+            if e.code != 429:
+                print(f"  API HTTP {e.code}: {texto}")
+                break
+            time.sleep(5 * (intento + 1))
+        except Exception as e:
+            print(f"  red: {type(e).__name__} {e}")
+            time.sleep(3)
     return {}
 
 
-GET_ITEMS = "https://creatorsapi.amazon/catalog/v1/getItems"
-MIN_OPINIONES = int(os.environ.get("MIN_OPINIONES", "50"))
-MIN_ESTRELLAS = float(os.environ.get("MIN_ESTRELLAS", "4.3"))
-
-
-def detalles(token, asins):
-    """Pide nota y n.o de opiniones con getItems. Devuelve {asin: (estrellas, opiniones)}.
-    Si la API no da esos datos devuelve {} (y entonces no se anade nada)."""
-    salida = {}
-    for i in range(0, len(asins), 10):
-        lote = asins[i:i + 10]
-        cuerpo = {"itemIds": lote, "partnerTag": TAG, "marketplace": MARKET,
-                  "resources": ["customerReviews.count", "customerReviews.starRating"]}
-        try:
-            r = post_json(GET_ITEMS, cuerpo, {"Authorization": f"Bearer {token}", "x-marketplace": MARKET})
-        except urllib.error.HTTPError as e:
-            print(f"  getItems HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:500]}")
-            time.sleep(1.2)
+def precio_de(item):
+    ofertas = item.get("offersV2") or {}
+    for o in (ofertas.get("listings", []) if isinstance(ofertas, dict) else ofertas):
+        if not isinstance(o, dict) or (o.get("availability") or {}).get("type") != "IN_STOCK":
             continue
-        time.sleep(1.2)
-        items = (r.get("itemsResult") or {}).get("items") or []
-        if items and not salida:
-            print("  getItems muestra de customerReviews:", json.dumps(items[0].get("customerReviews"))[:300])
-        for it in items:
-            cr = it.get("customerReviews") or {}
-            n = cr.get("count")
-            s = cr.get("starRating")
-            s = s.get("value") if isinstance(s, dict) else s
-            if isinstance(n, (int, float)) and isinstance(s, (int, float)):
-                salida[it.get("asin")] = (float(s), int(n))
+        money = (o.get("price") or {}).get("money") or {}
+        if isinstance(money.get("amount"), (int, float)) and money["amount"] > 0 and money.get("currency", "EUR") == "EUR":
+            return round(float(money["amount"]) * 100)
+    return None
+
+
+def titulo_de(item):
+    return ((item.get("itemInfo") or {}).get("title") or {}).get("displayValue", "")
+
+
+def foto_de(item):
+    return (((item.get("images") or {}).get("primary") or {}).get("large") or {}).get("url", "")
+
+
+def puntos_de(item, maximo=4):
+    """Las ventajas que anuncia el vendedor, acortadas: el encabezado 【...】 si lo trae, o la primera frase."""
+    salida = []
+    for texto in (((item.get("itemInfo") or {}).get("features") or {}).get("displayValues") or []):
+        texto = re.sub(r"\s+", " ", str(texto)).strip(" -•·✅✔★🚗")
+        m = re.match(r"^[【\[]([^】\]]{4,70})[】\]]", texto)
+        corto = m.group(1) if m else re.split(r"[:：]|\. ", texto)[0]
+        corto = re.sub(r"[【】\[\]✅✔★🔥⭐]", "", corto).strip(" .,;-–")
+        if len(corto) > 70:
+            corto = corto[:70].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…"
+        if len(corto) >= 8 and corto.lower() not in (s.lower() for s in salida):
+            salida.append(corto[0].upper() + corto[1:])
+        if len(salida) == maximo:
+            break
     return salida
 
 
-def en_stock(item):
-    ofertas = item.get("offersV2") or {}
-    listings = ofertas.get("listings", []) if isinstance(ofertas, dict) else ofertas
-    for o in listings:
-        if isinstance(o, dict) and (o.get("availability") or {}).get("type") == "IN_STOCK":
-            return True
-    return False
-
-
 def titulo_corto(t):
-    t = re.sub(r"[【】\[\]]", " ", t.split("|")[0])  # quita lo que va tras « | » y los corchetes decorativos
+    t = re.sub(r"[【】\[\]]", " ", t.split("|")[0])
     t = re.sub(r"\s+", " ", t).strip()
     if len(t) <= 95:
         return t
-    corte = t[:95].rsplit(" ", 1)[0].rstrip(" ,;:-|(")
-    return corte + "…"
+    return t[:95].rsplit(" ", 1)[0].rstrip(" ,;:-|(") + "…"
 
 
 def modelos_de(t):
@@ -189,77 +192,93 @@ def _modelos_base(t):
     return "Model 3 2024-2026"
 
 
+def tipo_de(titulo):
+    return next((tipo for tipo, (patron, _) in TIPOS.items() if re.search(patron, titulo, re.I)), "otros")
+
+
+def vale(titulo):
+    return bool(re.search(r"tesla", titulo, re.I) and ACTUAL.search(titulo)
+                and not ANTIGUO.search(titulo) and not EXCLUIR.search(titulo))
+
+
+def descripcion_de(puntos):
+    return f"Según el vendedor: {'; '.join(p[0].lower() + p[1:] for p in puntos[:3])}." if puntos else "Accesorio para tu Tesla."
+
+
+def completar(token, productos, imagenes):
+    """A los productos que ya habia les pone tipo, puntos, descripcion y foto (getItems de 10 en 10)."""
+    faltan = [p for p in productos if not p.get("pausado") and "puntos" not in p]
+    print(f"Completando {len(faltan)} productos que ya estaban...")
+    for i in range(0, len(faltan), 10):
+        lote = {p["asin"]: p for p in faltan[i:i + 10]}
+        r = pedir(token, GET_ITEMS, {"itemIds": list(lote), "partnerTag": TAG, "marketplace": MARKET,
+                                     "languagesOfPreference": ["es_ES"], "resources": RECURSOS})
+        for it in (r.get("itemsResult") or {}).get("items") or []:
+            p = lote.get(it.get("asin"))
+            if not p:
+                continue
+            p["puntos"] = puntos_de(it)
+            p["tipo"] = tipo_de(titulo_de(it) or p["titulo"])
+            if p["puntos"] and "bien valorado" in p["descripcion"]:
+                p["descripcion"] = descripcion_de(p["puntos"])
+            if foto_de(it):
+                imagenes[p["asin"]] = foto_de(it)
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
-    ruta = AQUI / "productos.json"
-    productos = json.loads(ruta.read_text(encoding="utf-8"))
-    conocidos = {p["asin"] for p in productos}
+    leer = lambda f: json.loads((AQUI / f).read_text(encoding="utf-8"))
+    productos, precios, imagenes = leer("productos.json"), leer("precios.json"), leer("imagenes_ig.json")
     token = obtener_token()
-    nuevos, vistos = [], set()
-    for q in CONSULTAS:
-        if len(nuevos) >= CAND_MAX:
-            break
-        for pagina in (1, 2):
-            r = buscar_seguro(token, q, pagina)
-            time.sleep(1.2)  # limite inicial: 1 peticion por segundo
-            items = (r.get("searchResult") or {}).get("items") or []
-            print(f"'{q}' p{pagina}: {len(items)} resultados")
-            for it in items:
-                asin = it.get("asin", "")
-                t = ((it.get("itemInfo") or {}).get("title") or {}).get("displayValue", "")
-                if (not re.fullmatch(r"[A-Z0-9]{10}", asin) or asin in conocidos or asin in vistos
-                        or not re.search(r"tesla", t, re.I) or not ACTUAL.search(t)
-                        or ANTIGUO.search(t) or EXCLUIR.search(t) or not en_stock(it)):
-                    continue
-                vistos.add(asin)
-                nuevos.append({
-                    "asin": asin, "emoji": "🚗", "titulo": titulo_corto(t),
-                    "descripcion": "Accesorio para tu Tesla, bien valorado en Amazon.es (4 estrellas o más).",
-                    "modelos": modelos_de(t), "pausado": False, "auto": True,
-                })
-                if len(nuevos) >= CAND_MAX:
+    completar(token, productos, imagenes)
+    for p in productos:
+        p.setdefault("tipo", tipo_de(p["titulo"]))
+    conocidos = {p["asin"] for p in productos}
+    hoy = datetime.date.today().isoformat()
+    cuenta = {t: sum(1 for p in productos if p["tipo"] == t and not p.get("pausado") and p["asin"] in precios) for t in TIPOS}
+    nuevos = []
+    for tipo, (_, consultas) in TIPOS.items():
+        for consulta in [f"{coche} {q}" for q in consultas for coche in COCHES]:
+            for pagina in (1, 2):
+                if cuenta[tipo] >= POR_TIPO:
                     break
-            if len(items) < 10 or len(nuevos) >= CAND_MAX:
-                break
-    print(f"\nCandidatos antes de filtrar por opiniones: {len(nuevos)}")
-    if not nuevos:
-        return
-    # La API de Creators no devuelve nota ni n.o de opiniones (comprobado 10/11/2026). Por defecto no se
-    # consulta getItems; la calidad la garantiza el filtro minReviewsRating=4 de la busqueda.
-    datos = detalles(token, [n["asin"] for n in nuevos]) if os.environ.get("USAR_GETITEMS") else {}
-    if not datos:
-        nuevos = nuevos[:MAX_NUEVOS]
-        print("Sin datos de opiniones: se confia en el filtro de 4 estrellas de Amazon.")
-        for n in nuevos:
-            print(f"  {n['asin']}  {n['modelos']:35}  {n['titulo']}")
-        if not nuevos or not APLICAR:
-            print("\nModo prueba (APLICAR no activo): no se escribe nada.")
-            return
-        productos.extend(nuevos)
-        ruta.write_text(json.dumps(productos, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"productos.json actualizado: {len(productos)} entradas")
-        return
-    buenos = []
-    for n in nuevos:
-        est, num = datos.get(n["asin"], (0.0, 0))
-        marca = "OK " if est >= MIN_ESTRELLAS and num >= MIN_OPINIONES else "no "
-        print(f"  {marca}{n['asin']}  {est:.1f} estrellas, {num} opiniones  {n['titulo']}")
-        if marca == "OK ":
-            n["descripcion"] = "Accesorio para tu Tesla muy bien valorado por los compradores de Amazon.es."
-            buenos.append(n)
-    nuevos = buenos[:MAX_NUEVOS]
-    print(f"\nProductos nuevos que cumplen (>= {MIN_ESTRELLAS} estrellas y >= {MIN_OPINIONES} opiniones): {len(nuevos)}")
-    if not nuevos:
-        return
+                r = pedir(token, API, {"partnerTag": TAG, "marketplace": MARKET, "keywords": consulta, "searchIndex": "All",
+                                       "itemCount": 10, "itemPage": pagina, "minReviewsRating": 4, "sortBy": "Relevance",
+                                       "languagesOfPreference": ["es_ES"], "resources": RECURSOS})
+                items = (r.get("searchResult") or {}).get("items") or []
+                for it in items:
+                    asin, t = it.get("asin", ""), titulo_de(it)
+                    precio, foto = precio_de(it), foto_de(it)
+                    if (not re.fullmatch(r"[A-Z0-9]{10}", asin) or asin in conocidos or not vale(t)
+                            or not precio or not foto):
+                        continue
+                    real = tipo_de(t)  # el producto cuenta en su tipo, no en el de la consulta que lo encontro
+                    if real == "otros" or cuenta.get(real, 0) >= POR_TIPO:
+                        continue
+                    conocidos.add(asin)
+                    cuenta[real] += 1
+                    puntos = puntos_de(it)
+                    nuevos.append({"asin": asin, "emoji": "🚗", "titulo": titulo_corto(t), "descripcion": descripcion_de(puntos),
+                                   "modelos": modelos_de(t), "pausado": False, "auto": True, "tipo": real, "puntos": puntos})
+                    precios[asin] = {"p": precio, "d": 0, "f": hoy}
+                    imagenes[asin] = foto
+                if len(items) < 10:
+                    break
+        print(f"{tipo}: {cuenta[tipo]}")
+    print(f"\nProductos nuevos: {len(nuevos)} | catalogo: {len(productos) + len(nuevos)}")
+    for n in nuevos[:60]:
+        print(f"  {n['asin']} {n['tipo']:24} {n['titulo']}")
     if not APLICAR:
         print("\nModo prueba (APLICAR no activo): no se escribe nada.")
         return
     productos.extend(nuevos)
-    ruta.write_text(json.dumps(productos, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"productos.json actualizado: {len(productos)} entradas")
+    (AQUI / "productos.json").write_text(json.dumps(productos, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    (AQUI / "precios.json").write_text(json.dumps(precios, ensure_ascii=False), encoding="utf-8", newline="\n")
+    (AQUI / "imagenes_ig.json").write_text(json.dumps(imagenes, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    print("Catalogo guardado.")
 
 
 if __name__ == "__main__":
