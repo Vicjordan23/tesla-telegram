@@ -114,5 +114,8 @@
   "2026-12-11/juniper/instagram_story": {
     "estado": "enviado",
     "id": "6b1c1083412261e960628a8e"
+  },
+  "2026-12-11/juniper/facebook_story": {
+    "estado": "revisar"
   }
 }
