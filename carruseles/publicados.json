@@ -150,5 +150,8 @@
   "2026-12-11/viaje/tiktok": {
     "estado": "enviado",
     "id": "6b1c2c9a2db604a50890307d"
+  },
+  "2026-12-11/viaje/instagram_story": {
+    "estado": "revisar"
   }
 }
