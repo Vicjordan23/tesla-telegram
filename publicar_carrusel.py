@@ -12,6 +12,8 @@ from publicar_tiktok import MUTACION, pedir
 
 CANALES = {"instagram": "6b0ed1f18541f09ecb094df9", "facebook": "6b0ed1138541f09ecb09470b",
            "tiktok": "6b0ed0588541f09ecb094131"}
+# Stories (sin enlace pulsable: la publicacion automatica no lo admite). Margen mayor para recuperar las atrasadas.
+HISTORIAS = {"instagram_story": "instagram", "facebook_story": "facebook"}
 ESTADO = AQUI / "carruseles" / "publicados.json"
 
 
@@ -26,6 +28,11 @@ def guardar(estado):
 
 def entrada(red, c, fecha):
     base = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/main/carruseles/{fecha}/{c['slug']}"
+    if red in HISTORIAS:
+        canal = HISTORIAS[red]
+        meta = {"type": "story", "shouldShareToFeed": False} if canal == "instagram" else {"type": "story"}
+        return {"channelId": CANALES[canal], "schedulingType": "automatic", "mode": "shareNow", "needsApproval": False,
+                "metadata": {canal: meta}, "assets": [{"image": {"url": f"{base}/story.jpg"}}]}
     meta = {"instagram": {"type": "post", "shouldShareToFeed": True}, "facebook": {"type": "post"},
             "tiktok": {"title": c["titulo"][:90], "isBrandedContent": True}}[red]
     return {"channelId": CANALES[red], "text": c["fb" if red == "facebook" else "ig"], "schedulingType": "automatic",
@@ -42,9 +49,11 @@ def main():
     errores = []
     for c in leer(AQUI / "carruseles" / fecha / "textos.json", []):
         h, m = map(int, c["hora"].split(":"))
-        if not 0 <= minutos - (h * 60 + m) < 55:
-            continue
-        for red in CANALES:
+        retraso = minutos - (h * 60 + m)
+        historia = (AQUI / "carruseles" / fecha / c["slug"] / "story.jpg").exists()
+        for red in [*CANALES, *(HISTORIAS if historia else [])]:
+            if not 0 <= retraso < (180 if red in HISTORIAS else 55):
+                continue
             clave = f"{fecha}/{c['slug']}/{red}"
             if estado.get(clave, {}).get("estado") in ("enviado", "revisar"):
                 continue
