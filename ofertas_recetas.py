@@ -25,6 +25,8 @@ DOBLE = r"compartimento doble|doble (cesta|caj[oó]n)|dos (cestas|cajones)|2 (ce
 
 def tipo(titulo, asin=""):
     t = titulo.lower()
+    if re.search(r"robot (de )?cocina", t):
+        return "otro"
     # Los libros en papel tienen por codigo su ISBN (empieza por numero).
     if asin[:1].isdigit() or (re.search(r"\b(libro|recetario)\b|mis (mejores )?recetas", t)
                               and not re.search(r"\d ?(l|w)\b", t)):
