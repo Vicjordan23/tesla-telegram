@@ -1,0 +1,304 @@
+{
+ "textos": {
+  "B0BWL7M1B5": [
+   "Parasol delantero CryoShade",
+   "Tapa el parabrisas contra el sol y los rayos UV",
+   "Model Y Juniper y Model 3 Highland"
+  ],
+  "B0GY6GB73J": [
+   "Protector mate de pantalla Spigen",
+   "Menos reflejos y bandeja para ponerlo recto a la primera",
+   "Model 3 2024-26 y Model Y 2025-26"
+  ],
+  "B0H36TQKXN": [
+   "2 rejillas bajo el asiento",
+   "Protegen las salidas de aire traseras",
+   "Model Y Juniper"
+  ],
+  "B0GKKMYKVF": [
+   "Organizador inferior de consola",
+   "Más sitio para guardar y con portavasos",
+   "Model Y Juniper"
+  ],
+  "B0F3R8JR5B": [
+   "Tapones de válvula magnéticos",
+   "Pack de 4, antiarañazos",
+   "Model Y Juniper y Model 3 Highland"
+  ],
+  "B0CS1DQPR9": [
+   "Protector de la pantalla trasera",
+   "Para la pantalla de 8 pulgadas de atrás",
+   "Model 3 2024-26"
+  ],
+  "B0BQR4CLCF": [
+   "Cubrepedales Cyberbeans",
+   "Freno y acelerador con otro aspecto",
+   "Model Y Juniper y Model 3 Highland"
+  ],
+  "B0CQP99M9F": [
+   "Cargador portátil Tipo 2 a Schuko",
+   "5 m, pantalla y corriente ajustable",
+   "Conector Tipo 2"
+  ],
+  "B0HPSGHTDQ": [
+   "Alfombrillas Enerfero",
+   "Juego de TPE a medida",
+   "Model 3 2024-26"
+  ],
+  "B0G2MFKWWF": [
+   "Amortiguadores de puerta",
+   "Piezas de TPE para las puertas",
+   "Model Y Juniper y Model 3 Highland"
+  ],
+  "B0CQZ616TV": [
+   "Bandeja de reposabrazos Spigen",
+   "Ordena la consola central de una pieza",
+   "Model Y Juniper y Model 3 Highland"
+  ],
+  "B0CRF8TF9V": [
+   "Funda para el reposabrazos",
+   "Protege el reposabrazos de la consola",
+   "Model Y Juniper y Model 3 Highland"
+  ],
+  "B0CW7DYS9W": [
+   "Caja organizadora de consola",
+   "Todo a mano y sin ruidos sueltos",
+   "Model Y Juniper y Model 3 Highland"
+  ],
+  "B0FPPXCZ7Y": [
+   "Protector de parachoques trasero",
+   "Defensa para la zona de carga",
+   "Model Y Juniper"
+  ],
+  "B0DD5C5Z25": [
+   "Emblema trasero adhesivo",
+   "Cambia el aspecto de la parte de atrás",
+   "Model 3 Highland"
+  ],
+  "B0F1FPH4QY": [
+   "Alfombrilla para el portón",
+   "Protege la parte interior del maletero",
+   "Model Y Juniper"
+  ],
+  "B0DK93PK6Z": [
+   "2 protectores de respaldo",
+   "Contra patadas y mascotas atrás",
+   "Model Y Juniper y Model 3 Highland"
+  ],
+  "B0GKJZGGWZ": [
+   "Extensión del organizador",
+   "Pieza antideslizante para la consola",
+   "Model Y Juniper"
+  ],
+  "B0FBHD7RVT": [
+   "Protector de umbral del maletero",
+   "Sin arañazos al cargar maletas",
+   "Model Y Juniper"
+  ],
+  "B0DKNH9MVF": [
+   "Funda para la tarjeta llave",
+   "Con mosquetón para no perderla",
+   "Model Y Juniper"
+  ],
+  "B0GXGSV3LW": [
+   "Soporte MagSafe de pantalla",
+   "El móvil junto a la pantalla, brazo articulado",
+   "Model 3 2024-26"
+  ],
+  "B0H51XRJGT": [
+   "Soporte MagSafe de rejilla",
+   "Giro 360° sin tapar la pantalla",
+   "Model Y Juniper y Model 3 Highland"
+  ],
+  "B0GKJHR7F3": [
+   "Tapones de válvula Spigen",
+   "Pack de 4, se ponen con imán",
+   "Model 3, Y, S y X"
+  ],
+  "B0GYV8X592": [
+   "Almacén oculto bajo la pantalla",
+   "Un hueco escondido con cierre magnético",
+   "Model Y Juniper y Model 3 Highland"
+  ]
+ },
+ "carruseles": [
+  {
+   "hora": "11:25",
+   "slug": "top-hoy",
+   "grande": "-30%",
+   "gancho": "rebajas Tesla que quizá mañana no estén",
+   "sub": "Revísalas antes de que cambie el precio",
+   "titulo": "Los 5 mayores descuentos Tesla de hoy",
+   "asins": [
+    "B0GY6GB73J",
+    "B0BWL7M1B5",
+    "B0H36TQKXN",
+    "B0GKKMYKVF",
+    "B0F3R8JR5B"
+   ]
+  },
+  {
+   "hora": "12:00",
+   "slug": "menos-20",
+   "grande": "<20€",
+   "gancho": "regalos para quien tiene un Tesla",
+   "sub": "Y encima rebajados hoy",
+   "titulo": "Regalos Tesla por menos de 20 €",
+   "asins": [
+    "B0H36TQKXN",
+    "B0G2MFKWWF",
+    "B0BQR4CLCF",
+    "B0DD5C5Z25",
+    "B0GKJHR7F3"
+   ]
+  },
+  {
+   "hora": "13:00",
+   "slug": "consola",
+   "grande": "STOP",
+   "gancho": "a la consola hecha un caos",
+   "sub": "5 piezas rebajadas para ordenarla",
+   "titulo": "Ordena la consola de tu Tesla",
+   "asins": [
+    "B0GKKMYKVF",
+    "B0CW7DYS9W",
+    "B0CQZ616TV",
+    "B0GYV8X592",
+    "B0GKJZGGWZ"
+   ]
+  },
+  {
+   "hora": "14:00",
+   "slug": "maletero",
+   "grande": "OJO",
+   "gancho": "tu maletero se está rayando",
+   "sub": "Protégelo antes de las maletas de Navidad",
+   "titulo": "Protege el maletero de tu Tesla",
+   "asins": [
+    "B0FBHD7RVT",
+    "B0FPPXCZ7Y",
+    "B0F1FPH4QY",
+    "B0H36TQKXN"
+   ]
+  },
+  {
+   "hora": "15:00",
+   "slug": "pantallas",
+   "grande": "-30%",
+   "gancho": "en pantalla y móvil",
+   "sub": "Reflejos fuera y el móvil en su sitio",
+   "titulo": "Pantalla sin reflejos y móvil bien sujeto",
+   "asins": [
+    "B0GY6GB73J",
+    "B0CS1DQPR9",
+    "B0GXGSV3LW",
+    "B0H51XRJGT"
+   ]
+  },
+  {
+   "hora": "16:00",
+   "slug": "juniper",
+   "grande": "¿Y?",
+   "gancho": "¿Tienes un Model Y Juniper?",
+   "sub": "Estos chollos de hoy son para ti",
+   "titulo": "Chollos de hoy para Model Y Juniper",
+   "asins": [
+    "B0GKKMYKVF",
+    "B0FBHD7RVT",
+    "B0FPPXCZ7Y",
+    "B0GKJZGGWZ",
+    "B0F1FPH4QY"
+   ]
+  },
+  {
+   "hora": "17:00",
+   "slug": "highland",
+   "grande": "¿3?",
+   "gancho": "¿Tienes un Model 3 Highland?",
+   "sub": "Mira esto antes de pagar precio normal",
+   "titulo": "Chollos de hoy para Model 3 Highland",
+   "asins": [
+    "B0GY6GB73J",
+    "B0HPSGHTDQ",
+    "B0CS1DQPR9",
+    "B0DD5C5Z25",
+    "B0GXGSV3LW"
+   ]
+  },
+  {
+   "hora": "18:00",
+   "slug": "viaje",
+   "grande": "ANTES",
+   "gancho": "del viaje de Navidad, mira esto",
+   "sub": "Carga, parasol y protección rebajados",
+   "titulo": "Antes de viajar en Navidad con tu Tesla",
+   "asins": [
+    "B0CQP99M9F",
+    "B0BWL7M1B5",
+    "B0DK93PK6Z",
+    "B0HPSGHTDQ",
+    "B0CRF8TF9V"
+   ]
+  },
+  {
+   "hora": "19:00",
+   "slug": "detalles",
+   "grande": "WOW",
+   "gancho": "detalles que cambian tu Tesla",
+   "sub": "Baratos, bonitos y rebajados",
+   "titulo": "Detalles para personalizar tu Tesla",
+   "asins": [
+    "B0F3R8JR5B",
+    "B0DD5C5Z25",
+    "B0BQR4CLCF",
+    "B0DKNH9MVF",
+    "B0GKJHR7F3"
+   ]
+  },
+  {
+   "hora": "20:00",
+   "slug": "aranazos",
+   "grande": "NO",
+   "gancho": "dejes que se raye tu Tesla",
+   "sub": "Protección rebajada hoy",
+   "titulo": "Evita arañazos y marcas en tu Tesla",
+   "asins": [
+    "B0DK93PK6Z",
+    "B0G2MFKWWF",
+    "B0CRF8TF9V",
+    "B0FBHD7RVT",
+    "B0GY6GB73J"
+   ]
+  },
+  {
+   "hora": "21:00",
+   "slug": "regalos",
+   "grande": "20-35€",
+   "gancho": "el regalo que sí van a usar",
+   "sub": "Rebajados hoy, a tiempo para Reyes",
+   "titulo": "Regalos útiles para un teslero",
+   "asins": [
+    "B0BWL7M1B5",
+    "B0CQZ616TV",
+    "B0GKJZGGWZ",
+    "B0H51XRJGT",
+    "B0CW7DYS9W"
+   ]
+  },
+  {
+   "hora": "22:00",
+   "slug": "ultima",
+   "grande": "HOY",
+   "gancho": "última llamada: los mejores chollos",
+   "sub": "Antes de dormir, repasa los precios",
+   "titulo": "Última ronda: lo mejor del día",
+   "asins": [
+    "B0GY6GB73J",
+    "B0BWL7M1B5",
+    "B0GKKMYKVF",
+    "B0CQP99M9F",
+    "B0HPSGHTDQ"
+   ]
+  }
+ ]
+}
