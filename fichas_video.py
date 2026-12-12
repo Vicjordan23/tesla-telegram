@@ -5,15 +5,18 @@ Lo ejecuta «Actualizar precios» tras las ofertas del día y escribe fichas_vid
 reels_dia.py de tesla-telegram y de recetas-telegram (este último por la URL pública).
 """
 import json
+import re
 import sys
 import time
 import urllib.error
+import urllib.request
 from pathlib import Path
 
 import buscar_productos as bp
 import reels_dia as rd
 
 AQUI = Path(__file__).resolve().parent
+PULSADOS = "https://recetasdeairfryer.com/wp-json/raf2/v1/pulsados"
 RECURSOS = ["itemInfo.title", "itemInfo.features", "images.primary.large", "images.variants.large"]
 
 
@@ -35,8 +38,14 @@ def main():
             asins += [o["asin"] for o in rd.ofertas(sitio, hoy)[:rd.CUANTOS + 4]]
         except Exception as e:  # una web sin datos no deja a la otra sin fichas
             print(f"{sitio}: {type(e).__name__}: {e}")
+    try:  # productos en los que han pinchado en la web de recetas: necesitan fotos para su ficha
+        with urllib.request.urlopen(PULSADOS, timeout=30) as r:
+            asins += [a for a in json.load(r) if re.fullmatch(r"[A-Z0-9]{10}", a)]
+    except Exception as e:
+        print(f"pulsados: {type(e).__name__}: {e}")
+    asins = list(dict.fromkeys(asins))
     if not asins:
-        sys.exit("No hay ofertas de hoy")
+        sys.exit("No hay productos")
     token, fichas = bp.obtener_token(), {}
     for i in range(0, len(asins), 10):
         cuerpo = {"itemIds": asins[i:i + 10], "partnerTag": bp.TAG, "marketplace": bp.MARKET, "resources": RECURSOS}
