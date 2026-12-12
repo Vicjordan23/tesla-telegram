@@ -43,6 +43,9 @@ def main():
             asins += [a for a in json.load(r) if re.fullmatch(r"[A-Z0-9]{10}", a)]
     except Exception as e:
         print(f"::warning::pulsados: {type(e).__name__}: {e}")
+    pedidas = AQUI / "fichas_pedidas.txt"  # productos sobre los que se va a escribir una review o comparativa
+    if pedidas.exists():
+        asins += re.findall(r"\bB0[A-Z0-9]{8}\b", pedidas.read_text(encoding="utf-8"))
     asins = list(dict.fromkeys(asins))
     if not asins:
         sys.exit("No hay productos")
