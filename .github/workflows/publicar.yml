@@ -91,7 +91,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GUARDAR_GIT: "1"
-        run: python3 publicar_reels.py
+        run: |
+          set -o pipefail
+          python3 publicar_reels.py | tee "$RUNNER_TEMP/reel.log" || { grep ERROR "$RUNNER_TEMP/reel.log" | sed 's/^/::error::/'; exit 1; }
       - name: Publicar en TikTok el video que toque (Buffer)
         if: ${{ !cancelled() }}
         env:
