@@ -42,7 +42,7 @@ def main():
         with urllib.request.urlopen(PULSADOS, timeout=30) as r:
             asins += [a for a in json.load(r) if re.fullmatch(r"[A-Z0-9]{10}", a)]
     except Exception as e:
-        print(f"pulsados: {type(e).__name__}: {e}")
+        print(f"::warning::pulsados: {type(e).__name__}: {e}")
     asins = list(dict.fromkeys(asins))
     if not asins:
         sys.exit("No hay productos")
@@ -59,6 +59,7 @@ def main():
         time.sleep(1.2)
     if not fichas:
         sys.exit("La API no ha devuelto fichas")
+    print(f"::notice::pedidos {len(asins)}, recibidos {len(fichas)}")
     print(f"{len(fichas)} fichas; fotos de media: {sum(len(f['fotos']) for f in fichas.values()) / len(fichas):.1f}")
     (AQUI / "fichas_video.json").write_text(json.dumps({"f": hoy, "fichas": fichas}, ensure_ascii=False) + "\n",
                                             encoding="utf-8")
