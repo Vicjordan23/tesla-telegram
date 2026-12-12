@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Fotos y características oficiales (Creators API) de los productos que mañana/hoy tendrán reel.
+
+Lo ejecuta «Actualizar precios» tras las ofertas del día y escribe fichas_video.json, que leen
+reels_dia.py de tesla-telegram y de recetas-telegram (este último por la URL pública).
+"""
+import json
+import sys
+import time
+import urllib.error
+from pathlib import Path
+
+import buscar_productos as bp
+import reels_dia as rd
+
+AQUI = Path(__file__).resolve().parent
+RECURSOS = ["itemInfo.title", "itemInfo.features", "images.primary.large", "images.variants.large"]
+
+
+def ficha(item):
+    img = item.get("images") or {}
+    urls = [((img.get("primary") or {}).get("large") or {}).get("url")]
+    urls += [(v.get("large") or {}).get("url") for v in img.get("variants") or []]
+    info = item.get("itemInfo") or {}
+    return {"titulo": (info.get("title") or {}).get("displayValue", ""),
+            "puntos": (info.get("features") or {}).get("displayValues") or [],
+            "fotos": [u for u in urls if u][:8]}
+
+
+def main():
+    hoy = rd.ahora_madrid().strftime("%Y-%m-%d")
+    asins = []
+    for sitio in rd.SITIOS:
+        try:
+            asins += [o["asin"] for o in rd.ofertas(sitio, hoy)[:rd.CUANTOS + 4]]
+        except Exception as e:  # una web sin datos no deja a la otra sin fichas
+            print(f"{sitio}: {type(e).__name__}: {e}")
+    if not asins:
+        sys.exit("No hay ofertas de hoy")
+    token, fichas = bp.obtener_token(), {}
+    for i in range(0, len(asins), 10):
+        cuerpo = {"itemIds": asins[i:i + 10], "partnerTag": bp.TAG, "marketplace": bp.MARKET, "resources": RECURSOS}
+        try:
+            r = bp.post_json(bp.GET_ITEMS, cuerpo, {"Authorization": f"Bearer {token}", "x-marketplace": bp.MARKET})
+        except urllib.error.HTTPError as e:
+            print(f"getItems HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:300]}")
+            continue
+        for item in (r.get("itemsResult") or {}).get("items") or []:
+            fichas[item.get("asin")] = ficha(item)
+        time.sleep(1.2)
+    if not fichas:
+        sys.exit("La API no ha devuelto fichas")
+    print(f"{len(fichas)} fichas; fotos de media: {sum(len(f['fotos']) for f in fichas.values()) / len(fichas):.1f}")
+    (AQUI / "fichas_video.json").write_text(json.dumps({"f": hoy, "fichas": fichas}, ensure_ascii=False) + "\n",
+                                            encoding="utf-8")
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main()
