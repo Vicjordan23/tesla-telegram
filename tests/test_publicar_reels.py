@@ -3,6 +3,7 @@ import sys
 import tempfile
 import unittest
 from datetime import datetime
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -108,6 +109,38 @@ class Pruebas(unittest.TestCase):
             self.assertTrue((d / e["video"]).exists())
             with self.assertRaises(r.Fallo):
                 r.anadir(d / "x_musica.mp4", d / "x.txt", "2026-12-02 19:30", d)
+
+
+class Comentario(unittest.TestCase):
+    TEXTO = "Web: https://chollesla.es/chollo/x?utm_source=facebook&utm_medium=social&utm_campaign=real-x\nfin"
+
+    def publicar(self, falla_comentario=False, hoy=datetime(2026, 12, 13)):
+        meta, mensajes, estado = Meta(), [], {}
+
+        def llamar(url, token, datos=None, cabeceras=None, cuerpo=None):
+            if url.endswith("/comments"):
+                mensajes.append(datos["message"])
+                if falla_comentario:
+                    raise r.Fallo("sin permiso")
+                return {"id": "K1"}
+            return meta(url, token, datos, cabeceras, cuerpo)
+
+        with mock.patch.object(r, "ahora_madrid", lambda: hoy):
+            ok = r.procesar(dict(ENTRADA, facebook=self.TEXTO, instagram=""), b"v", "T", estado, lambda e: None, llamar, lambda s: None)
+        return ok, mensajes, estado["v1"]["facebook"]
+
+    def test_comenta_con_la_campana_marcada(self):
+        ok, mensajes, hecho = self.publicar()
+        self.assertEqual((ok, hecho["comentario"], len(mensajes)), (True, "ok", 1))
+        self.assertIn("utm_campaign=comentario.real-x", mensajes[0])
+
+    def test_si_falla_el_comentario_la_publicacion_sigue_bien(self):
+        ok, mensajes, hecho = self.publicar(falla_comentario=True)
+        self.assertEqual((ok, hecho["estado"]), (True, "publicado"))
+        self.assertTrue(hecho["comentario"].startswith("error"))
+
+    def test_acabada_la_prueba_no_comenta(self):
+        self.assertEqual(self.publicar(hoy=datetime(2026, 12, 20))[1], [])
 
 
 if __name__ == "__main__":

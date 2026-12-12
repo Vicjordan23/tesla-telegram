@@ -33,6 +33,9 @@ REDES = ("facebook", "instagram", "telegram")
 FORMATO = "%Y-%m-%d %H:%M"
 VIGENCIA = timedelta(hours=24)
 ESPERAS, PAUSA = 30, 10  # Instagram procesa el video: hasta 5 minutos
+# Prueba de una semana (Vic, 12/12/2026): el enlace de la ficha en el primer comentario del reel de Facebook
+# (en la descripción de un reel no se puede pulsar). Pasada esta fecha deja de comentar solo.
+COMENTAR_HASTA = "2026-12-19"
 
 
 class Fallo(Exception):
@@ -156,6 +159,26 @@ def preparar_telegram(video, texto, token, llamar, dormir):
     return publicar
 
 
+def enlace_comentario(texto):
+    """Enlace a la web que lleva el texto de Facebook, con la campaña marcada para contar sus visitas aparte."""
+    m = re.search(r"https://chollesla\.es/[^\s]*utm_source=facebook[^\s]*utm_campaign=[^\s&]+", texto)
+    return m[0].replace("utm_campaign=", "utm_campaign=comentario.") if m else ""
+
+
+def comentar(video_id, texto, token, llamar, dormir):
+    """Primer comentario con el enlace. Devuelve «ok» o el error; nunca hace fallar la publicación."""
+    mensaje = "👉 Fotos, precio y compatibilidad: " + enlace_comentario(texto)
+    for intento in range(6):  # el reel tarda un poco en existir después de publicarlo
+        dormir(20)
+        try:
+            campo(llamar(f"{API}/{video_id}/comments", token, datos={"message": mensaje}), "id")
+            return "ok"
+        except Fallo as e:
+            error = str(e)[:200]
+    print(f"facebook: AVISO, no se pudo poner el comentario en {video_id}: {error}")
+    return "error: " + error
+
+
 PREPARAR = {"facebook": preparar_facebook, "instagram": preparar_instagram, "telegram": preparar_telegram}
 
 
@@ -189,6 +212,9 @@ def procesar(entrada, video, token, estado, guardar, llamar=peticion, dormir=tim
             hecho[red].update(estado="publicado", id=id_)
             guardar(estado)
             print(f"{red}: publicado {entrada['id']} ({id_})")
+            if red == "facebook" and enlace_comentario(entrada[red]) and f"{ahora_madrid():%Y-%m-%d}" <= COMENTAR_HASTA:
+                hecho[red]["comentario"] = comentar(id_, entrada[red], (tokens or {}).get(red) or token, llamar, dormir)
+                guardar(estado)
         except (Fallo, OSError, subprocess.SubprocessError) as e:
             bien = False
             print(f"{red}: ERROR con {entrada['id']}: {e}")
