@@ -45,6 +45,9 @@ jobs:
             git pull --rebase --autostash
             git push
           fi
+      - name: Avisar a la web de recetas (vacia su cache con la fecha nueva)
+        continue-on-error: true
+        run: curl -sS --max-time 20 "https://recetasdeairfryer.com/wp-json/raf2/v1/refrescar?t=$(date +%s)"
       - name: Guardar cambios
         run: |
           if [ -n "$(git status --porcelain precios.json historial_precios.json stock_amazon.json ofertas_dia.json)" ]; then
