@@ -23,7 +23,7 @@ jobs:
           pip install --quiet pillow numpy edge-tts imageio-ffmpeg
           python3 reels_dia.py --sitio tesla --toca
           set -o pipefail
-          python3 reels_dia.py --sitio tesla --prueba "$RUNNER_TEMP/medios" 2>&1 | tee "$RUNNER_TEMP/reel.log" || { echo "::error::$(tail -n 12 "$RUNNER_TEMP/reel.log" | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
+          python3 reels_dia.py --sitio tesla --prueba "$RUNNER_TEMP/medios" 2>&1 | tee "$RUNNER_TEMP/reel.log" || { echo "::error::$(grep -E 'voz|Error|PUBLICABLE|rror' "$RUNNER_TEMP/reel.log" | sort | uniq -c | head -n 25 | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
           URL="$(git remote get-url origin)"
           AUTH="$(git config --get http.https://github.com/.extraheader)"
           cd "$RUNNER_TEMP/medios"
