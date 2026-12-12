@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publica como Reel en Facebook e Instagram el siguiente video de la cola (reels/cola.json).
+"""Publica en Facebook (Reel), Instagram (si hay IG_USER_ID) y Telegram el siguiente video de la cola (reels/cola.json).
 
 Los videos se suben directamente desde el repositorio (subida reanudable de Meta): no hace falta URL publica.
 Cada ejecucion publica como mucho UN video, y solo si su hora ya paso hace menos de 24 h (nada de atrasos en bloque).
@@ -15,6 +15,7 @@ Uso:
   python publicar_reels.py --anadir video.mp4 textos.txt "2026-12-01 19:30"   pone un video en la cola (hora de Madrid)
 """
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -28,7 +29,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 API = "https://graph.facebook.com/v21.0"
-REDES = ("facebook", "instagram")
+REDES = ("facebook", "instagram", "telegram")
 FORMATO = "%Y-%m-%d %H:%M"
 VIGENCIA = timedelta(hours=24)
 ESPERAS, PAUSA = 30, 10  # Instagram procesa el video: hasta 5 minutos
@@ -36,6 +37,15 @@ ESPERAS, PAUSA = 30, 10  # Instagram procesa el video: hasta 5 minutos
 
 class Fallo(Exception):
     pass
+
+
+def fila_cesta(url):
+    """Botón «Añadir a la cesta» (formulario de afiliado de Amazon) para un enlace amazon.es/dp con tag; si no, nada."""
+    m = re.search(r"amazon\.es/(?:[^?]*/)?dp/([A-Z0-9]{10})[^#]*?[?&]tag=([\w-]+)", url)
+    if not m:
+        return []
+    return [[{"text": "➕ Añadir a la cesta", "url": "https://www.amazon.es/gp/aws/cart/add.html?"
+              f"AssociateTag={m[2]}&ASIN.1={m[1]}&Quantity.1=1"}]]
 
 
 def peticion(url, token, datos=None, cabeceras=None, cuerpo=None):
@@ -110,13 +120,51 @@ def preparar_instagram(video, texto, token, llamar, dormir):
     return publicar
 
 
-PREPARAR = {"facebook": preparar_facebook, "instagram": preparar_instagram}
+def preparar_telegram(video, texto, token, llamar, dormir):
+    botones = []
+    if isinstance(texto, dict):  # {"texto": ..., "botones": [[rotulo, url], ...]}
+        botones, texto = texto.get("botones", []), texto["texto"]
+    """Envia el video al canal con sendVideo. El token va en la URL: nunca se imprime la URL."""
+    bot, chat = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
+    if not bot or not chat:
+        raise Fallo("Faltan TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID")
+
+    def publicar():
+        limite = "----recetasvideo"
+        nl = chr(13) + chr(10)
+        partes = b""
+        campos = [("chat_id", chat), ("caption", texto[:1024]), ("supports_streaming", "true"),
+                  ("width", "1080"), ("height", "1920")]
+        if botones:
+            teclado = {"inline_keyboard": [fila for t, u in botones for fila in ([{"text": t, "url": u}], *fila_cesta(u))]}
+            campos.append(("reply_markup", json.dumps(teclado)))
+        for nombre, valor in campos:
+            partes += (f"--{limite}{nl}Content-Disposition: form-data; name={chr(34)}{nombre}{chr(34)}{nl}{nl}{valor}{nl}").encode()
+        partes += (f"--{limite}{nl}Content-Disposition: form-data; name={chr(34)}video{chr(34)}; filename={chr(34)}video.mp4{chr(34)}{nl}"
+                   f"Content-Type: video/mp4{nl}{nl}").encode() + video + f"{nl}--{limite}--{nl}".encode()
+        peticion_tg = urllib.request.Request(f"https://api.telegram.org/bot{bot}/sendVideo", data=partes,
+                                             headers={"Content-Type": "multipart/form-data; boundary=" + limite})
+        try:
+            with urllib.request.urlopen(peticion_tg, timeout=180) as resp:
+                r = json.loads(resp.read().decode())
+        except urllib.error.HTTPError as e:
+            raise Fallo(f"Telegram devolvio {e.code}: {e.read().decode(errors='replace')[:300]}")
+        except (OSError, ValueError) as e:
+            raise Fallo(f"Sin respuesta valida de Telegram: {type(e).__name__}")
+        return str(campo(r, "result")["message_id"])
+
+    return publicar
+
+
+PREPARAR = {"facebook": preparar_facebook, "instagram": preparar_instagram, "telegram": preparar_telegram}
 
 
 def pendiente(cola, estado, ahora):
     """Primera entrada cuya hora toca y a la que le falta alguna red."""
-    for e in sorted(cola, key=lambda e: e["desde"]):
+    for e in sorted(cola, key=lambda e: (not e["id"].startswith("dia-"), bool(estado.get(e["id"])), e["desde"])):
         desde = datetime.strptime(e["desde"], FORMATO)
+        if e["id"].startswith("dia-") and desde.date() != ahora.date():
+            continue
         if desde <= ahora <= desde + VIGENCIA and any(e.get(red) and red not in estado.get(e["id"], {}) for red in REDES):
             return e
     return None
@@ -177,7 +225,7 @@ def seccion(texto, red):
     for linea in texto.splitlines():
         if linea.startswith("## "):
             dentro = linea[3:].strip().lower() == red
-        elif dentro and not linea.startswith(("TITULO:", "ENLACE:")):
+        elif dentro and not linea.startswith(("TITULO:", "ENLACE:", "BOTON:")):
             lineas.append(linea)
     return "\n".join(lineas).strip()
 
@@ -195,6 +243,9 @@ def anadir(video, textos, desde, raiz=AQUI):
     texto = Path(textos).read_text(encoding="utf-8")
     entrada = {"id": id_, "desde": desde, "video": f"reels/{id_}.mp4"}
     entrada.update({red: seccion(texto, red) for red in REDES})
+    botones = [[x.strip() for x in l[len("BOTON:"):].split("|", 1)] for l in texto.splitlines() if l.startswith("BOTON:")]
+    if botones and entrada["telegram"]:
+        entrada["telegram"] = {"texto": entrada["telegram"], "botones": botones}
     if not any(entrada[red] for red in REDES):
         raise Fallo("El archivo de textos no tiene secciones «## Facebook» ni «## Instagram»")
     if seccion(texto, "tiktok"):  # lo publica publicar_tiktok.py (API de Buffer)
@@ -228,7 +279,11 @@ def main(args):
     if not entrada:
         print("No hay ningun Reel que publicar ahora.")
         return
-    video = (AQUI / entrada["video"]).read_bytes()
+    if entrada["video"].startswith("http"):  # los reels del día viven en la rama «medios»
+        with urllib.request.urlopen(entrada["video"], timeout=180) as resp:
+            video = resp.read()
+    else:
+        video = (AQUI / entrada["video"]).read_bytes()
     if args:
         print(f"Tocaria publicar {entrada['id']} ({len(video)} bytes)")
         for red in REDES:
