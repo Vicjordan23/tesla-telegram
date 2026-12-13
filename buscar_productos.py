@@ -258,7 +258,7 @@ def sirve_universal(titulo):
     """Piezas que no dependen de la carroceria: titulo con Tesla y sin ser solo de modelos antiguos."""
     if not re.search(r"tesla", titulo, re.I) or EXCLUIR.search(titulo):
         return False
-    return bool(ACTUAL.search(titulo)) or not ANTIGUO.search(titulo)
+    return not ANTIGUO.search(titulo) or bool(re.search(r"juniper|highland|202[56]", titulo, re.I))
 
 
 def rellenar_huecos(token, productos, precios, imagenes, conocidos, hoy):
@@ -267,14 +267,19 @@ def rellenar_huecos(token, productos, precios, imagenes, conocidos, hoy):
     for nombre, patron, consultas, universal in HUECOS:
         encaja = re.compile(patron, re.I)
         cuantos = sum(1 for p in productos if not p.get("pausado") and p["asin"] in precios and encaja.search(p["titulo"]))
-        for consulta in [f"{coche} {q}" for q in consultas for coche in COCHES]:
+        # Primero solo los de 4 estrellas o mas; si no hay bastantes, sin ese filtro (los nichos tienen pocas opiniones).
+        busquedas = [(f"{coche} {q}", estrellas) for estrellas in (4, 0) for q in consultas for coche in COCHES]
+        vistos = 0
+        for consulta, estrellas in busquedas:
             for pagina in (1, 2):
                 if cuantos >= HUECOS_MAXIMO:
                     break
                 r = pedir(token, API, {"partnerTag": TAG, "marketplace": MARKET, "keywords": consulta, "searchIndex": "All",
-                                       "itemCount": 10, "itemPage": pagina, "minReviewsRating": 4, "sortBy": "Relevance",
+                                       "itemCount": 10, "itemPage": pagina, "sortBy": "Relevance",
+                                       **({"minReviewsRating": estrellas} if estrellas else {}),
                                        "languagesOfPreference": ["es_ES"], "resources": RECURSOS})
                 items = (r.get("searchResult") or {}).get("items") or []
+                vistos += len(items)
                 for it in items:
                     asin, t = it.get("asin", ""), titulo_de(it)
                     corto, precio, foto = titulo_corto(t), precio_de(it), foto_de(it)
@@ -292,7 +297,7 @@ def rellenar_huecos(token, productos, precios, imagenes, conocidos, hoy):
                     imagenes[asin] = foto
                 if len(items) < 10:
                     break
-        print(f"guia {nombre}: {cuantos}")
+        print(f"guia {nombre}: {cuantos} (revisados {vistos})")
     return nuevos
 
 
@@ -329,14 +334,18 @@ def main():
     leer = lambda f: json.loads((AQUI / f).read_text(encoding="utf-8"))
     productos, precios, imagenes = leer("productos.json"), leer("precios.json"), leer("imagenes_ig.json")
     token = obtener_token()
-    completar(token, productos, imagenes)
+    aviso = AQUI / "buscar.txt"
+    # "solo-huecos" en buscar.txt: al lanzarse por ese cambio, va directo a las guias vacias (mucho mas rapido).
+    solo_huecos = os.environ.get("GITHUB_EVENT_NAME") == "push" and aviso.exists() and "solo-huecos" in aviso.read_text(encoding="utf-8")
+    if not solo_huecos:
+        completar(token, productos, imagenes)
     for p in productos:
         p.setdefault("tipo", tipo_de(p["titulo"]))
     conocidos = {p["asin"] for p in productos}
     hoy = datetime.date.today().isoformat()
     cuenta = {t: sum(1 for p in productos if p["tipo"] == t and not p.get("pausado") and p["asin"] in precios) for t in TIPOS}
     nuevos = []
-    for tipo, (_, consultas) in TIPOS.items():
+    for tipo, (_, consultas) in ({} if solo_huecos else TIPOS).items():
         for consulta in [f"{coche} {q}" for q in consultas for coche in COCHES]:
             for pagina in (1, 2, 3):
                 if cuenta[tipo] >= POR_TIPO:
