@@ -1224,8 +1224,9 @@
   },
   "dia-2026-12-13-6-B0GKKMYKVF": {
     "telegram": {
-      "estado": "revisar",
-      "fecha": "2026-12-13 14:01 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-13 14:01 UTC",
+      "id": "1685"
     }
   }
 }
