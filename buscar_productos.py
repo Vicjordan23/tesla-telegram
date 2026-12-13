@@ -71,6 +71,31 @@ TIPOS = {
     "interior": (r"embellecedor|consola|salpicadero|reposabrazos|almohada|coj[ií]n|reposacabezas|colch[oó]n|ambientador|filtro|limpieza|gancho|puerta|ventilaci[oó]n",
                  ["embellecedor interior", "filtro de aire habitaculo", "almohada cuello reposacabezas", "colchon camping"]),
 }
+# Temas de las guias de la web que los tipos de arriba no cubren (13/12/2026): (nombre, lo que tiene que decir el
+# titulo, consultas, universal). La expresion es la misma que usa la guia. "universal" = vale para cualquier version.
+HUECOS_MAXIMO = 8
+HUECOS = [
+    ("dashcam", r"dashcam|dash cam|sentry|sentinel|ssd|microsd|otg|grabador|memoria usb|pendrive",
+     ["ssd dashcam", "memoria usb modo centinela", "dashcam"], True),
+    ("frunk-electrico", r"power frunk|frunk el[eé]ctric|maletero delantero el[eé]ctric", ["frunk electrico", "power frunk"], False),
+    ("cierre-suave", r"cierre suave|cerradura de succi[oó]n", ["cierre suave puertas", "cerradura de succion"], False),
+    ("hud", r"dashboard display|panel de instrumentos|\bHUD\b", ["HUD head up display", "pantalla panel de instrumentos"], False),
+    ("palancas", r"^(?!.*(cubierta|funda|base giratoria|embellecedor|pegatina|pantalla)).*(palanca.{0,60}(cambio|intermitente|marchas|giro)|stalk)",
+     ["palanca intermitentes", "stalk palanca cambio"], False),
+    ("retrovisor", r"(cubierta|carcasa|funda|tapa).{0,40}(retrovisor|espejo)|(cristal|lente).{0,40}(espejo|retrovisor)|(espejo|retrovisor).{0,50}(angular|pantalla|transmi)",
+     ["carcasa retrovisor", "cristal retrovisor gran angular"], False),
+    ("barras-techo", r"\bbaca\b|portaequipaje|barras? (transversal|de techo)|roof rack", ["barras de techo", "portaequipajes baca"], False),
+    ("limpiaparabrisas", r"limpiaparabrisas|escobilla", ["escobillas limpiaparabrisas"], False),
+    ("cubierta-maletero", r"cubierta (retr[aá]ctil|de privacidad|de carga)|(cubierta|cortina).{0,40}(maletero|carga).{0,30}(retr|privacidad)|bandeja trasera",
+     ["cubierta retractil maletero", "bandeja trasera maletero privacidad"], False),
+    ("laminas", r"\bppf\b|pel[ií]cula protectora|pel[ií]cula de protecci[oó]n|l[aá]mina protectora|vinilo|pegatina",
+     ["lamina protectora PPF carroceria", "vinilo decorativo"], False),
+    ("limpieza", r"kit de limpieza|limpiador|cepillo|aspirador", ["kit de limpieza interior", "aspirador coche"], True),
+    ("luces-traseras", r"luz trasera|tail ?light|luces traseras|brake light|luz de freno", ["luz trasera LED", "luz de freno"], False),
+    ("papeleras", r"papelera|bolsas? de basura", ["papelera", "cubo de basura coche"], True),
+    ("marcos-matricula", r"matr[ií]cula", ["marco de matricula", "soporte matricula"], True),
+    ("fibra-carbono", r"fibra de carbono", ["embellecedor fibra de carbono interior"], False),
+]
 COCHES = ["tesla model y juniper", "tesla model 3 highland", "tesla model y 2025", "tesla model 3 2024", "tesla"]
 # En estos tipos la pieza no depende de la carroceria: basta con que el titulo diga Tesla (y no sea de un modelo antiguo).
 UNIVERSALES = {"carga", "soportes-movil", "fundas-llave"}
@@ -229,6 +254,48 @@ def descripcion_de(puntos):
     return f"Según el vendedor: {'; '.join(trozos)}." if puntos else "Accesorio para tu Tesla."
 
 
+def sirve_universal(titulo):
+    """Piezas que no dependen de la carroceria: titulo con Tesla y sin ser solo de modelos antiguos."""
+    if not re.search(r"tesla", titulo, re.I) or EXCLUIR.search(titulo):
+        return False
+    return bool(ACTUAL.search(titulo)) or not ANTIGUO.search(titulo)
+
+
+def rellenar_huecos(token, productos, precios, imagenes, conocidos, hoy):
+    """Hasta HUECOS_MAXIMO productos a la venta por cada tema de guia."""
+    nuevos = []
+    for nombre, patron, consultas, universal in HUECOS:
+        encaja = re.compile(patron, re.I)
+        cuantos = sum(1 for p in productos if not p.get("pausado") and p["asin"] in precios and encaja.search(p["titulo"]))
+        for consulta in [f"{coche} {q}" for q in consultas for coche in COCHES]:
+            for pagina in (1, 2):
+                if cuantos >= HUECOS_MAXIMO:
+                    break
+                r = pedir(token, API, {"partnerTag": TAG, "marketplace": MARKET, "keywords": consulta, "searchIndex": "All",
+                                       "itemCount": 10, "itemPage": pagina, "minReviewsRating": 4, "sortBy": "Relevance",
+                                       "languagesOfPreference": ["es_ES"], "resources": RECURSOS})
+                items = (r.get("searchResult") or {}).get("items") or []
+                for it in items:
+                    asin, t = it.get("asin", ""), titulo_de(it)
+                    corto, precio, foto = titulo_corto(t), precio_de(it), foto_de(it)
+                    sirve = sirve_universal(t) if universal else vale(t)
+                    # La guia mira el titulo corto: tiene que encajar ahi.
+                    if (cuantos >= HUECOS_MAXIMO or not re.fullmatch(r"[A-Z0-9]{10}", asin) or asin in conocidos
+                            or not sirve or not encaja.search(corto) or not precio or not foto):
+                        continue
+                    conocidos.add(asin)
+                    cuantos += 1
+                    puntos = puntos_de(it)
+                    nuevos.append({"asin": asin, "emoji": "🚗", "titulo": corto, "descripcion": descripcion_de(puntos),
+                                   "modelos": modelos_de(t), "pausado": False, "auto": True, "tipo": tipo_de(t), "puntos": puntos, "v": VERSION})
+                    precios[asin] = {"p": precio, "d": 0, "f": hoy}
+                    imagenes[asin] = foto
+                if len(items) < 10:
+                    break
+        print(f"guia {nombre}: {cuantos}")
+    return nuevos
+
+
 def completar(token, productos, imagenes):
     """A los productos que ya habia les pone tipo, puntos, descripcion y foto (getItems de 10 en 10)."""
     faltan = [p for p in productos if not p.get("pausado") and p.get("v") != VERSION]
@@ -297,6 +364,7 @@ def main():
                 if len(items) < 10:
                     break
         print(f"{tipo}: {cuenta[tipo]}")
+    nuevos.extend(rellenar_huecos(token, productos + nuevos, precios, imagenes, conocidos, hoy))
     print(f"\nProductos nuevos: {len(nuevos)} | catalogo: {len(productos) + len(nuevos)}")
     for n in nuevos[:60]:
         print(f"  {n['asin']} {n['tipo']:24} {n['titulo']}")
