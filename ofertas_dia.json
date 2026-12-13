@@ -1,5 +1,5 @@
 {
- "f": "2026-12-12",
+ "f": "2026-12-13",
  "items": [
   {
    "asin": "B0BWL7M1B5",
@@ -24,6 +24,15 @@
    "ahora": 499,
    "antes": 699,
    "pct": 29,
+   "ref": "antes",
+   "flash": false,
+   "fin": ""
+  },
+  {
+   "asin": "B0FL458ZH2",
+   "ahora": 3384,
+   "antes": 4631,
+   "pct": 27,
    "ref": "antes",
    "flash": false,
    "fin": ""
@@ -132,15 +141,6 @@
    "ahora": 1954,
    "antes": 2299,
    "pct": 15,
-   "ref": "antes",
-   "flash": false,
-   "fin": ""
-  },
-  {
-   "asin": "B0F7JXXSZS",
-   "ahora": 7843,
-   "antes": 8999,
-   "pct": 13,
    "ref": "antes",
    "flash": false,
    "fin": ""
