@@ -7880,7 +7880,7 @@
   "titulo": "LANTU HUD - Soporte de teléfono móvil para Tesla Model Y 2025-2026 Juniper y Model 3…",
   "descripcion": "Según el vendedor: hecho a medida para Tesla: el soporte para teléfono LANTU Tesla HUD es perfecto para Tesla Model Y…; sencillo y fácil de usar: se ajusta firmemente en posición horizontal; compatibilidad universal: mantiene su teléfono seguro con detección automática, perfectamente….",
   "modelos": "Model Y Juniper",
-  "pausado": false,
+  "pausado": true,
   "auto": true,
   "tipo": "pantallas-tras-volante",
   "puntos": [
@@ -8278,7 +8278,7 @@
   "titulo": "LOPAMCGH Aspirador Mano para Tesla Cybercab Concept Coupe, Aspirador Coche Sin Cable…",
   "descripcion": "Según el vendedor: modelos Compatibles: aspiradora de Coche para Tesla Cybercab concept Coupe; recargable y Carga Práctica: esta aspiradora de mano para coche cuenta con una batería recargable…; rendimiento de Limpieza Versátil.",
   "modelos": "Model 3 y Model Y",
-  "pausado": false,
+  "pausado": true,
   "auto": true,
   "tipo": "carga",
   "puntos": [
@@ -8431,7 +8431,7 @@
   "titulo": "OEM 1694552-00-C - Placa de matrícula delantera para Tesla Model 3",
   "descripcion": "Según el vendedor: construcción ABS: hecho de plástico ABS negro que es resistente al desgaste y no se deforma….",
   "modelos": "Model 3 2024-2026",
-  "pausado": false,
+  "pausado": true,
   "auto": true,
   "tipo": "exterior",
   "puntos": [
