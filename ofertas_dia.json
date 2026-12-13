@@ -155,6 +155,15 @@
    "fin": ""
   },
   {
+   "asin": "B0H833HBGP",
+   "ahora": 2699,
+   "antes": 2999,
+   "pct": 10,
+   "ref": "antes",
+   "flash": false,
+   "fin": ""
+  },
+  {
    "asin": "B0GKJZGGWZ",
    "ahora": 2719,
    "antes": 3499,
@@ -204,15 +213,6 @@
    "ahora": 1999,
    "antes": 2499,
    "pct": 20,
-   "ref": "pvpr",
-   "flash": false,
-   "fin": ""
-  },
-  {
-   "asin": "B0GYV8X592",
-   "ahora": 4249,
-   "antes": 4999,
-   "pct": 15,
    "ref": "pvpr",
    "flash": false,
    "fin": ""
