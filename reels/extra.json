@@ -15,6 +15,9 @@
   },
   {
     "nombre": "organizador-consola-y-standard",
-    "desde": "2026-12-14 21:00"
+    "desde": "2026-12-14 21:00",
+    "hecho": "2026-12-14",
+    "voz": "gemini",
+    "precio": "36,99 €"
   }
 ]
