@@ -1240,6 +1240,10 @@
       "fecha": "2026-12-14 19:02 UTC",
       "id": "3587454634773173",
       "comentario": "error: Meta devolvio 403: {\"error\":{\"message\":\"(#200) Permissions error\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"Aai4hnG-SP4daa1qZfEkjyJ\"}}"
+    },
+    "instagram": {
+      "estado": "revisar",
+      "fecha": "2026-12-14 19:05 UTC"
     }
   },
   "dia-2026-12-14-2-B0GY6GB73J": {
