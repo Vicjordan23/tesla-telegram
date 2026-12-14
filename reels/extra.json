@@ -1,5 +1,23 @@
 [
-  {"nombre": "protector-16-cyberbeans-juniper", "desde": "2026-12-14 17:00"},
-  {"nombre": "organizador-frunk-spigen-juniper", "desde": "2026-12-14 19:00"},
-  {"nombre": "organizador-consola-y-standard", "desde": "2026-12-14 21:00"}
+  {
+    "nombre": "protector-16-cyberbeans-juniper",
+    "desde": "2026-12-14 17:00",
+    "hecho": "2026-12-14",
+    "voz": "gemini",
+    "precio": "29,99 €"
+  },
+  {
+    "nombre": "organizador-frunk-spigen-juniper",
+    "desde": "2026-12-14 19:00",
+    "hecho": "2026-12-14",
+    "voz": "gemini",
+    "precio": "27,19 €"
+  },
+  {
+    "nombre": "organizador-consola-y-standard",
+    "desde": "2026-12-14 21:00",
+    "hecho": "2026-12-14",
+    "voz": "edge",
+    "precio": "36,99 €"
+  }
 ]
