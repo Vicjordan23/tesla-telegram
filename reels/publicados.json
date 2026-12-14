@@ -1279,8 +1279,9 @@
   },
   "real-organizador-frunk-spigen-juniper": {
     "telegram": {
-      "estado": "revisar",
-      "fecha": "2026-12-14 18:31 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-14 18:31 UTC",
+      "id": "1752"
     }
   }
 }
