@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reels diarios de chollos: los 6 mayores descuentos del día, de 10:00 a 15:00, uno por hora.
+"""Reels diarios de chollos: los 6 mayores descuentos del día, a las 13, 14, 15, 19, 20 y 21 h.
 
 12/12/2026 (Vic): vuelven al formato de los vídeos «reales», el que trae visitas (logo arriba, rótulo, fotos del
 producto, subtítulos de 2 palabras, precio y cierre). Se montan con el mismo motor (fabrica/reales/montar.py) y cada
@@ -30,6 +30,8 @@ RAW = "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/"
 OFICIALES = "https://raw.githubusercontent.com/Vicjordan23/teslachollos/main/apps/web/src/datos/oficiales.json"
 CUANTOS = 6
 PRIMERA_HORA = 10
+# 14/12/2026: las mejores horas (consejo que Vic aprobó el 06/12: pocos de mañana, más a 13-15 h y 19-22 h)
+HORAS = (13, 14, 15, 19, 20, 21)
 MODELOS_TEXTO = ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest")
 
 SITIOS = {
@@ -367,7 +369,7 @@ def toca(sitio):
     """True si son las 9:20 o más, hoy aún no se han generado y los precios de hoy ya están."""
     ahora = ahora_madrid()
     hoy = ahora.strftime("%Y-%m-%d")
-    if hoy < "2026-12-13" or (ahora.hour, ahora.minute) < (9, 20) or ahora.hour >= PRIMERA_HORA + CUANTOS:
+    if hoy < "2026-12-13" or (ahora.hour, ahora.minute) < (9, 20) or ahora.hour >= HORAS[-1]:
         return False
     if any(e["id"].startswith(f"dia-{hoy}") for e in leer_cola()):
         return False
@@ -406,6 +408,7 @@ def main():
             ruta.parent.mkdir(exist_ok=True)
             ruta.write_text(clave, encoding="utf-8")
     cupo = 1 if a.prueba else CUANTOS
+    cupo = min(cupo, len([h for h in HORAS if h > ahora.hour]) + 23 - HORAS[-1])  # nunca después de las 23 h
     nuevas = []
     for o in lista[:CUANTOS + 4]:  # de reserva, por si algún producto falla
         if len(nuevas) == cupo:
@@ -419,7 +422,8 @@ def main():
             print(f"ERROR con {o['asin']}: {type(e).__name__}: {e}")
             continue
         url = f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', '')}/medios/{video.name}"
-        hora = max(PRIMERA_HORA, ahora.hour + 1 if ahora.hour >= PRIMERA_HORA else PRIMERA_HORA) + i
+        libres = [h for h in HORAS if h > ahora.hour]
+        hora = libres[i] if i < len(libres) else (libres[-1] if libres else ahora.hour) + 1 + i - len(libres)
         nuevas.append(dict({"id": id_, "desde": f"{hoy} {hora:02d}:00", "video": url}, **red))
         if a.medios:
             subir_youtube(cfg, o, hoy, video, nuevas[-1]["desde"], red)
