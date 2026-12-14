@@ -1269,7 +1269,8 @@
     "facebook": {
       "estado": "publicado",
       "fecha": "2026-12-14 19:09 UTC",
-      "id": "1126668747087194"
+      "id": "1126668747087194",
+      "comentario": "error: Meta devolvio 403: {\"error\":{\"message\":\"(#200) Permissions error\",\"type\":\"OAuthException\",\"code\":200,\"fbtrace_id\":\"Avk0T0QR8zJpPq-6Az4Ify2\"}}"
     }
   },
   "dia-2026-12-14-4-B0GKJZGGWZ": {
