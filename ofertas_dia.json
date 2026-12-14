@@ -1,5 +1,5 @@
 {
- "f": "2026-12-13",
+ "f": "2026-12-14",
  "items": [
   {
    "asin": "B0BWL7M1B5",
@@ -24,15 +24,6 @@
    "ahora": 499,
    "antes": 699,
    "pct": 29,
-   "ref": "antes",
-   "flash": false,
-   "fin": ""
-  },
-  {
-   "asin": "B0FL458ZH2",
-   "ahora": 3384,
-   "antes": 4631,
-   "pct": 27,
    "ref": "antes",
    "flash": false,
    "fin": ""
@@ -155,15 +146,6 @@
    "fin": ""
   },
   {
-   "asin": "B0H833HBGP",
-   "ahora": 2699,
-   "antes": 2999,
-   "pct": 10,
-   "ref": "antes",
-   "flash": false,
-   "fin": ""
-  },
-  {
    "asin": "B0GKJZGGWZ",
    "ahora": 2719,
    "antes": 3499,
@@ -213,6 +195,24 @@
    "ahora": 1999,
    "antes": 2499,
    "pct": 20,
+   "ref": "pvpr",
+   "flash": false,
+   "fin": ""
+  },
+  {
+   "asin": "B0FDWXKT1B",
+   "ahora": 2499,
+   "antes": 2999,
+   "pct": 17,
+   "ref": "pvpr",
+   "flash": false,
+   "fin": ""
+  },
+  {
+   "asin": "B0GYV8X592",
+   "ahora": 4249,
+   "antes": 4999,
+   "pct": 15,
    "ref": "pvpr",
    "flash": false,
    "fin": ""
