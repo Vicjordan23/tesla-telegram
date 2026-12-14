@@ -1272,8 +1272,9 @@
   },
   "real-protector-16-cyberbeans-juniper": {
     "telegram": {
-      "estado": "revisar",
-      "fecha": "2026-12-14 18:27 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-14 18:27 UTC",
+      "id": "1749"
     }
   }
 }
