@@ -1,0 +1,285 @@
+{
+ "titulo": "Tu frunk del Model Y Juniper, por fin ordenado: separadores Spigen | 27,19 €",
+ "fecha": "2026-12-14",
+ "estilo": "viral",
+ "producto": {
+  "asin": "B0FVJW98P7",
+  "nombre": "organizador de frunk Spigen (pack de 2)",
+  "corto": "organizador de frunk Spigen (pack de 2)",
+  "precio": "27,19 €",
+  "fecha_precio": "14/12/2026",
+  "ficha_web": "https://chollesla.es/chollo/organizador-de-frunk-con-divisores-spigen-pack-de-2",
+  "campana": "real-organizador-frunk-spigen-juniper",
+  "etiqueta_extra": "#Juniper",
+  "frase": "Separadores de Spigen para el frunk del Model Y Juniper Premium y Performance"
+ },
+ "resumen": "Separadores de Spigen para el frunk del Model Y Juniper Premium y Performance",
+ "datos": [
+  {
+   "dato": "Precio 27,19 € en Amazon.es",
+   "fuentes": [
+    "precios.json de tesla-telegram (2026-12-13)"
+   ]
+  },
+  {
+   "dato": "Pack de 2 divisores, 2 o 3 compartimentos, montaje sin herramientas, tiras de silicona antivibración; no Model Y Standard",
+   "fuentes": [
+    "Ficha de Amazon.es B0FVJW98P7: título, viñetas e imágenes del vendedor (14/12/2026)"
+   ]
+  }
+ ],
+ "fotos_origen": "Fotos de la ficha de Amazon.es B0FVJW98P7. Uso autorizado por Vic el 05/12/2026.",
+ "voces": {
+  "narra": {
+   "gemini": "Orus",
+   "ritmo": 1.0,
+   "edge": "es-ES-AlvaroNeural",
+   "rate": "+12%",
+   "estilo": "Creador joven de vídeos de coches eléctricos hablando a cámara a un amigo: con energía y curiosidad, al principio suena sorprendido; vocaliza bien cifras, precios y direcciones web. Nada de teletienda."
+  }
+ },
+ "musica": [
+  {
+   "estilo": "intriga"
+  },
+  {
+   "linea": "precio",
+   "desde": "Hoy",
+   "estilo": "epica"
+  }
+ ],
+ "cola": 0.6,
+ "lineas": [
+  {
+   "id": "gancho",
+   "voz": "narra",
+   "texto": "¿Tu frunk es un caos de bolsas rodando?",
+   "planos": [
+    {
+     "foto": "a05",
+     "caja": [
+      0,
+      150,
+      1200,
+      1500
+     ],
+     "mov": "acerca",
+     "rotulo": {
+      "txt": "¿FRUNK CAÓTICO?",
+      "estilo": "beneficio",
+      "fijo": true
+     }
+    },
+    {
+     "foto": "a01",
+     "caja": [
+      0,
+      0,
+      1204,
+      740
+     ],
+     "mov": "acerca",
+     "desde": "bolsas",
+     "efecto": "destello",
+     "sonido": "golpe",
+     "aspecto": 1.5
+    }
+   ],
+   "pausa": 0.15
+  },
+  {
+   "id": "que",
+   "voz": "narra",
+   "texto": "Son dos separadores de Spigen, a medida del frunk del Juniper.",
+   "planos": [
+    {
+     "foto": "a01",
+     "caja": [
+      0,
+      740,
+      1204,
+      1175
+     ],
+     "mov": "izq",
+     "aspecto": 1.5,
+     "rotulo": {
+      "txt": "PACK DE 2",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "huecos",
+   "voz": "narra",
+   "texto": "Con ellos haces dos o tres compartimentos, como tú quieras.",
+   "planos": [
+    {
+     "foto": "a04",
+     "caja": [
+      30,
+      940,
+      1170,
+      1460
+     ],
+     "mov": "der",
+     "aspecto": 1.5,
+     "rotulo": {
+      "txt": "2 O 3 HUECOS",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "poner",
+   "voz": "narra",
+   "texto": "Se colocan empujándolos en la ranura, sin herramientas.",
+   "planos": [
+    {
+     "foto": "a09",
+     "caja": [
+      0,
+      200,
+      1200,
+      1500
+     ],
+     "mov": "acerca",
+     "circulo": [
+      1080,
+      600,
+      130
+     ],
+     "circulo_desde": 0.4,
+     "rotulo": {
+      "txt": "SIN HERRAMIENTAS",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ruido",
+   "voz": "narra",
+   "texto": "Y traen tiras de silicona para que no vibren ni hagan ruido.",
+   "planos": [
+    {
+     "foto": "a06",
+     "caja": [
+      0,
+      200,
+      1200,
+      1500
+     ],
+     "mov": "sube",
+     "circulo": [
+      150,
+      1270,
+      160
+     ],
+     "circulo_desde": 0.5,
+     "rotulo": {
+      "txt": "SIN RUIDOS",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "limpiar",
+   "voz": "narra",
+   "texto": "Se limpian con un paño, en un momento.",
+   "planos": [
+    {
+     "foto": "a08",
+     "caja": [
+      0,
+      250,
+      1200,
+      1500
+     ],
+     "mov": "acerca",
+     "rotulo": {
+      "txt": "FÁCIL DE LIMPIAR",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ojo",
+   "voz": "narra",
+   "texto": "Ojo: solo valen para el Model Y Juniper Premium y Performance, no para el Standard.",
+   "planos": [
+    {
+     "foto": "a03",
+     "caja": [
+      0,
+      0,
+      1200,
+      1500
+     ],
+     "mov": "aleja",
+     "circulo": [
+      860,
+      1330,
+      220
+     ],
+     "circulo_desde": 0.7,
+     "rotulo": {
+      "txt": "NO Y STANDARD",
+      "estilo": "etiqueta",
+      "y": 0.2,
+      "color": "#E31937"
+     }
+    }
+   ]
+  },
+  {
+   "id": "precio",
+   "voz": "narra",
+   "texto": "Hoy cuesta {27,19 €|veintisiete euros con diecinueve}… en Amazon.",
+   "planos": [
+    {
+     "foto": "a05",
+     "caja": [
+      0,
+      150,
+      1200,
+      1500
+     ],
+     "mov": "aleja",
+     "sonido": "caja_registradora",
+     "rotulo": {
+      "txt": "27,19 €",
+      "estilo": "precio",
+      "y": 0.22
+     }
+    }
+   ]
+  },
+  {
+   "id": "cierre",
+   "voz": "narra",
+   "texto": "Tienes el enlace en {chollesla.es|chollesla punto es}. Y más chollos en nuestro canal de Telegram.",
+   "planos": [
+    {
+     "foto": "a05",
+     "caja": [
+      0,
+      150,
+      1200,
+      1500
+     ],
+     "mov": "aleja",
+     "modo": "cierre"
+    }
+   ]
+  }
+ ]
+}

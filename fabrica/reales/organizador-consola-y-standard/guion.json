@@ -1,0 +1,284 @@
+{
+ "titulo": "La bandeja que le falta a la consola del Model Y Standard | 36,99 €",
+ "fecha": "2026-12-14",
+ "estilo": "viral",
+ "producto": {
+  "asin": "B0H713QQZN",
+  "nombre": "organizador de consola para Model Y Standard",
+  "corto": "organizador de consola para Model Y Standard",
+  "precio": "36,99 €",
+  "fecha_precio": "14/12/2026",
+  "ficha_web": "https://chollesla.es/chollo/lenwisyf-organizador-de-consola-central-para-tesla-model-y-juniper-sta",
+  "campana": "real-organizador-consola-y-standard",
+  "etiqueta_extra": "#ModelYStandard",
+  "frase": "Organizador de doble nivel para la consola central del Model Y Standard 2025-2026"
+ },
+ "resumen": "Organizador de doble nivel para la consola central del Model Y Standard 2025-2026",
+ "datos": [
+  {
+   "dato": "Precio 36,99 € en Amazon.es",
+   "fuentes": [
+    "precios.json de tesla-telegram (2026-12-13)"
+   ]
+  },
+  {
+   "dato": "TPE, doble nivel con tapa abatible, sin herramientas ni pegamento; solo Model Y Standard 2025-2026",
+   "fuentes": [
+    "Ficha de Amazon.es B0H713QQZN: título, viñetas e imágenes del vendedor (14/12/2026)"
+   ]
+  }
+ ],
+ "fotos_origen": "Fotos de la ficha de Amazon.es B0H713QQZN. Uso autorizado por Vic el 05/12/2026.",
+ "voces": {
+  "narra": {
+   "gemini": "Iapetus",
+   "ritmo": 1.0,
+   "edge": "es-ES-AlvaroNeural",
+   "rate": "+12%",
+   "estilo": "Creador joven de vídeos de coches eléctricos hablando a cámara a un amigo: con energía y curiosidad, al principio suena sorprendido; vocaliza bien cifras, precios y direcciones web. Nada de teletienda."
+  }
+ },
+ "musica": [
+  {
+   "estilo": "alegre"
+  },
+  {
+   "linea": "precio",
+   "desde": "Hoy",
+   "estilo": "epica"
+  }
+ ],
+ "cola": 0.6,
+ "lineas": [
+  {
+   "id": "gancho",
+   "voz": "narra",
+   "texto": "¿Tienes el Model Y Standard? A tu consola le falta esto.",
+   "planos": [
+    {
+     "foto": "a01",
+     "caja": [
+      0,
+      0,
+      1500,
+      720
+     ],
+     "mov": "acerca",
+     "aspecto": 1.5,
+     "rotulo": {
+      "txt": "¿Y STANDARD?",
+      "estilo": "beneficio",
+      "fijo": true
+     }
+    },
+    {
+     "foto": "a01",
+     "caja": [
+      0,
+      720,
+      1500,
+      1500
+     ],
+     "mov": "acerca",
+     "desde": "falta",
+     "efecto": "destello",
+     "sonido": "golpe",
+     "aspecto": 1.5
+    }
+   ],
+   "pausa": 0.15
+  },
+  {
+   "id": "que",
+   "voz": "narra",
+   "texto": "Este organizador encaja en el hueco de la consola.",
+   "planos": [
+    {
+     "foto": "a03",
+     "caja": [
+      0,
+      260,
+      1500,
+      1260
+     ],
+     "mov": "izq",
+     "aspecto": 1.5,
+     "rotulo": {
+      "txt": "A MEDIDA",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "arriba",
+   "voz": "narra",
+   "texto": "Tiene dos niveles: arriba, llaves, monedas y gafas.",
+   "planos": [
+    {
+     "foto": "a04",
+     "caja": [
+      0,
+      0,
+      1500,
+      820
+     ],
+     "mov": "der",
+     "aspecto": 1.5,
+     "circulo": [
+      680,
+      330,
+      200
+     ],
+     "circulo_desde": 0.5,
+     "rotulo": {
+      "txt": "DOBLE NIVEL",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "abajo",
+   "voz": "narra",
+   "texto": "Y abajo, pañuelos o una batería.",
+   "planos": [
+    {
+     "foto": "a04",
+     "caja": [
+      0,
+      800,
+      1500,
+      1260
+     ],
+     "mov": "acerca",
+     "aspecto": 1.5,
+     "rotulo": {
+      "txt": "MÁS ESPACIO",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tpe",
+   "voz": "narra",
+   "texto": "Es de TPE y, según el vendedor, no se deforma con el calor.",
+   "planos": [
+    {
+     "foto": "a02",
+     "caja": [
+      0,
+      0,
+      1500,
+      1300
+     ],
+     "mov": "sube",
+     "circulo": [
+      1250,
+      270,
+      170
+     ],
+     "circulo_desde": 0.6,
+     "rotulo": {
+      "txt": "TPE RESISTENTE",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "poner",
+   "voz": "narra",
+   "texto": "Sin herramientas ni pegamento: lo colocas y listo.",
+   "planos": [
+    {
+     "foto": "a03",
+     "caja": [
+      0,
+      260,
+      1500,
+      1260
+     ],
+     "mov": "acerca",
+     "aspecto": 1.5,
+     "rotulo": {
+      "txt": "SIN HERRAMIENTAS",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ojo",
+   "voz": "narra",
+   "texto": "Ojo: solo vale para el Model Y Standard de 2025 y 2026.",
+   "planos": [
+    {
+     "foto": "a05",
+     "caja": [
+      25,
+      500,
+      825,
+      1250
+     ],
+     "mov": "aleja",
+     "rotulo": {
+      "txt": "SOLO Y STANDARD",
+      "estilo": "etiqueta",
+      "y": 0.2,
+      "color": "#E31937"
+     }
+    }
+   ]
+  },
+  {
+   "id": "precio",
+   "voz": "narra",
+   "texto": "Hoy cuesta {36,99 €|treinta y seis euros con noventa y nueve}… en Amazon.",
+   "planos": [
+    {
+     "foto": "a01",
+     "caja": [
+      0,
+      720,
+      1500,
+      1500
+     ],
+     "mov": "aleja",
+     "aspecto": 1.5,
+     "sonido": "caja_registradora",
+     "rotulo": {
+      "txt": "36,99 €",
+      "estilo": "precio",
+      "y": 0.22
+     }
+    }
+   ]
+  },
+  {
+   "id": "cierre",
+   "voz": "narra",
+   "texto": "Tienes el enlace en {chollesla.es|chollesla punto es}. Y más chollos en nuestro canal de Telegram.",
+   "planos": [
+    {
+     "foto": "a01",
+     "caja": [
+      0,
+      0,
+      1500,
+      720
+     ],
+     "mov": "aleja",
+     "aspecto": 1.5,
+     "modo": "cierre"
+    }
+   ]
+  }
+ ]
+}

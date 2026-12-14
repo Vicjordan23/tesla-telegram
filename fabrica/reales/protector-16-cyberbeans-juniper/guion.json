@@ -1,0 +1,285 @@
+{
+ "titulo": "Protector de cristal 9H para la pantalla de 16\" del Model Y Juniper | 29,99 €",
+ "fecha": "2026-12-14",
+ "estilo": "viral",
+ "producto": {
+  "asin": "B0HGB3T4WT",
+  "nombre": "protector de pantalla 16\" Cyberbeans",
+  "corto": "protector de pantalla 16\" Cyberbeans",
+  "precio": "29,99 €",
+  "fecha_precio": "14/12/2026",
+  "ficha_web": "https://chollesla.es/chollo/cyberbeans-protector-de-pantalla-de-16-para-tesla-model-y-juniper-2026",
+  "campana": "real-protector-16-cyberbeans-juniper",
+  "etiqueta_extra": "#Juniper",
+  "frase": "Protector de cristal templado 9H para la pantalla de 16 pulgadas del Model Y Juniper"
+ },
+ "resumen": "Protector de cristal templado 9H para la pantalla de 16 pulgadas del Model Y Juniper",
+ "datos": [
+  {
+   "dato": "Precio 29,99 € en Amazon.es",
+   "fuentes": [
+    "precios.json de tesla-telegram (2026-12-13)"
+   ]
+  },
+  {
+   "dato": "Cristal templado 9H, 99 % de transmisión de luz, antihuellas, con herramienta de instalación; Juniper 2026 y 2025 solo Performance",
+   "fuentes": [
+    "Ficha de Amazon.es B0HGB3T4WT: título, viñetas e imágenes del vendedor (14/12/2026)"
+   ]
+  }
+ ],
+ "fotos_origen": "Fotos de la ficha de Amazon.es B0HGB3T4WT. Uso autorizado por Vic el 05/12/2026.",
+ "voces": {
+  "narra": {
+   "gemini": "Charon",
+   "ritmo": 1.0,
+   "edge": "es-ES-AlvaroNeural",
+   "rate": "+12%",
+   "estilo": "Creador joven de vídeos de coches eléctricos hablando a cámara a un amigo: con energía y curiosidad, al principio suena sorprendido; vocaliza bien cifras, precios y direcciones web. Nada de teletienda."
+  }
+ },
+ "musica": [
+  {
+   "estilo": "aventura"
+  },
+  {
+   "linea": "precio",
+   "desde": "Hoy",
+   "estilo": "epica"
+  }
+ ],
+ "cola": 0.6,
+ "lineas": [
+  {
+   "id": "gancho",
+   "voz": "narra",
+   "texto": "¿La pantalla de tu Juniper ya tiene arañazos?",
+   "planos": [
+    {
+     "foto": "a03",
+     "caja": [
+      0,
+      0,
+      1500,
+      1060
+     ],
+     "mov": "acerca",
+     "rotulo": {
+      "txt": "¿ARAÑAZOS?",
+      "estilo": "beneficio",
+      "fijo": true
+     }
+    },
+    {
+     "foto": "a08",
+     "caja": [
+      0,
+      0,
+      1500,
+      1500
+     ],
+     "mov": "acerca",
+     "desde": "Juniper",
+     "efecto": "destello",
+     "sonido": "golpe"
+    }
+   ],
+   "pausa": 0.15
+  },
+  {
+   "id": "que",
+   "voz": "narra",
+   "texto": "Este protector de Cyberbeans es de cristal templado 9H.",
+   "planos": [
+    {
+     "foto": "a09",
+     "caja": [
+      0,
+      0,
+      1242,
+      1500
+     ],
+     "mov": "izq",
+     "rotulo": {
+      "txt": "CRISTAL 9H",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "luz",
+   "voz": "narra",
+   "texto": "Deja pasar el 99 % de la luz, según el vendedor: se ve igual de nítida.",
+   "planos": [
+    {
+     "foto": "a03",
+     "caja": [
+      0,
+      1060,
+      1500,
+      1500
+     ],
+     "mov": "der",
+     "aspecto": 1.5,
+     "circulo": [
+      690,
+      1240,
+      160
+     ],
+     "circulo_desde": 0.5,
+     "rotulo": {
+      "txt": "99 % TRANSPARENTE",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "tacto",
+   "voz": "narra",
+   "texto": "Y responde al dedo igual que antes.",
+   "planos": [
+    {
+     "foto": "a04",
+     "caja": [
+      0,
+      0,
+      1500,
+      640
+     ],
+     "mov": "acerca",
+     "aspecto": 1.5,
+     "circulo": [
+      600,
+      260,
+      200
+     ],
+     "circulo_desde": 0.4,
+     "rotulo": {
+      "txt": "TACTO ORIGINAL",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "huellas",
+   "voz": "narra",
+   "texto": "Lleva una capa antihuellas, para que no se llene de marcas.",
+   "planos": [
+    {
+     "foto": "a06",
+     "caja": [
+      0,
+      0,
+      1500,
+      1500
+     ],
+     "mov": "sube",
+     "circulo": [
+      260,
+      400,
+      220
+     ],
+     "circulo_desde": 0.6,
+     "rotulo": {
+      "txt": "ANTIHUELLAS",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "poner",
+   "voz": "narra",
+   "texto": "Y se pone con un marco guía: un tirón, y sin burbujas.",
+   "planos": [
+    {
+     "foto": "a07",
+     "caja": [
+      0,
+      0,
+      1500,
+      1500
+     ],
+     "mov": "acerca",
+     "rotulo": {
+      "txt": "SIN BURBUJAS",
+      "estilo": "beneficio",
+      "y": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ojo",
+   "voz": "narra",
+   "texto": "Ojo: vale para el Juniper 2026, y del 2025 solo el Performance.",
+   "planos": [
+    {
+     "foto": "a02",
+     "caja": [
+      0,
+      0,
+      1500,
+      820
+     ],
+     "mov": "aleja",
+     "aspecto": 1.4,
+     "rotulo": {
+      "txt": "MIRA TU VERSIÓN",
+      "estilo": "etiqueta",
+      "y": 0.2,
+      "color": "#E31937"
+     }
+    }
+   ]
+  },
+  {
+   "id": "precio",
+   "voz": "narra",
+   "texto": "Hoy cuesta {29,99 €|veintinueve euros con noventa y nueve}… en Amazon.",
+   "planos": [
+    {
+     "foto": "a05",
+     "caja": [
+      0,
+      0,
+      1500,
+      1500
+     ],
+     "mov": "aleja",
+     "sonido": "caja_registradora",
+     "rotulo": {
+      "txt": "29,99 €",
+      "estilo": "precio",
+      "y": 0.22
+     }
+    }
+   ]
+  },
+  {
+   "id": "cierre",
+   "voz": "narra",
+   "texto": "Tienes el enlace en {chollesla.es|chollesla punto es}. Y más chollos en nuestro canal de Telegram.",
+   "planos": [
+    {
+     "foto": "a03",
+     "caja": [
+      0,
+      0,
+      1500,
+      1060
+     ],
+     "mov": "aleja",
+     "modo": "cierre"
+    }
+   ]
+  }
+ ]
+}

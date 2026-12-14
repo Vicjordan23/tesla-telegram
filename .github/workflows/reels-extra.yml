@@ -1,0 +1,49 @@
+name: Reels extra (guion a mano)
+
+# 14/12/2026: monta con voz de Gemini los vídeos pedidos en reels/extra.json y los mete en la cola
+# (publicar.yml los publica a su hora en Facebook, Instagram, TikTok y Telegram; YouTube se programa aquí).
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: [reels/extra.json, .github/workflows/reels-extra.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reels-extra
+  cancel-in-progress: false
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Montar y poner en la cola
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CLIENTE: ${{ secrets.YOUTUBE_CLIENTE }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-montserrat
+          pip install --quiet pillow numpy edge-tts imageio-ffmpeg
+          if [ -n "$YOUTUBE_TOKEN" ]; then
+            mkdir -p ~/.chollesla
+            printf '%s' "$YOUTUBE_CLIENTE" > ~/.chollesla/youtube_cliente.json
+            printf '%s' "$YOUTUBE_TOKEN" > ~/.chollesla/youtube_token.json
+          fi
+          set +e
+          python3 reels_extra.py
+          FALLO=$?
+          set -e
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add reels/cola.json reels/extra.json reels/real-*.mp4 fabrica/reales/*/guion.json
+          git commit -qm "Reels extra en la cola" || true
+          git pull --rebase -q
+          git push -q
+          exit $FALLO
