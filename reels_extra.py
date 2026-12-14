@@ -87,6 +87,21 @@ def youtube(video, g, texto, desde):
     return m.group(1) if m else None
 
 
+def pendiente_yt(pedido, ahora):
+    """Ya en la cola pero sin YouTube (p. ej. faltaba el token): lo sube ahora si su hora aún no ha pasado."""
+    nombre, desde = pedido["nombre"], pedido["desde"]
+    video = AQUI / "reels" / f"real-{nombre}.mp4"
+    if pedido.get("youtube") or not video.exists() or datetime.strptime(desde, "%Y-%m-%d %H:%M") <= ahora:
+        return
+    sys.path.insert(0, str(FABRICA / "reales"))
+    import montar
+    g = json.loads((FABRICA / "reales" / nombre / "guion.json").read_text(encoding="utf-8"))
+    yt = youtube(video, g, montar.textos(g, f"real-{nombre}"), desde)
+    if yt:
+        pedido["youtube"] = yt
+        print(f"::notice::{nombre}: YouTube {yt}, a las {desde}")
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -102,6 +117,7 @@ def main():
     fallos = 0
     for pedido in pedidos:
         if pedido.get("hecho"):
+            pendiente_yt(pedido, ahora_madrid())
             continue
         nombre, desde = pedido["nombre"], pedido["desde"]
         id_ = f"real-{nombre}"
