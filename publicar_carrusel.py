@@ -10,7 +10,7 @@ import subprocess
 from publicar_reels import AQUI, Fallo, ahora_madrid, escribir, leer
 from publicar_tiktok import MUTACION, pedir
 
-CANALES = {"instagram": "6b0ed1f18541f09ecb094df9", "facebook": "6b0ed1138541f09ecb09470b",
+CANALES = {"instagram": "6b203c8db77058c040c182e0", "facebook": "6b0ed1138541f09ecb09470b",
            "tiktok": "6b0ed0588541f09ecb094131"}
 # Stories (sin enlace pulsable: la publicacion automatica no lo admite). Margen mayor para recuperar las atrasadas.
 HISTORIAS = {"instagram_story": "instagram", "facebook_story": "facebook"}
