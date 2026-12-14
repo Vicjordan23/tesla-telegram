@@ -182,22 +182,22 @@ def comentar(video_id, texto, token, llamar, dormir):
 PREPARAR = {"facebook": preparar_facebook, "instagram": preparar_instagram, "telegram": preparar_telegram}
 
 
-def pendiente(cola, estado, ahora):
+def pendiente(cola, estado, ahora, redes=REDES):
     """Primera entrada cuya hora toca y a la que le falta alguna red."""
     for e in sorted(cola, key=lambda e: (not e["id"].startswith("dia-"), bool(estado.get(e["id"])), e["desde"])):
         desde = datetime.strptime(e["desde"], FORMATO)
         if e["id"].startswith("dia-") and desde.date() != ahora.date():
             continue
-        if desde <= ahora <= desde + VIGENCIA and any(e.get(red) and red not in estado.get(e["id"], {}) for red in REDES):
+        if desde <= ahora <= desde + VIGENCIA and any(e.get(red) and red not in estado.get(e["id"], {}) for red in redes):
             return e
     return None
 
 
-def procesar(entrada, video, token, estado, guardar, llamar=peticion, dormir=time.sleep, tokens=None):
-    """Publica en cada red que falte. Devuelve False si alguna fallo."""
+def procesar(entrada, video, token, estado, guardar, llamar=peticion, dormir=time.sleep, tokens=None, redes=REDES, fallidas=None):
+    """Publica en cada red que falte. Devuelve False si alguna fallo (y la apunta en «fallidas»)."""
     bien = True
     hecho = estado.setdefault(entrada["id"], {})
-    for red in REDES:
+    for red in redes:
         if not entrada.get(red) or red in hecho:
             continue
         try:
@@ -217,6 +217,8 @@ def procesar(entrada, video, token, estado, guardar, llamar=peticion, dormir=tim
                 guardar(estado)
         except (Fallo, OSError, subprocess.SubprocessError) as e:
             bien = False
+            if fallidas is not None:
+                fallidas.add(red)
             print(f"{red}: ERROR con {entrada['id']}: {e}")
     return bien
 
@@ -290,6 +292,13 @@ def ahora_madrid():
         return datetime.now()
 
 
+def bajar_video(entrada):
+    if entrada["video"].startswith("http"):  # los reels del día viven en la rama «medios»
+        with urllib.request.urlopen(entrada["video"], timeout=180) as resp:
+            return resp.read()
+    return (AQUI / entrada["video"]).read_bytes()
+
+
 def main(args):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -301,9 +310,28 @@ def main(args):
     if args not in ([], ["--prueba"]):
         sys.exit(f"Opcion desconocida: {' '.join(args)}")  # una errata en --prueba no debe publicar
     estado = leer(AQUI / "reels" / "publicados.json", {})
-    entrada = pendiente(leer(AQUI / "reels" / "cola.json", []), estado, ahora_madrid())
+    cola = leer(AQUI / "reels" / "cola.json", [])
+    entrada = pendiente(cola, estado, ahora_madrid())
     if not entrada:
         print("No hay ningun Reel que publicar ahora.")
+        return
+    if not args:  # 14/12: si una red falla (p. ej. token de Meta caducado), las demás siguen con su cola
+        token = os.environ.get("FB_PAGE_TOKEN", "")
+        if not token:
+            sys.exit("Falta FB_PAGE_TOKEN")
+        redes, mal = set(REDES), False
+        while entrada and redes:
+            fallidas = set()
+            video = bajar_video(entrada)
+            if not procesar(entrada, video, token, estado, guardar_estado, tokens={"instagram": os.environ.get("IG_TOKEN")},
+                            redes=tuple(r for r in REDES if r in redes), fallidas=fallidas):
+                mal = True
+            if not fallidas:
+                break
+            redes -= fallidas
+            entrada = pendiente(cola, estado, ahora_madrid(), tuple(r for r in REDES if r in redes))
+        if mal:
+            sys.exit(1)
         return
     if entrada["video"].startswith("http"):  # los reels del día viven en la rama «medios»
         with urllib.request.urlopen(entrada["video"], timeout=180) as resp:
