@@ -53,7 +53,7 @@ jobs:
         id: dia
         continue-on-error: true
         run: python3 reels_dia.py --sitio tesla --toca
-      - name: Generar los 6 reels del dia
+      - name: Generar los 3 reels del dia
         if: steps.dia.outputs.toca == 'si'
         continue-on-error: true
         env:

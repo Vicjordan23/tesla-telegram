@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reels diarios de chollos: los 6 mayores descuentos del día, a las 13, 14, 15, 19, 20 y 21 h.
+"""Reels diarios de chollos: los 3 mayores descuentos del día, a las 13, 19 y 21 h (Vic 14/12: 3 al día, como las demás marcas).
 
 12/12/2026 (Vic): vuelven al formato de los vídeos «reales», el que trae visitas (logo arriba, rótulo, fotos del
 producto, subtítulos de 2 palabras, precio y cierre). Se montan con el mismo motor (fabrica/reales/montar.py) y cada
@@ -28,10 +28,10 @@ AQUI = Path(__file__).resolve().parent
 FABRICA = AQUI / "fabrica"
 RAW = "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/"
 OFICIALES = "https://raw.githubusercontent.com/Vicjordan23/teslachollos/main/apps/web/src/datos/oficiales.json"
-CUANTOS = 6
+CUANTOS = 3
 PRIMERA_HORA = 10
 # 14/12/2026: las mejores horas (consejo que Vic aprobó el 06/12: pocos de mañana, más a 13-15 h y 19-22 h)
-HORAS = (13, 14, 15, 19, 20, 21)
+HORAS = (13, 19, 21)
 MODELOS_TEXTO = ("gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest")
 
 SITIOS = {
