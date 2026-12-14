@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-MIN_PCT, MIN_AHORRO, MAX_PCT, MAXIMO = 10, 200, 70, 24  # mas de 70 % suele ser un precio de referencia inflado
+MIN_PCT, MIN_AHORRO, MAX_PCT, MAXIMO = 10, 200, 70, 54  # mas de 70 % suele ser un precio de referencia inflado
 
 
 def leer(f, defecto):
