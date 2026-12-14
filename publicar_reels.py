@@ -33,9 +33,9 @@ REDES = ("facebook", "instagram", "telegram")
 FORMATO = "%Y-%m-%d %H:%M"
 VIGENCIA = timedelta(hours=24)
 ESPERAS, PAUSA = 30, 10  # Instagram procesa el video: hasta 5 minutos
-# Prueba de una semana (Vic, 12/12/2026): el enlace de la ficha en el primer comentario del reel de Facebook
-# (en la descripción de un reel no se puede pulsar). Pasada esta fecha deja de comentar solo.
-COMENTAR_HASTA = "2026-12-19"
+# El enlace de la ficha en el primer comentario del reel de Facebook (en la descripción de un reel no se puede pulsar).
+# Empezó como prueba de una semana (12/12/2026); Vic lo quiere fijo (14/12/2026). Poner una fecha aquí para pararlo.
+COMENTAR_HASTA = "9999-12-31"
 
 
 class Fallo(Exception):
