@@ -139,8 +139,12 @@ class Comentario(unittest.TestCase):
         self.assertEqual((ok, hecho["estado"]), (True, "publicado"))
         self.assertTrue(hecho["comentario"].startswith("error"))
 
-    def test_acabada_la_prueba_no_comenta(self):
-        self.assertEqual(self.publicar(hoy=datetime(2026, 12, 20))[1], [])
+    def test_sigue_comentando_despues_de_la_prueba(self):
+        self.assertTrue(self.publicar(hoy=datetime(2026, 12, 20))[1])
+
+    def test_con_fecha_de_fin_pasada_no_comenta(self):
+        with mock.patch.object(r, "COMENTAR_HASTA", "2026-12-19"):
+            self.assertEqual(self.publicar(hoy=datetime(2026, 12, 20))[1], [])
 
 
 if __name__ == "__main__":
