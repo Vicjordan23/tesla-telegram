@@ -1,5 +1,5 @@
 {
- "f": "2026-12-14",
+ "f": "2026-12-15",
  "items": [
   {
    "asin": "B0BWL7M1B5",
@@ -126,6 +126,15 @@
    "ref": "antes",
    "flash": false,
    "fin": ""
+  },
+  {
+   "asin": "B0H3LZ26G4",
+   "ahora": 2294,
+   "antes": 2699,
+   "pct": 15,
+   "ref": "pvpr",
+   "flash": true,
+   "fin": "2026-12-20T22:59:59Z"
   },
   {
    "asin": "B0DD5C5Z25",
