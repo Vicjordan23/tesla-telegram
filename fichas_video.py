@@ -17,6 +17,10 @@ import reels_dia as rd
 
 AQUI = Path(__file__).resolve().parent
 PULSADOS = "https://recetasdeairfryer.com/wp-json/raf2/v1/pulsados"
+# 17/12/2026 (Vic: hasta 5 artículos al día por web): productos de los que los «Artículos automáticos» quieren la ficha
+# completa para escribir su análisis. Los escribe cada repo; aquí solo se leen (públicos).
+QUIEREN = ["https://raw.githubusercontent.com/Vicjordan23/teslachollos/main/scripts/fichas-quiero.txt",
+           "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/fichas_quiero.txt"]
 RECURSOS = ["itemInfo.title", "itemInfo.features", "images.primary.large", "images.variants.large"]
 
 
@@ -46,6 +50,12 @@ def main():
     pedidas = AQUI / "fichas_pedidas.txt"  # productos sobre los que se va a escribir una review o comparativa
     if pedidas.exists():
         asins += re.findall(r"\bB0[A-Z0-9]{8}\b", pedidas.read_text(encoding="utf-8"))
+    for url in QUIEREN:
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                asins += re.findall(r"\bB0[A-Z0-9]{8}\b", r.read().decode("utf-8"))[:20]
+        except Exception as e:  # sin la lista no pasa nada: solo hay menos análisis
+            print(f"{url.split('/')[4]}: {type(e).__name__}")
     asins = list(dict.fromkeys(asins))
     if not asins:
         sys.exit("No hay productos")
