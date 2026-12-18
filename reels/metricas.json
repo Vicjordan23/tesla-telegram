@@ -1,25 +1,22 @@
 {
- "generado": "2026-12-17T21:29:27Z",
+ "generado": "2026-12-18T11:04:40Z",
  "dias": 7,
  "facebook": {
   "pagina": "Chollesla",
   "seguidores": 31,
   "me_gusta": 31,
-  "reels": 30,
-  "reels_leidos": 0,
-  "vistas": 0
+  "reels": 29,
+  "reels_leidos": 29,
+  "vistas": 4178
  },
  "instagram": {
   "usuario": "chollesla",
-  "seguidores": 43,
+  "seguidores": 44,
   "publicaciones": 247,
-  "reels": 30,
-  "reels_leidos": 0,
-  "vistas": 0
+  "reels": 29,
+  "reels_leidos": 29,
+  "vistas": 3966
  },
  "error": null,
- "avisos": {
-  "facebook": "Meta 200: (#200) read_insights permission missing (https://developers.facebook.com/docs/permissions/reference/read_insights)",
-  "instagram": "Meta 10: (#10) Application does not have permission for this action"
- }
+ "avisos": null
 }
