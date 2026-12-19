@@ -1638,8 +1638,9 @@
       "comentario": "ok"
     },
     "instagram": {
-      "estado": "revisar",
-      "fecha": "2026-12-19 20:02 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-19 20:02 UTC",
+      "id": "17960561070343332"
     }
   }
 }
