@@ -1,5 +1,5 @@
 {
- "f": "2026-12-19",
+ "f": "2026-12-20",
  "items": [
   {
    "asin": "B0BWL7M1B5",
@@ -11,15 +11,6 @@
    "fin": ""
   },
   {
-   "asin": "B0GY6GB73J",
-   "ahora": 2939,
-   "antes": 4199,
-   "pct": 30,
-   "ref": "pvpr",
-   "flash": true,
-   "fin": "2026-12-20T22:59:59Z"
-  },
-  {
    "asin": "B0H36TQKXN",
    "ahora": 499,
    "antes": 699,
@@ -29,22 +20,22 @@
    "fin": ""
   },
   {
-   "asin": "B0CRR369BM",
-   "ahora": 7500,
-   "antes": 9999,
-   "pct": 25,
+   "asin": "B0FC21DNGX",
+   "ahora": 2839,
+   "antes": 3599,
+   "pct": 21,
    "ref": "antes",
    "flash": false,
    "fin": ""
   },
   {
-   "asin": "B0GKKMYKVF",
-   "ahora": 3759,
-   "antes": 4699,
+   "asin": "B0DJTYBY2W",
+   "ahora": 21995,
+   "antes": 27495,
    "pct": 20,
-   "ref": "pvpr",
-   "flash": true,
-   "fin": "2026-12-20T22:59:59Z"
+   "ref": "antes",
+   "flash": false,
+   "fin": ""
   },
   {
    "asin": "B0F3R8JR5B",
@@ -128,37 +119,10 @@
    "fin": ""
   },
   {
-   "asin": "B0H3LZ26G4",
-   "ahora": 2294,
-   "antes": 2699,
-   "pct": 15,
-   "ref": "pvpr",
-   "flash": true,
-   "fin": "2026-12-20T22:59:59Z"
-  },
-  {
-   "asin": "B0CR5WQY5D",
-   "ahora": 2051,
-   "antes": 2399,
-   "pct": 15,
-   "ref": "antes",
-   "flash": false,
-   "fin": ""
-  },
-  {
    "asin": "B0DD5C5Z25",
    "ahora": 1954,
    "antes": 2299,
    "pct": 15,
-   "ref": "antes",
-   "flash": false,
-   "fin": ""
-  },
-  {
-   "asin": "B0CMTWNFD7",
-   "ahora": 10499,
-   "antes": 11999,
-   "pct": 13,
    "ref": "antes",
    "flash": false,
    "fin": ""
@@ -180,6 +144,15 @@
    "ref": "antes",
    "flash": true,
    "fin": "2026-12-23T22:59:59Z"
+  },
+  {
+   "asin": "B0GKKMYKVF",
+   "ahora": 3759,
+   "antes": 4699,
+   "pct": 20,
+   "ref": "pvpr",
+   "flash": false,
+   "fin": ""
   },
   {
    "asin": "B0FBHD7RVT",
@@ -300,6 +273,15 @@
   },
   {
    "asin": "B0CGMNHNWP",
+   "ahora": 2294,
+   "antes": 2699,
+   "pct": 15,
+   "ref": "pvpr",
+   "flash": false,
+   "fin": ""
+  },
+  {
+   "asin": "B0H3LZ26G4",
    "ahora": 2294,
    "antes": 2699,
    "pct": 15,
