@@ -1678,8 +1678,9 @@
       "id": "18143543833649047"
     },
     "telegram": {
-      "estado": "revisar",
-      "fecha": "2026-12-20 18:03 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-20 18:03 UTC",
+      "id": "2056"
     }
   }
 }
