@@ -463,7 +463,14 @@
   "descripcion": "Un compartimento discreto bajo la pantalla para dejar llaves, gafas o monedas sin que se vean.",
   "modelos": "Model Y Juniper y Model 3 Highland 2024-2026",
   "pausado": false,
-  "tipo": "otros"
+  "tipo": "otros",
+  "puntos": [
+   "Construcción de calidad: fabricado de TPU y PC para una durabilidad óptima, con un diseño de fibra…",
+   "Almacenamiento inteligente: proporciona espacio adicional tanto debajo como encima de la pantalla…",
+   "Acolchado grueso de silicona",
+   "Fácil instalación: fijación magnética precisa para una instalación rápida y sencilla"
+  ],
+  "v": 2
  },
  {
   "asin": "B0CRZH3XFS",
@@ -666,7 +673,14 @@
   "descripcion": "Punto de recarga monofásico con app, RFID y carga programada para tener el cable siempre listo en casa.",
   "modelos": "Coches con conector Tipo 2 (el de Tesla en Europa)",
   "pausado": false,
-  "tipo": "carga"
+  "tipo": "carga",
+  "puntos": [
+   "Instalación rápida y sin esfuerzo",
+   "Diseño pensado para lo que realmente importa",
+   "Estado claro, de día y de noche",
+   "Carga a tu manera: mantén el control total de la carga diaria con este cargador wallbox, estés…"
+  ],
+  "v": 2
  },
  {
   "asin": "B0DTHYC2RD",
@@ -1388,7 +1402,14 @@
   "descripcion": "Cable de carga Tipo 2 de 11 kW para puntos de recarga.",
   "modelos": "Coches con conector Tipo 2 (el de Tesla en Europa)",
   "pausado": false,
-  "tipo": "carga"
+  "tipo": "carga",
+  "puntos": [
+   "Carga de alta velocidad: el cable de carga admite carga de alta velocidad, lo que le permite cargar…",
+   "Compatibilidad versátil: este cable es compatible con todos los vehículos eléctricos con estándar…",
+   "Calidad superior: fabricado con materiales duraderos y robustos, el cable de carga está diseñado…",
+   "Diseño fácil de usar: con agarres ergonómicos y conectores fáciles de usar, conectar y desconectar…"
+  ],
+  "v": 2
  },
  {
   "asin": "B0CQLZ3CGB",
@@ -1397,7 +1418,14 @@
   "descripcion": "Cargador con enchufe Schuko y cable Tipo 2, para cargar desde una toma doméstica.",
   "modelos": "Coches con conector Tipo 2 (el de Tesla en Europa)",
   "pausado": false,
-  "tipo": "carga"
+  "tipo": "carga",
+  "puntos": [
+   "Carga rápida y segura: el cargador portátil para vehículos eléctricos ofrece un alcance de hasta 5…",
+   "Fácil de usar: el cargador portátil para vehículos eléctricos está diseñado pensando en la comodidad",
+   "Duradero y adaptable: la durabilidad y la adaptabilidad son las características clave del cargador",
+   "Amplia compatibilidad: el cargador portátil para vehículos eléctricos está diseñado para una amplia…"
+  ],
+  "v": 2
  },
  {
   "asin": "B0FPM8BN1F",
@@ -1561,7 +1589,14 @@
   "descripcion": "Cubierta de Spigen para la base de carga inalámbrica del móvil.",
   "modelos": "Model Y Juniper",
   "pausado": false,
-  "tipo": "carga-movil-usb"
+  "tipo": "carga-movil-usb",
+  "puntos": [
+   "Carga inalámbrica ininterrumpida",
+   "Protección de ante: protege tu base de carga inalámbrica contra el polvo y las marcas…",
+   "Limpieza sin complicaciones: fabricada con un recubrimiento SF y material de silicona, lo que…",
+   "Cobertura completa: proporciona protección total para toda la base de carga inalámbrica"
+  ],
+  "v": 2
  },
  {
   "asin": "B0F3R8JR5B",
@@ -9011,6 +9046,465 @@
    "Legal en la calle para vehículos estadounidenses",
    "Ajuste perfecto: compatible con BMW, Tesla, Mercedes Benz, Porsche, Audi y Lexus (incluyendo AMG…",
    "Ajuste universal: compatible con Jeep, Honda, Toyota, Ford, Subaru, Chevy, Nissan, Mazda, Acura…"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0H1PL6PTS",
+  "emoji": "🚗",
+  "titulo": "Spigen Tesla Protector Umbral del Maletero Duradero, TPE Antideslizante",
+  "descripcion": "Según el vendedor: construcción Premium: fabricado con TPE duradero y de alta calidad que combina perfectamente con el…; protección Completa del Umbral del Maletero; ajuste Estable y Seguro: protector diseñado a medida que permanece firmemente en su lugar mediante….",
+  "modelos": "Model 3 Highland",
+  "pausado": false,
+  "auto": true,
+  "tipo": "umbrales",
+  "puntos": [
+   "Construcción Premium: fabricado con TPE duradero y de alta calidad que combina perfectamente con el…",
+   "Protección Completa del Umbral del Maletero",
+   "Ajuste Estable y Seguro: protector diseñado a medida que permanece firmemente en su lugar mediante…",
+   "Instalación Fácil: simplemente colócalo debajo de la junta de goma del maletero"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0HJ2LJPT7",
+  "emoji": "🚗",
+  "titulo": "2 Arcoche Cubierta De Ventilación Debajo Del Asiento Para Tesla Model 3",
+  "descripcion": "Según el vendedor: plástico ABS robusto: la cubierta de ventilación para Tesla Model 3 está fabricada en material ABS…; ajuste preciso para el Model 3 Highland; montaje sencillo sin herramientas.",
+  "modelos": "Model 3 Highland",
+  "pausado": false,
+  "auto": true,
+  "tipo": "fundas-asiento",
+  "puntos": [
+   "Plástico ABS robusto: la cubierta de ventilación para Tesla Model 3 está fabricada en material ABS…",
+   "Ajuste preciso para el Model 3 Highland",
+   "Montaje sencillo sin herramientas",
+   "Protección contra objetos extraños"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0F4KKV7P5",
+  "emoji": "🚗",
+  "titulo": "Funda para volante de fibra de carbono para Tesla Model 3 Highland 2024",
+  "descripcion": "Según el vendedor: ajuste personalizado para: esta funda para volante es compatible con Tesla Model 3 Highland…; fibra de carbono seca: la cubierta del panel del volante está hecha de fibra de carbono seca 3K…; tejido rojo brillante vívido.",
+  "modelos": "Model 3 Highland",
+  "pausado": false,
+  "auto": true,
+  "tipo": "fundas-volante",
+  "puntos": [
+   "Ajuste personalizado para: esta funda para volante es compatible con Tesla Model 3 Highland…",
+   "Fibra de carbono seca: la cubierta del panel del volante está hecha de fibra de carbono seca 3K…",
+   "Tejido rojo brillante vívido",
+   "Fácil instalación con cinta 3M"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0H29K8KTF",
+  "emoji": "🚗",
+  "titulo": "MEWANT Funda de Volante a Medida para Coser Tesla Model 3 Model Y",
+  "descripcion": "Según el vendedor: tómate tu tiempo, los resultados te sorprenderán; diseño 3D de vanguardia para la mejor experiencia de conducción: es una experiencia de unión para…; duradero y antideslizante: la funda para volante está hecha de material duradero con mano de obra….",
+  "modelos": "Model 3 Highland",
+  "pausado": false,
+  "auto": true,
+  "tipo": "fundas-volante",
+  "puntos": [
+   "Tómate tu tiempo, los resultados te sorprenderán",
+   "Diseño 3D de vanguardia para la mejor experiencia de conducción: es una experiencia de unión para…",
+   "Duradero y antideslizante: la funda para volante está hecha de material duradero con mano de obra…",
+   "Mayor seguridad y gran alternativa"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0H5JPFKFT",
+  "emoji": "🚗",
+  "titulo": "3W Alfombrillas y forro de carga para Tesla Model 3 Highland 2024-2026",
+  "descripcion": "Según el vendedor: AJUSTE PERFECTO PARA Tesla Model 3 2024-2026; diseño mejorado: nueva versión de pedal de metal, más antideslizante y duradero Las alfombrillas…; inodoras y no tóxicas: las alfombrillas de coche están hechas con material TPE no tóxico e inodoro….",
+  "modelos": "Model 3 Highland",
+  "pausado": false,
+  "auto": true,
+  "tipo": "alfombrillas",
+  "puntos": [
+   "AJUSTE PERFECTO PARA Tesla Model 3 2024-2026",
+   "Diseño mejorado: nueva versión de pedal de metal, más antideslizante y duradero Las alfombrillas…",
+   "Inodoras y no tóxicas: las alfombrillas de coche están hechas con material TPE no tóxico e inodoro…",
+   "FÁCIL DE LIMPIAR: nuestros revestimientos de piso son fáciles de limpiar"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0GXFHYZBG",
+  "emoji": "🚗",
+  "titulo": "3 fundas de protección de ventilación para asiento trasero para Tesla Model Y Juniper 2025…",
+  "descripcion": "Según el vendedor: ajuste perfecto para Tesla Model Y Juniper; protección de ventilación mejorada; construcción ABS duradera: hecha de plástico ABS de alta resistencia, resistente a impactos….",
+  "modelos": "Model Y Juniper",
+  "pausado": false,
+  "auto": true,
+  "tipo": "rejillas-ventilacion",
+  "puntos": [
+   "Ajuste perfecto para Tesla Model Y Juniper",
+   "Protección de ventilación mejorada",
+   "Construcción ABS duradera: hecha de plástico ABS de alta resistencia, resistente a impactos…",
+   "Instalación rápida: fácil de instalar con un diseño simple de ajuste a presión, no requiere…"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0GQMCCBPR",
+  "emoji": "🚗",
+  "titulo": "VULKIT Tarjetero Llavero para Tesla Model 3/3 Highland, Model Y/Y Juniper (~2026), Funda de…",
+  "descripcion": "Según el vendedor: ajuste Perfecto para Tarjetas Llave de Tesla y Más - Diseñado con las dimensiones exactas para…; cuero Vegano Ecológico - Fabricado con cuero sintético de primera calidad que ofrece un aspecto…; práctica Anilla Metálica en Forma de D - Cuenta con una resistente anilla metálica que permite….",
+  "modelos": "Model Y Juniper y Model 3 Highland",
+  "pausado": false,
+  "auto": true,
+  "tipo": "fundas-llave",
+  "puntos": [
+   "Ajuste Perfecto para Tarjetas Llave de Tesla y Más - Diseñado con las dimensiones exactas para…",
+   "Cuero Vegano Ecológico - Fabricado con cuero sintético de primera calidad que ofrece un aspecto…",
+   "Práctica Anilla Metálica en Forma de D - Cuenta con una resistente anilla metálica que permite…",
+   "Diseño Sin Bloqueo de Señal - Este estuche no bloquea las señales, lo que garantiza que la tarjeta…"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0GVXSFXYF",
+  "emoji": "🚗",
+  "titulo": "QIULIFAN 2 soportes para tarjetas de llaves compatibles con Tesla Model 3 Model Y TPU Funda…",
+  "descripcion": "Según el vendedor: compatibilidad: este soporte para tarjetas es compatible con Tesla Model 3, Model X, Model Y, pero…; diseño elegante: esta funda para llaves está disponible en 6 colores, y puedes elegir cualquier…; diseño fácil de usar: esta carcasa para llave está hecha de TPU suave, resistente al desgaste y a….",
+  "modelos": "Model 3 y Model Y (2025-2026)",
+  "pausado": false,
+  "auto": true,
+  "tipo": "fundas-llave",
+  "puntos": [
+   "Compatibilidad: este soporte para tarjetas es compatible con Tesla Model 3, Model X, Model Y, pero…",
+   "Diseño elegante: esta funda para llaves está disponible en 6 colores, y puedes elegir cualquier…",
+   "Diseño fácil de usar: esta carcasa para llave está hecha de TPU suave, resistente al desgaste y a…",
+   "Diseño funcional: la carcasa de la llave hace que el logotipo del coche sea visible en tus llaves…"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0DY6YHS5V",
+  "emoji": "🚗",
+  "titulo": "QBUC 2 Fundas para Tarjetas Tesla 2017-2024 2025 Model 3 y Tesla 2020-2024 2025 Model Y, para…",
+  "descripcion": "Según el vendedor: adecuado para accesorio de tarjeta de llave Tesla; diseño y señal personalizados; protección completa: cada soporte para tarjetas Tesla moderl 3 consta de una funda de silicona, una….",
+  "modelos": "Model 3 y Model Y (2025-2026)",
+  "pausado": false,
+  "auto": true,
+  "tipo": "fundas-llave",
+  "puntos": [
+   "Adecuado para accesorio de tarjeta de llave Tesla",
+   "Diseño y señal personalizados",
+   "Protección completa: cada soporte para tarjetas Tesla moderl 3 consta de una funda de silicona, una…",
+   "Material de silicona: el tarjetero para llaves Tesla está hecho de material de silicona de alta…"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0FD3JWN4C",
+  "emoji": "🚗",
+  "titulo": "Soporte magnético para teléfono Tesla modelo Y para Magsafe, soporte magnético para teléfono…",
+  "descripcion": "Según el vendedor: diseño giratorio de 360°: la rótula giratoria de 360° extremadamente flexible está diseñada para…; compatible con Tesla Model 3 Y X S; compatible con todos los teléfonos móviles.",
+  "modelos": "Model 3 y Model Y",
+  "pausado": false,
+  "auto": true,
+  "tipo": "soportes-movil",
+  "puntos": [
+   "Diseño giratorio de 360°: la rótula giratoria de 360° extremadamente flexible está diseñada para…",
+   "Compatible con Tesla Model 3 Y X S",
+   "Compatible con todos los teléfonos móviles",
+   "Fuerte sujeción magnética y fácil liberación"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0F3J95Y3P",
+  "emoji": "🚗",
+  "titulo": "GAFAT Nuevo Tesla Model Y Juniper 2025 2026 Protector Solar de Techo de Cristal, Parasol Techo…",
+  "descripcion": "Según el vendedor: diseño original del automóvil; tecnología de protección solar original; protege eficazmente el interior.",
+  "modelos": "Model Y Juniper",
+  "pausado": false,
+  "auto": true,
+  "tipo": "parasoles",
+  "puntos": [
+   "Diseño original del automóvil",
+   "Tecnología de protección solar original",
+   "Protege eficazmente el interior",
+   "Ahorro de energía y protección del medio ambiente"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0CRDSDV3C",
+  "emoji": "🚗",
+  "titulo": "Coleya Parasol para Coche Compatible con Tesla Model 3/Highland 2018-2025 Tesla Model Y…",
+  "descripcion": "Según el vendedor: modelo aplicable: compatible con Tesla Model 3 2018 2019 2020 2021 2022 2023 2024 2025 Tesla Model…; protección práctica: nuestra parasol para parabrisas protege contra los rayos ultravioleta y…; tecnología eficiente: la parte delantera de parasol para coche es plateada para reflejar la luz y….",
+  "modelos": "Model 3 Highland",
+  "pausado": false,
+  "auto": true,
+  "tipo": "parasoles",
+  "puntos": [
+   "Modelo aplicable: compatible con Tesla Model 3 2018 2019 2020 2021 2022 2023 2024 2025 Tesla Model…",
+   "Protección práctica: nuestra parasol para parabrisas protege contra los rayos ultravioleta y…",
+   "Tecnología eficiente: la parte delantera de parasol para coche es plateada para reflejar la luz y…",
+   "Excelente material: tesla Model 3 Highland parasol están diseñadas a medida y se pueden alinear con…"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0HDZ8G5B2",
+  "emoji": "🚗",
+  "titulo": "JUPIZEUS Juego de iluminación LED para el espacio de pies para Tesla Model",
+  "descripcion": "Según el vendedor: TIPOS DE FITMENTO: ajuste perfecto diseñado para Tesla Model 3 and Model Y (años de construcción…; material: equipado con chips LED de alta calidad y eficiencia energética; APPEARANCE BEAUTIFUL APPEARANCE.",
+  "modelos": "Model Y Juniper",
+  "pausado": false,
+  "auto": true,
+  "tipo": "iluminacion",
+  "puntos": [
+   "TIPOS DE FITMENTO: ajuste perfecto diseñado para Tesla Model 3 and Model Y (años de construcción…",
+   "Material: equipado con chips LED de alta calidad y eficiencia energética",
+   "APPEARANCE BEAUTIFUL APPEARANCE",
+   "Instalación: fácil instalación Plug and Play"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0CRGXWXLH",
+  "emoji": "🚗",
+  "titulo": "GAFAT Nuevo Tesla Model 3 Highland 2024 2025 Organizador de Maletero, TPE Resistente al Agua…",
+  "descripcion": "Según el vendedor: diseño original Model 3 2024; aumente el espacio de almacenamiento adicional; garantiza la seguridad de conducción.",
+  "modelos": "Model 3 Highland",
+  "pausado": false,
+  "auto": true,
+  "tipo": "organizadores-maletero",
+  "puntos": [
+   "Diseño original Model 3 2024",
+   "Aumente el espacio de almacenamiento adicional",
+   "Garantiza la seguridad de conducción",
+   "Excelente material, bastante duradero"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0CND42K3D",
+  "emoji": "🚗",
+  "titulo": "TOPABYTE Trasero Organizador de Maletero para Tesla Model 3 Highland 2025 2024 Caja de…",
+  "descripcion": "Según el vendedor: diseño de personalización: maravilla ante la precisión de nuestros contenedores laterales del…; expandir espacio de almacenamiento; fusión de material lujoso: disfrute de la calidad excepcional de nuestro organizador de troncal….",
+  "modelos": "Model 3 Highland",
+  "pausado": false,
+  "auto": true,
+  "tipo": "alfombrillas",
+  "puntos": [
+   "Diseño de personalización: maravilla ante la precisión de nuestros contenedores laterales del…",
+   "Expandir espacio de almacenamiento",
+   "Fusión de material lujoso: disfrute de la calidad excepcional de nuestro organizador de troncal…",
+   "Fácil de instalar y limpiar: las cajas de almacenamiento de Tesla Model 3 se pueden insertar…"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0FK4VMZBF",
+  "emoji": "🚗",
+  "titulo": "Ywooon Difusor de Parachoques Trasero para Tesla Model Y 2025 2026 Juniper, ABS alerón…",
+  "descripcion": "Según el vendedor: ajuste Perfecto: el difusor trasero está diseñado específicamente para Tesla Model Y 2025 2026…; materiales de Alta Calidad: el Model Y Juniper Difusor de Parachoques Trasero está fabricado con…; diseño Dinámico: sus contornos suaves le dan a su vehículo un aspecto deportivo y agresivo.",
+  "modelos": "Model Y Juniper",
+  "pausado": false,
+  "auto": true,
+  "tipo": "alerones",
+  "puntos": [
+   "Ajuste Perfecto: el difusor trasero está diseñado específicamente para Tesla Model Y 2025 2026…",
+   "Materiales de Alta Calidad: el Model Y Juniper Difusor de Parachoques Trasero está fabricado con…",
+   "Diseño Dinámico: sus contornos suaves le dan a su vehículo un aspecto deportivo y agresivo",
+   "Resistencia a los Impactos: el difusor del parachoques trasero para Tesla proporciona una…"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0GXJ4LCBV",
+  "emoji": "🚗",
+  "titulo": "Gancho Maletero Coche Accesorios para Coche Compatible con Tesla Model Y",
+  "descripcion": "Según el vendedor: maximiza espacio maletero: este práctico organizador ofrece una solución eficiente para aumentar la…; alta capacidad carga: fabricado en plástico reforzado este componente ofrece una estructura sólida; concepción a medida: este innovador Colgador Coche está diseñado para adaptarse con precisión a las….",
+  "modelos": "Model Y Juniper",
+  "pausado": false,
+  "auto": true,
+  "tipo": "organizadores-maletero",
+  "puntos": [
+   "Maximiza espacio maletero: este práctico organizador ofrece una solución eficiente para aumentar la…",
+   "Alta capacidad carga: fabricado en plástico reforzado este componente ofrece una estructura sólida",
+   "Concepción a medida: este innovador Colgador Coche está diseñado para adaptarse con precisión a las…",
+   "Montaje sin herramientas: la instalación de este funcional Colgador para Coche no requiere ningún…"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0B3HPTV64",
+  "emoji": "🚗",
+  "titulo": "WANGCL Soporte de cable de carga EV tipo 2 organizador de cable de carga para Wallbox Tesla…",
+  "descripcion": "Según el vendedor: aplicación: este soporte para el cable de carga puede ayudarte a organizar eficazmente el cable de…; compatibilidad: el soporte de cable de carga es adecuado para todas las manijas de carga EV según…; material de alta calidad: hecho de plástico ABS de alta calidad, duradero, fácil de limpiar….",
+  "modelos": "Model 3 y Model Y",
+  "pausado": false,
+  "auto": true,
+  "tipo": "carga",
+  "puntos": [
+   "Aplicación: este soporte para el cable de carga puede ayudarte a organizar eficazmente el cable de…",
+   "Compatibilidad: el soporte de cable de carga es adecuado para todas las manijas de carga EV según…",
+   "Material de alta calidad: hecho de plástico ABS de alta calidad, duradero, fácil de limpiar…",
+   "Fácil de instalar: basta con perforar agujeros en la pared y fijarlo con tornillos de expansión"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0F66SBFVZ",
+  "emoji": "🚗",
+  "titulo": "AIMILER Cargador de Coche Eléctrico APP 11kW 400V Trifásico (8-16A)con Pantalla OLED-7,6M…",
+  "descripcion": "Según el vendedor: 📱 Flexibilidad Total: carga Inteligente por App o Sencillez Plug & Play Con su cargador coche…; ⚡ Máxima Velocidad de Carga: 11 kW de Potencia Aproveche al máximo su tiempo; 📜 Seguridad Verificada: conjunto Completo con Calidad Certificada Respaldado por certificaciones….",
+  "modelos": "Model Y 2025-2026",
+  "pausado": false,
+  "auto": true,
+  "tipo": "carga",
+  "puntos": [
+   "📱 Flexibilidad Total: carga Inteligente por App o Sencillez Plug & Play Con su cargador coche…",
+   "⚡ Máxima Velocidad de Carga: 11 kW de Potencia Aproveche al máximo su tiempo",
+   "📜 Seguridad Verificada: conjunto Completo con Calidad Certificada Respaldado por certificaciones…",
+   "🛡Tranquilidad Total: diseñado para la Máxima Seguridad Conduzca y cargue con total confianza"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0HB9ZXG88",
+  "emoji": "🚗",
+  "titulo": "Carcasa Protectora para Cargador de Coche Eléctrico, 50 × 40 × 18 cm, Negro",
+  "descripcion": "Según el vendedor: carcasa resistente a la intemperie para estaciones de carga al aire libre: carcasa de metal…; CAJA DE PROTECCIÓN CON LLAVE PARA MÁXIMA SEGURIDAD; compatible con Tesla WALL CONNECTOR GEN 3, J1772 & EVSE.",
+  "modelos": "Model 3 y Model Y",
+  "pausado": false,
+  "auto": true,
+  "tipo": "carga",
+  "puntos": [
+   "Carcasa resistente a la intemperie para estaciones de carga al aire libre: carcasa de metal…",
+   "CAJA DE PROTECCIÓN CON LLAVE PARA MÁXIMA SEGURIDAD",
+   "Compatible con Tesla WALL CONNECTOR GEN 3, J1772 & EVSE",
+   "ESPACIOSO ALMACENAMIENTO CON GESTIÓN DE CABLES"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0H55VF397",
+  "emoji": "🚗",
+  "titulo": "2 unidades Tesla Model Y Standard 2026, protección de rejilla de ventilación debajo del…",
+  "descripcion": "Según el vendedor: práctico juego: este juego incluye dos cubiertas para las boquillas de ventilación debajo del…; material de alta calidad: tesla Model Y Standard fabricado en plástico ABS, moldeado de una pieza…; protección confiable contra objetos extraños.",
+  "modelos": "Model Y Juniper",
+  "pausado": false,
+  "auto": true,
+  "tipo": "rejillas-ventilacion",
+  "puntos": [
+   "Práctico juego: este juego incluye dos cubiertas para las boquillas de ventilación debajo del…",
+   "Material de alta calidad: tesla Model Y Standard fabricado en plástico ABS, moldeado de una pieza…",
+   "Protección confiable contra objetos extraños",
+   "Montaje rápido sin herramientas"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0DP9KJN92",
+  "emoji": "🚗",
+  "titulo": "Ywooon Cubierta de Ventilación de Aire Trasero para Tesla Model Y Juniper Model 3 Highland…",
+  "descripcion": "Según el vendedor: ajuste a Medida para Tesla: la cubierta de la rejilla de ventilación de la consola central trasera…; integrated Design for Enhanced Protection; previene las Obstrucciones en Las Rejillas de Ventilación Traseras.",
+  "modelos": "Model Y Juniper y Model 3 Highland",
+  "pausado": false,
+  "auto": true,
+  "tipo": "rejillas-ventilacion",
+  "puntos": [
+   "Ajuste a Medida para Tesla: la cubierta de la rejilla de ventilación de la consola central trasera…",
+   "Integrated Design for Enhanced Protection",
+   "Previene las Obstrucciones en Las Rejillas de Ventilación Traseras",
+   "High Quality Material: hecho a mano de material ABS resistente, esta cubierta de ventilación de la…"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0CMXCYYTK",
+  "emoji": "🚗",
+  "titulo": "Arcoche Inserciones De Rejilla De Malla Para Parrilla Delantera Para Tesla Model 3 Highland…",
+  "descripcion": "Según el vendedor: personalizado para Tesla Model 3 Highland; prevención eficiente de desechos; gestión del flujo de aire sin obstáculos.",
+  "modelos": "Model 3 Highland",
+  "pausado": false,
+  "auto": true,
+  "tipo": "rejillas-ventilacion",
+  "puntos": [
+   "Personalizado para Tesla Model 3 Highland",
+   "Prevención eficiente de desechos",
+   "Gestión del flujo de aire sin obstáculos",
+   "Estable y seguro: diseñado para brindar una estabilidad firme, el protector de la parrilla…"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0HF74P6LZ",
+  "emoji": "🚗",
+  "titulo": "Spigen Tesla Funda Reposabrazos, Cojín Protector Consola Central",
+  "descripcion": "Según el vendedor: hecho para durar: fabricado en TPE de alta calidad, un material no tóxico y resistente a los…; fácil de instalar: instalación rápida y sencilla; diseñado con precisión: se integra a la perfección en el diseño interior sin generar ninguna….",
+  "modelos": "Model Y Juniper y Model 3 Highland",
+  "pausado": false,
+  "auto": true,
+  "tipo": "reposabrazos",
+  "puntos": [
+   "Hecho para durar: fabricado en TPE de alta calidad, un material no tóxico y resistente a los…",
+   "Fácil de instalar: instalación rápida y sencilla",
+   "Diseñado con precisión: se integra a la perfección en el diseño interior sin generar ninguna…",
+   "Diseño minimalista: se mimetiza estéticamente con el diseño del espacio interior"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0D8PX5HQ1",
+  "emoji": "🚗",
+  "titulo": "FQMY Funda para reposabrazos de consola central para Tesla Model 3 Model Y 2016-2024, funda…",
+  "descripcion": "Según el vendedor: ajuste perfecto: la funda para reposabrazos de consola central es compatible con Tesla Model…; protección completa: la funda para reposabrazos de asiento FQMY para Tesla modelo Y/modelo 3, está…; hermoso y cómodo: el cojín de consola personalizado cuenta con costura y manualidades de alta….",
+  "modelos": "Model 3 y Model Y (2025-2026)",
+  "pausado": false,
+  "auto": true,
+  "tipo": "reposabrazos",
+  "puntos": [
+   "Ajuste perfecto: la funda para reposabrazos de consola central es compatible con Tesla Model…",
+   "Protección completa: la funda para reposabrazos de asiento FQMY para Tesla modelo Y/modelo 3, está…",
+   "Hermoso y cómodo: el cojín de consola personalizado cuenta con costura y manualidades de alta…",
+   "Piel sintética impermeable: el material de piel sintética de alta calidad es impermeable y fácil de…"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0DQ7JR4SC",
+  "emoji": "🚗",
+  "titulo": "ushilife Funda de gamuza para reposabrazos de consola central, compatible con Tesla Model 3…",
+  "descripcion": "Según el vendedor: compatible con vehículos: exclusiva caja de cubierta de amrest para Tesla Model 3 Highland 2024…; material de alta calidad: material de gamuza mate de alta calidad que es resistente al desgaste y a…; gran protector: protege los arañazos y las huellas dactilares del interior del coche.",
+  "modelos": "Model 3 Highland",
+  "pausado": false,
+  "auto": true,
+  "tipo": "reposabrazos",
+  "puntos": [
+   "Compatible con vehículos: exclusiva caja de cubierta de amrest para Tesla Model 3 Highland 2024…",
+   "Material de alta calidad: material de gamuza mate de alta calidad que es resistente al desgaste y a…",
+   "Gran protector: protege los arañazos y las huellas dactilares del interior del coche",
+   "Acabado mate: la mejor gamuza con una textura suave al tacto para reducir el reflejo de la luz solar"
+  ],
+  "v": 2
+ },
+ {
+  "asin": "B0F7X8H8VJ",
+  "emoji": "🚗",
+  "titulo": "Carcasa Del Espejo Retrovisor Uso apto para Tesla Model 3 Highland 2024, Cubierta Protectora…",
+  "descripcion": "Según el vendedor: material: hecho de material duradero, impermeable y resistente al sol, resistente a los arañazos y…; aspecto exquisito: el tratamiento de superficie fina crea un aspecto brillante, que es más lujoso y…; fácil de instalar: ajuste perfecto, fácil instalación, no requiere modificaciones ni cortes.",
+  "modelos": "Model 3 Highland",
+  "pausado": false,
+  "auto": true,
+  "tipo": "exterior",
+  "puntos": [
+   "Material: hecho de material duradero, impermeable y resistente al sol, resistente a los arañazos y…",
+   "Aspecto exquisito: el tratamiento de superficie fina crea un aspecto brillante, que es más lujoso y…",
+   "Fácil de instalar: ajuste perfecto, fácil instalación, no requiere modificaciones ni cortes",
+   "Resistente a la intemperie: no se decolora fácilmente incluso en entornos hostiles"
   ],
   "v": 2
  }
