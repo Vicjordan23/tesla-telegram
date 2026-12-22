@@ -385,7 +385,7 @@ def montar_video(sitio, o, i, hoy, ficha, web, destino):
     return out
 
 
-def subir_youtube(cfg, o, hoy, video, desde, red):
+def subir_youtube(cfg, o, hoy, video, desde, red, titulo=None):
     """Short programado a la misma hora. Solo si el canal está autorizado (secretos en ~/.chollesla)."""
     if not (Path.home() / ".chollesla" / "youtube_token.json").exists() or not (AQUI / "youtube_api.py").exists():
         return
@@ -396,13 +396,24 @@ def subir_youtube(cfg, o, hoy, video, desde, red):
     except ImportError:
         cuando = local.astimezone().isoformat()
     desc = video.with_suffix(".txt")
-    desc.write_text(red["tiktok"] + f"\nhttps://www.amazon.es/dp/{o['asin']}?tag={cfg['tag_telegram']}\n",
-                    encoding="utf-8")
-    titulo = f"{o['nombre']} a {euros(o['ahora'])} solo hoy {hoy[8:10]}/{hoy[5:7]} #Shorts"[:99]
+    desc.write_text(red["facebook"] if titulo else  # el de la web no lleva producto
+                    red["tiktok"] + f"\nhttps://www.amazon.es/dp/{o['asin']}?tag={cfg['tag_telegram']}\n", encoding="utf-8")
+    titulo = (titulo or f"{o['nombre']} a {euros(o['ahora'])} solo hoy {hoy[8:10]}/{hoy[5:7]} #Shorts")[:99]
     r = subprocess.run([sys.executable, str(AQUI / "youtube_api.py"), "subir", str(video), "--titulo", titulo,
                         "--descripcion", str(desc), "--publicar-en", cuando, "--promocion", "--ia"])
     if r.returncode:
         print("youtube: no se ha podido subir", video.name)
+
+
+def reel_espacio(carpeta, hoy):
+    """22/12 (vic): el primer reel del día es el de la web («del espacio a la tienda») y sustituye a uno de producto.
+    Lo deja hecho fabrica/espacio/diario.sh (recetas-telegram) en la carpeta; si no está, salen los de producto de siempre."""
+    ficha = carpeta / "espacio.json"
+    if not ficha.exists():
+        return None
+    e = json.loads(ficha.read_text(encoding="utf-8"))
+    ficha.unlink()
+    return e if e["fecha"] == hoy and (carpeta / "espacio.mp4").exists() else None
 
 
 def leer_cola():
@@ -468,6 +479,14 @@ def main():
     cupo = 1 if a.prueba else CUANTOS
     cupo = min(cupo, len([h for h in HORAS if h > ahora.hour]) + 23 - HORAS[-1])  # nunca después de las 23 h
     nuevas = []
+    espacio = reel_espacio(carpeta, hoy) if a.medios and cupo else None
+    if espacio:
+        id_, hora = f"dia-{hoy}-1-ESPACIO", next((h for h in HORAS if h > ahora.hour), ahora.hour + 1)
+        video = (carpeta / "espacio.mp4").rename(carpeta / f"{id_}.mp4")
+        nuevas.append(dict({"id": id_, "desde": f"{hoy} {hora:02d}:00",
+                            "video": f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', '')}/medios/{video.name}"}, **espacio["textos"]))
+        subir_youtube(cfg, None, hoy, video, nuevas[0]["desde"], espacio["textos"], espacio["titulo"])
+        print("hecho:", video.name, nuevas[0]["desde"])
     for o in lista[:CUANTOS + 4]:  # de reserva, por si algún producto falla
         if len(nuevas) == cupo:
             break

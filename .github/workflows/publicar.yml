@@ -68,6 +68,10 @@ jobs:
             printf '%s' "$YOUTUBE_CLIENTE" > ~/.chollesla/youtube_cliente.json
             printf '%s' "$YOUTUBE_TOKEN" > ~/.chollesla/youtube_token.json
           fi
+          # el reel de la web («del espacio a la tienda»), con el código de recetas-telegram; si falla, salen los de producto
+          (git clone -q --depth 1 --filter=blob:none --sparse https://github.com/Vicjordan23/recetas-telegram "$RUNNER_TEMP/plantilla" &&
+           git -C "$RUNNER_TEMP/plantilla" sparse-checkout set fabrica/espacio fabrica/motor &&
+           bash "$RUNNER_TEMP/plantilla/fabrica/espacio/diario.sh" chollesla "$RUNNER_TEMP/medios") || echo "::warning::Hoy no hay reel del espacio"
           python3 reels_dia.py --sitio tesla --medios "$RUNNER_TEMP/medios"
           # rama «medios»: solo los videos de hoy, sin historial (no engorda el repositorio)
           URL="$(git remote get-url origin)"
