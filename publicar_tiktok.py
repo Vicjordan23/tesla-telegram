@@ -38,7 +38,7 @@ def canal_tiktok():
     for org in pedir("{ account { organizations { id } } }")["account"]["organizations"]:
         canales = pedir('{ channels(input: {organizationId: "%s"}) { id name service } }' % org["id"])["channels"]
         for c in canales:
-            if c["service"] == "tiktok":
+            if c["service"] == "tiktok" and os.environ.get("TIKTOK_CANAL", "chollesla").lower() in c["name"].lower():  # la cuenta puede tener también el de otra web
                 return c
     raise Fallo("La cuenta de la clave no tiene canal de TikTok")
 
