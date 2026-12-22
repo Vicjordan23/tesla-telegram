@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Chollos del dia: los productos con mayor descuento REAL hoy (se ejecuta tras actualizar precios, cada dia a las 9:00).
 
-Solo cuenta lo que da Amazon (precio de referencia y ofertas flash, en stock_amazon.json) o lo que hemos visto nosotros
-(bajada de hoy en historial_precios.json). Nada inventado. Escribe ofertas_dia.json:
+Solo cuenta lo que da Amazon (precio de referencia y ofertas flash, en stock_amazon.json), nunca un historial de precios propio:
+lo prohiben las politicas de Amazon Afiliados (Vic, 22/12/2026). Nada inventado. Escribe ofertas_dia.json:
   {"f": "AAAA-MM-DD", "items": [{asin, ahora, antes, pct, ref: "antes"|"pvpr", flash, fin}]}   (precios en centimos)
 """
 import json
@@ -20,7 +20,7 @@ def leer(f, defecto):
         return defecto
 
 
-def calcular(productos, precios, stock, historial, hoy, ahora_iso):
+def calcular(productos, precios, stock, hoy, ahora_iso):
     items = (stock.get("items") or {}) if stock.get("f") == hoy else {}
     salida = []
     for p in productos:
@@ -28,16 +28,11 @@ def calcular(productos, precios, stock, historial, hoy, ahora_iso):
         pr = precios.get(a)
         if p.get("pausado") or not pr or pr.get("f") != hoy:
             continue
-        ahora, info, h = pr["p"], items.get(a) or {}, historial.get(a) or {}
-        candidatos = []  # (antes, referencia): el precio anterior manda sobre el PVPR
-        if h.get("fc") == hoy and h.get("p") == ahora and h.get("ant", 0) > ahora:
-            candidatos.append((h["ant"], "antes"))
+        ahora, info = pr["p"], items.get(a) or {}
         ref = info.get("ref") or {}
-        if ref.get("p", 0) > ahora:
-            candidatos.append((ref["p"], "pvpr" if ref.get("t") == "LIST_PRICE" else "antes"))
-        if not candidatos:
+        if ref.get("p", 0) <= ahora:
             continue
-        antes, tipo = sorted(candidatos, key=lambda c: (c[1] != "antes", -c[0]))[0]
+        antes, tipo = ref["p"], "pvpr" if ref.get("t") == "LIST_PRICE" else "antes"
         pct = round((antes - ahora) * 100 / antes)
         if pct < MIN_PCT or pct > MAX_PCT or antes - ahora < MIN_AHORRO:
             continue
@@ -60,7 +55,7 @@ def main():
     ahora = datetime.now(timezone.utc)
     hoy = ahora.strftime("%Y-%m-%d")
     lista = calcular(leer("productos.json", []), leer("precios.json", {}), leer("stock_amazon.json", {}),
-                     leer("historial_precios.json", {}), hoy, ahora.strftime("%Y-%m-%dT%H:%M:%SZ"))
+                     hoy, ahora.strftime("%Y-%m-%dT%H:%M:%SZ"))
     (AQUI / "ofertas_dia.json").write_text(json.dumps({"f": hoy, "items": lista}, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     print(f"Chollos del dia {hoy}: {len(lista)}")
     for o in lista[:10]:

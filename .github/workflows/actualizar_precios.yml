@@ -27,7 +27,7 @@ jobs:
           CREATORS_API_CREDENTIAL_SECRET: ${{ secrets.CREATORS_API_CREDENTIAL_SECRET }}
           APLICAR: ${{ (github.event_name != 'workflow_dispatch' || inputs.aplicar) && '1' || '' }}
         run: python3 actualizar_precios_web.py
-      - name: Registrar historial de precios (para detectar bajadas reales)
+      - name: Registrar altas de productos y calcular los chollos del dia
         if: github.event_name != 'workflow_dispatch' || inputs.aplicar
         run: python3 historial_precios.py && python3 ofertas_dia.py
       - name: Precios de la web de recetas (recetasdeairfryer.com)

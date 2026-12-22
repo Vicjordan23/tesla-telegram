@@ -145,10 +145,6 @@ def eur(c):
     return f"{c // 100:,}".replace(",", ".") + f",{c % 100:02d} €"
 
 
-def _fecha(f):
-    return f[8:10] + "/" + f[5:7]
-
-
 def _esc(t):
     return html.escape(t, quote=False)
 
@@ -171,27 +167,25 @@ def _dias(desde, hasta):
 
 
 def bajada_real(p, pr, hoy=None):
-    """BAJADA con datos reales: historial_precios.json (lo escribe historial_precios.py tras cada actualizacion de precios).
-    Solo si el precio actual es menor que el anterior guardado, el producto no es 'Desde' (minimo de variantes), la baja se
-    detecto hace <= 7 dias y es de al menos 5 % y 1 EUR. Devuelve {'antes','ahora','pct','f_antes'} (precios FINALES) o None."""
-    h = _json("historial_precios.json").get(p["asin"])
-    if not h or not pr or pr["desde"] or not h.get("ant") or h["p"] != pr["p"] or h["ant"] <= h["p"]:
+    """BAJADA con el precio anterior que da Amazon (stock_amazon.json, campo ref; el PVPR no cuenta). Nunca con un historial
+    propio: las politicas de Amazon Afiliados prohiben el seguimiento de precios (Vic, 22/12/2026).
+    Solo si el dato es del mismo dia que el precio y de hoy o ayer, el producto no es 'Desde' (minimo de variantes) y la rebaja
+    es de al menos 5 % y 1 EUR. Devuelve {'antes','ahora','pct'} (precios FINALES) o None."""
+    if not pr or pr["desde"] or pr["tienda"] != "amazon":
+        return None
+    stock = _json("stock_amazon.json")
+    ref = ((stock.get("items") or {}).get(p["asin"]) or {}).get("ref") or {}
+    if not ref.get("p") or ref.get("t") == "LIST_PRICE" or stock.get("f") != pr["f"]:
         return None
     hoy = hoy or datetime.utcnow().strftime("%Y-%m-%d")
-    try:
-        dias = _dias(h["fc"], hoy)
-        if _dias(h["fant"], h["fc"]) > 21:  # el precio anterior es demasiado viejo para compararlo
-            return None
-    except Exception:
+    antes, ahora = _final(ref["p"], pr["tienda"]), pr["final"]
+    if _dias(pr["f"], hoy) > 1 or antes - ahora < 100 or (antes - ahora) * 100 < 5 * antes:
         return None
-    antes, ahora = _final(h["ant"], pr["tienda"]), pr["final"]
-    if dias > 7 or antes - ahora < 100 or (antes - ahora) * 100 < 5 * antes:
-        return None
-    return {"antes": antes, "ahora": ahora, "pct": round((antes - ahora) * 100 / antes), "f_antes": h.get("fant") or ""}
+    return {"antes": antes, "ahora": ahora, "pct": round((antes - ahora) * 100 / antes)}
 
 
 def es_novedad(p, hoy=None):
-    """Novedad = producto que entro en los precios DESPUES de empezar el historial (campo alta, <= 14 dias)."""
+    """Novedad = producto que entro en el catalogo hace <= 14 dias (campo alta de historial_precios.json, sin precios)."""
     alta = _json("historial_precios.json").get(p["asin"], {}).get("alta")
     if not alta:
         return False
@@ -246,8 +240,7 @@ def bloque_precio(pr, baja):
     lineas = []
     if baja:
         lineas.append(
-            f"📉 Antes <s>{eur(baja['antes'])}</s>" + (f" ({_fecha(baja['f_antes'])})" if baja["f_antes"] else "")
-            + f" ➜ ahora <b>{eur(baja['ahora'])}</b> (-{baja['pct']} %, ahorras {eur(baja['antes'] - baja['ahora'])})"
+            f"📉 Antes <s>{eur(baja['antes'])}</s> ➜ ahora <b>{eur(baja['ahora'])}</b> (-{baja['pct']} %, ahorras {eur(baja['antes'] - baja['ahora'])})"
         )
     if pr["dto"]:
         lineas.append(f"💶 PRECIO FINAL: <s>{eur(pr['p'])}</s> ➜ <b>{desde}{eur(pr['final'])}</b>")
