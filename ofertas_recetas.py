@@ -16,7 +16,7 @@ import buscar_productos as bp
 
 AQUI = Path(__file__).resolve().parent
 TAG = "freidoras002-21"
-RECURSOS = ["itemInfo.title", "images.primary.large", "offersV2.listings.price",
+RECURSOS = ["itemInfo.title", "images.primary.large", "images.variants.large", "offersV2.listings.price",
             "offersV2.listings.availability"]
 ACCESORIO = (r"accesorio|\bpapel\b|\bmoldes?\b|rejilla|pinzas|pulverizador|term[oó]metro|silicona|pinchos|"
              r"brochetas|forro|bandeja|aceitero|spray|b[aá]scula|guantes?\b|\bkit\b|para freidora")
@@ -67,8 +67,16 @@ def producto(item):
     return None
 
 
+def fotos_de(item):
+    """Direcciones de hasta 4 fotos (la principal primero), tenga o no precio. La web las usa 24 horas y no guarda copias."""
+    im = item.get("images") or {}
+    urls = [((x or {}).get("large") or {}).get("url") for x in [im.get("primary"), *(im.get("variants") or [])]]
+    return list(dict.fromkeys(u for u in urls if u))[:4]
+
+
 def leer(asins):
-    token, out = bp.obtener_token(), []
+    """(productos con precio, {asin: fotos} de todos los que devuelve la API)."""
+    token, out, fotos = bp.obtener_token(), [], {}
     for i in range(0, len(asins), 10):
         cuerpo = {"itemIds": asins[i:i + 10], "partnerTag": TAG, "marketplace": bp.MARKET, "resources": RECURSOS}
         try:
@@ -77,19 +85,21 @@ def leer(asins):
             print(f"  getItems HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:200]}")
             time.sleep(3)
             continue
-        out += [x for x in map(producto, (r.get("itemsResult") or {}).get("items") or []) if x]
+        items = (r.get("itemsResult") or {}).get("items") or []
+        out += [x for x in map(producto, items) if x]
+        fotos.update({i["asin"]: f for i in items if i.get("asin") and (f := fotos_de(i))})
         time.sleep(1.2)
-    return out
+    return out, fotos
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     asins = json.loads((AQUI / "recetas_asins.json").read_text(encoding="utf-8"))
-    productos = leer(asins)
+    productos, fotos = leer(asins)
     print(f"Con precio hoy: {len(productos)} de {len(asins)}")
     if len(productos) < 0.3 * len(asins):
         sys.exit("AVISO: muy pocos precios; no se toca ofertas_recetas.json.")
-    salida = {"f": datetime.date.today().isoformat(), "productos": productos}
+    salida = {"f": datetime.date.today().isoformat(), "productos": productos, "fotos": fotos}
     (AQUI / "ofertas_recetas.json").write_text(json.dumps(salida, ensure_ascii=False), encoding="utf-8", newline="\n")
 
 
