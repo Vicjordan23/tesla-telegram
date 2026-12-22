@@ -1,5 +1,5 @@
 """Resumen semanal para Telegram: «Top 5 de la semana» (domingo).
-Elige hasta 5 productos con datos reales: primero las BAJADAS de precio reales de la semana (historial_precios.json,
+Elige hasta 5 productos con datos reales: primero las REBAJAS que muestra Amazon hoy (precio anterior de su API,
 mayor % primero), despues los ESTRELLA (los de mas clics en Afiliados). Cada linea lleva el precio final y el enlace de
 afiliado de SU tienda. Nada inventado. Uso: python resumen_semanal.py [--prueba]"""
 import html
@@ -59,7 +59,7 @@ def construir():
         filas.append(f'{i}. <a href="{html.escape(url, quote=True)}">{html.escape(_corto(p["titulo"]), quote=False)}</a> — <b>{precio}</b>{extra}')
     if not filas:
         return None
-    texto = "🏆 <b>Top accesorios Tesla de la semana</b>\nBajadas de precio reales y los más pulsados, con precio final:\n\n" + "\n".join(filas)
+    texto = "🏆 <b>Top accesorios Tesla de la semana</b>\nRebajas en Amazon y los más pulsados, con precio final:\n\n" + "\n".join(filas)
     texto += f'\n\n🔔 Comparte el canal con otro dueño de Tesla: https://t.me/teslaaccesorios\n🌐 Todas las ofertas: <a href="{html.escape(marca.web_utm("telegram", "resumen"), quote=True)}">{html.escape(marca.WEB_CORTA, quote=False)}</a>'
     if hay_amazon:
         texto += "\n\n" + ps.AVISO_AMAZON
