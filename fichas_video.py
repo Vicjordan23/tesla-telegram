@@ -10,6 +10,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import buscar_productos as bp
@@ -21,6 +22,7 @@ PULSADOS = "https://recetasdeairfryer.com/wp-json/raf2/v1/pulsados"
 # completa para escribir su análisis. Los escribe cada repo; aquí solo se leen (públicos).
 QUIEREN = ["https://raw.githubusercontent.com/Vicjordan23/teslachollos/main/scripts/fichas-quiero.txt",
            "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/fichas_quiero.txt"]
+COLA_RECETAS = "https://raw.githubusercontent.com/Vicjordan23/recetas-telegram/main/reels/cola.json"
 RECURSOS = ["itemInfo.title", "itemInfo.features", "images.primary.large", "images.variants.large"]
 
 
@@ -34,6 +36,17 @@ def ficha(item):
             "fotos": [u for u in urls if u][:8]}
 
 
+def reels_recetas(hoy, cola, productos, cuantos=15):
+    """Candidatos a los 3 reels diarios de Recetas, elegidos como ofertas_extra() de su reels_dia.py: 20 € o más, sin salir en
+    14 días y primero freidoras y hornos. 22/12/2026: aquí se pedían los de más descuento, que son otros, y los días que no
+    coincidía ninguno (20 y 22/12) Recetas se quedaba sin reels."""
+    limite = (datetime.strptime(hoy, "%Y-%m-%d") - timedelta(days=14)).strftime("%Y-%m-%d")
+    usados = {e["id"].rsplit("-", 1)[-1] for e in cola if e.get("desde", "") >= limite}
+    cat = {p["a"]: p["c"] for p in productos}
+    lista = [o["asin"] for o in rd.ofertas("recetas", hoy) if o["ahora"] >= 2000 and o["asin"] not in usados]
+    return sorted(lista, key=lambda a: cat.get(a) not in ("freidora", "doble", "horno"))[:cuantos]
+
+
 def main():
     hoy = rd.ahora_madrid().strftime("%Y-%m-%d")
     asins = []
@@ -42,6 +55,11 @@ def main():
             asins += [o["asin"] for o in rd.ofertas(sitio, hoy)[:rd.CUANTOS + 4]]
         except Exception as e:  # una web sin datos no deja a la otra sin fichas
             print(f"{sitio}: {type(e).__name__}: {e}")
+    try:
+        with urllib.request.urlopen(COLA_RECETAS, timeout=30) as r:
+            asins += reels_recetas(hoy, json.load(r), rd.datos("ofertas_recetas.json")["productos"])
+    except Exception as e:
+        print(f"::warning::reels de recetas: {type(e).__name__}: {e}")
     try:  # productos en los que han pinchado en la web de recetas: necesitan fotos para su ficha
         with urllib.request.urlopen(PULSADOS, timeout=30) as r:
             asins += [a for a in json.load(r) if re.fullmatch(r"[A-Z0-9]{10}", a)]
