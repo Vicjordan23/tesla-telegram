@@ -29,7 +29,7 @@ GANCHOS = [
 # palabra que se dice: patrón en el título del producto
 TIPOS = [
     ("alfombrillas", r"^(?!.*(?:carga|inal[aá]mbric|consola|volante)).*(?:alfombrillas|alfombrilla.*maletero)"), ("parasoles", r"^parasol|parasol (?:de |para )?techo"), ("organizadores", r"organizador"),
-    ("cargadores", r"wallbox|cargador port[aá]til"), ("protectores", r"protector.*pantalla"), ("alerones", r"^(?!.*difusor).*aler[oó]n"),
+    ("cargadores", r"^(?!.*(?:soporte|funda|bolsa)).*(?:wallbox|cargador port[aá]til)"), ("protectores", r"protector.*pantalla"), ("alerones", r"^(?!.*difusor).*aler[oó]n"),
     ("soportes", r"soporte de m[oó]vil"),
 ]
 
