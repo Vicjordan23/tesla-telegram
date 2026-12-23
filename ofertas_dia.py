@@ -6,6 +6,7 @@ lo prohiben las politicas de Amazon Afiliados (Vic, 22/12/2026). Nada inventado.
   {"f": "AAAA-MM-DD", "items": [{asin, ahora, antes, pct, ref: "antes"|"pvpr", flash, fin}]}   (precios en centimos)
 """
 import json
+from zoneinfo import ZoneInfo
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -56,7 +57,7 @@ def main():
     hoy = ahora.strftime("%Y-%m-%d")
     lista = calcular(leer("productos.json", []), leer("precios.json", {}), leer("stock_amazon.json", {}),
                      hoy, ahora.strftime("%Y-%m-%dT%H:%M:%SZ"))
-    (AQUI / "ofertas_dia.json").write_text(json.dumps({"f": hoy, "items": lista}, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    (AQUI / "ofertas_dia.json").write_text(json.dumps({"f": hoy, "h": f"{ahora.astimezone(ZoneInfo('Europe/Madrid')):%H:%M}", "items": lista}, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     print(f"Chollos del dia {hoy}: {len(lista)}")
     for o in lista[:10]:
         print(f"  {o['asin']} -{o['pct']} % {o['antes'] / 100:.2f} -> {o['ahora'] / 100:.2f} ({o['ref']}{', flash' if o['flash'] else ''})")

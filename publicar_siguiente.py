@@ -18,6 +18,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 import zlib
@@ -218,14 +219,26 @@ def _var(p, lista):
     return lista[zlib.crc32(p["asin"].encode()) % len(lista)]
 
 
+# 23/12/2026: «chollo», «oferta» o «mejor precio» solo con una rebaja que muestre Amazon; el resto dice qué es, sin más.
 TITULARES = {
-    "bajada": ["🔴🔥 <b>BAJADA DE PRECIO</b> 🔥🔴", "🔴💥 <b>¡HA BAJADO!</b> 💥🔴", "📉🔴 <b>BAJÓ EL PRECIO</b> 🔴📉"],
-    "novedad": ["🟢🆕 <b>NOVEDAD EN CHOLLESLA</b> 🆕🟢", "🟢✨ <b>NUEVO CHOLLO PARA TU TESLA</b> ✨🟢"],
-    "opinion": ["💬🟢 <b>OPINIONES REALES DE COMPRADORES</b> 🟢💬", "🗣️✅ <b>LO CUENTAN QUIENES YA LO TIENEN</b> ✅🗣️"],
-    "pack": ["🎁🟡 <b>PACK CHOLLAZO</b> 🟡🎁", "📦🔥 <b>TODO EN UNO, AL MEJOR PRECIO</b> 🔥📦"],
-    "chollo": ["🔥🟡 <b>CHOLLO PARA TU TESLA</b> 🟡🔥", "💥✅ <b>CHOLLAZO DEL MOMENTO</b> ✅💥", "🟡🔥 <b>OFERTA PARA TU MODEL 3 / Y</b> 🔥🟡"],
+    "bajada": ["📉 <b>REBAJADO EN AMAZON</b>"],
+    "novedad": ["🆕 <b>NUEVO EN CHOLLESLA</b>"],
+    "opinion": ["💬 <b>QUÉ DICEN LOS QUE LO TIENEN</b>"],
+    "pack": ["📦 <b>PACK PARA TU TESLA</b>"],
+    "chollo": ["🚗 <b>PARA TU TESLA</b>", "🔎 <b>¿LO CONOCÍAS?</b>"],
 }
+COMPARTIR = "https://t.me/share/url?" + urllib.parse.urlencode({
+    "url": CANAL_PRINCIPAL, "text": "Accesorios para Tesla con su precio de Amazon.es. En el mensaje fijado hay un PDF gratis con los imprescindibles.",
+}, quote_via=urllib.parse.quote)
+DESCRIPCION_MAX = 220  # los textos largos «Según el vendedor» tapaban el precio y los botones en el móvil
 AVISO_AMAZON = "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos."
+
+
+def hora_precio(pr):
+    """«Precio de Amazon.es del 23/12 a las 10:01; puede cambiar.» La hora es la de la consulta (ofertas_dia.json, campo h)."""
+    d = _json("ofertas_dia.json")
+    hora = f" a las {d['h']}" if d.get("h") and d.get("f") == pr["f"] else ""
+    return f"<i>Precio de Amazon.es del {pr['f'][8:]}/{pr['f'][5:7]}{hora}; puede cambiar.</i>"
 
 
 def _semaforo(tienda):
@@ -269,6 +282,7 @@ def construir(p, max_len=None):
     desc = re.sub(r",? bien valorado en Amazon\.es \(\d+ estrellas o más\)", "", html.unescape(a_espanol(p["descripcion"]))).strip()  # sin notas ni estrellas (regla de Vic)
     if desc in ("Accesorio para tu Tesla.", "Accesorio para tu Tesla"):  # frase generica sin informacion
         desc = ""
+    desc = recortar(desc, DESCRIPCION_MAX)
     modelos = _esc(p["modelos"])
     opinion = _json("opiniones.json").get(p["asin"], "") if tienda == "amazon" else ""
     notas = []
@@ -279,9 +293,11 @@ def construir(p, max_len=None):
         if oferta:
             referencia = "PVPR" if oferta["ref"] == "pvpr" else "Antes"
             partes.append(f"💶 {referencia} <s>{eur(oferta['antes'])}</s> ➜ <b>{eur(oferta['ahora'])}</b>\n"
-                          f"🟢 Ahorras {eur(oferta['antes'] - oferta['ahora'])} · precio de hoy, puede cambiar")
+                          f"🟢 Ahorras {eur(oferta['antes'] - oferta['ahora'])}")
         elif pr:
             partes.append(bloque_precio(pr, baja))
+        if pr:
+            partes[-1] += "\n" + hora_precio(pr)
         if desc_txt:
             partes.append(_esc(desc_txt))
         partes.append(f"✅ {modelos}")
@@ -363,13 +379,13 @@ def fila_cesta(url):
 
 def enviar(token, chat, texto, url, boton="🛒 Comprar en Amazon", imagen=None, extra=None, silencio=False):
     """Publica SIEMPRE con foto (sendPhoto). Si no hay foto o no se puede enviar, no publica nada (regla de Vic, 20/11/2026).
-    La foto lleva el logo de Chollesla. Botones: Comprar (enlace de afiliado de SU tienda) y Mas chollos (chollesla.es) + Facebook.
+    La foto lleva el logo de Chollesla. Botones: Comprar (enlace de afiliado de SU tienda), Mas chollos (chollesla.es) y Enviar a otro dueño (23/12/2026; antes, Facebook).
     El pie con la web va en el texto de TODAS las publicaciones. 'texto' ya viene acortado por construir(max_len=LIMITE_TEXTO)."""
     teclado = {"inline_keyboard": [
         [{"text": boton, "url": url}],
         *fila_cesta(url),
         [{"text": "🔥 Más chollos en chollesla.es", "url": marca.web_utm("telegram", nombre_canal(chat), "boton")}],
-        [extra or {"text": "📘 Síguenos en Facebook", "url": FACEBOOK}],
+        [extra or {"text": "📤 Enviar a otro dueño de Tesla", "url": COMPARTIR}],
     ]}
     if not imagen:  # solo el aviso fijo (--aviso) va sin foto
         return _telegram(token, "sendMessage", {"chat_id": chat, "text": texto, "parse_mode": "HTML", "reply_markup": teclado})
@@ -501,7 +517,7 @@ def main():
 
     if not token or not chat:
         sys.exit("Falta TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID en .env")
-    res = enviar(token, chat, texto, url, BOTONES[tienda_de(p)], imagen)
+    res = enviar(token, chat, texto, url, BOTONES[tienda_de(p)], imagen, silencio=asin not in ofertas_de_hoy())  # solo suenan las ofertas del día
     if res.get("ok"):
         if not sin_estado:
             f_estado.write_text(json.dumps(nuevo_estado), encoding="utf-8")
