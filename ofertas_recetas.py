@@ -11,6 +11,7 @@ import sys
 import time
 import urllib.error
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import buscar_productos as bp
 
@@ -95,11 +96,13 @@ def leer(asins):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     asins = json.loads((AQUI / "recetas_asins.json").read_text(encoding="utf-8"))
+    # Hora de inicio: la web la enseña junto a los precios (lo pide Amazon) y ninguno es más viejo que ella.
+    inicio = datetime.datetime.now(ZoneInfo("Europe/Madrid"))
     productos, fotos = leer(asins)
     print(f"Con precio hoy: {len(productos)} de {len(asins)}")
     if len(productos) < 0.3 * len(asins):
         sys.exit("AVISO: muy pocos precios; no se toca ofertas_recetas.json.")
-    salida = {"f": datetime.date.today().isoformat(), "productos": productos, "fotos": fotos}
+    salida = {"f": inicio.date().isoformat(), "h": f"{inicio.hour}:{inicio.minute:02d}", "productos": productos, "fotos": fotos}
     (AQUI / "ofertas_recetas.json").write_text(json.dumps(salida, ensure_ascii=False), encoding="utf-8", newline="\n")
 
 
