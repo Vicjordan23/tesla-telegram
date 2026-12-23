@@ -21,8 +21,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
-import zlib
 from traducir import a_espanol
+from titulares import titular
 import marca
 from datetime import datetime
 from pathlib import Path
@@ -73,7 +73,7 @@ def url_producto(asin):
 
 TIENDAS = ("amazon",)  # 11/12/2026 (Vic): solo Amazon
 TURNO = ("amazon",)
-BOTONES = {"amazon": "🛒 Comprar en Amazon"}
+BOTONES = {"amazon": "🛒 Ver en Amazon"}
 
 
 def tienda_de(p):
@@ -81,7 +81,6 @@ def tienda_de(p):
 
 
 DESCUENTOS = {"amazon": 0.0}
-CODIGOS = {}
 
 
 def con_precio(productos):
@@ -214,19 +213,9 @@ def tipo_de(p, baja):
     return "chollo"
 
 
-def _var(p, lista):
-    """Variante de plantilla estable por producto (mismo producto = mismo texto en cada ejecucion)."""
-    return lista[zlib.crc32(p["asin"].encode()) % len(lista)]
-
-
-# 23/12/2026: «chollo», «oferta» o «mejor precio» solo con una rebaja que muestre Amazon; el resto dice qué es, sin más.
-TITULARES = {
-    "bajada": ["📉 <b>REBAJADO EN AMAZON</b>"],
-    "novedad": ["🆕 <b>NUEVO EN CHOLLESLA</b>"],
-    "opinion": ["💬 <b>QUÉ DICEN LOS QUE LO TIENEN</b>"],
-    "pack": ["📦 <b>PACK PARA TU TESLA</b>"],
-    "chollo": ["🚗 <b>PARA TU TESLA</b>", "🔎 <b>¿LO CONOCÍAS?</b>"],
-}
+# 23/12/2026 (skill mensajes-telegram): un icono por tipo. La primera línea es la notificación: producto corto y rebaja que
+# muestre Amazon. «Chollo» y «oferta» no se usan; el resto dice qué es, sin más.
+ICONOS = {"bajada": "🏷", "novedad": "🆕", "opinion": "💬", "pack": "📦", "chollo": "🚗"}
 COMPARTIR = "https://t.me/share/url?" + urllib.parse.urlencode({
     "url": CANAL_PRINCIPAL, "text": "Accesorios para Tesla con su precio de Amazon.es. En el mensaje fijado hay un PDF gratis con los imprescindibles.",
 }, quote_via=urllib.parse.quote)
@@ -241,33 +230,15 @@ def hora_precio(pr):
     return f"<i>Precio de Amazon.es del {pr['f'][8:]}/{pr['f'][5:7]}{hora}; puede cambiar.</i>"
 
 
-def _semaforo(tienda):
-    """Semaforo del descuento de la tienda: verde 20 %, amarillo 5 %, nada sin codigo."""
-    dto = DESCUENTOS.get(tienda, 0)
-    return "🟢" if dto >= 0.2 else ("🟡" if dto > 0 else "")
-
-
-def bloque_precio(pr, baja):
-    """Lineas de precio con el PRECIO FINAL destacado (tras el descuento de la tienda)."""
-    t, desde = pr["tienda"], ("Desde " if pr["desde"] else "")
-    lineas = []
-    if baja:
-        lineas.append(
-            f"📉 Antes <s>{eur(baja['antes'])}</s> ➜ ahora <b>{eur(baja['ahora'])}</b> (-{baja['pct']} %, ahorras {eur(baja['antes'] - baja['ahora'])})"
-        )
-    if pr["dto"]:
-        lineas.append(f"💶 PRECIO FINAL: <s>{eur(pr['p'])}</s> ➜ <b>{desde}{eur(pr['final'])}</b>")
-        lineas.append(f"{_semaforo(t)} -{round(pr['dto'] * 100)} % con el código <code>{CODIGOS[t]}</code> (toca para copiar) · ahorras {eur(pr['p'] - pr['final'])}")
-    elif not baja:
-        lineas.append(f"💶 PRECIO: <b>{desde}{eur(pr['final'])}</b>")
-    else:
-        lineas.append(f"💶 PRECIO FINAL: <b>{eur(pr['final'])}</b>")
-    return "\n".join(lineas)
+def bloque_precio(pr, antes=0, pvpr=False):
+    """«15,99 € (antes 19,99 €)». `antes`: precio de referencia que da Amazon; `pvpr`: es el recomendado, no uno anterior."""
+    ref = f" ({'PVPR' if pvpr else 'antes'} <s>{eur(antes)}</s>)" if antes else ""
+    return f"<b>{'Desde ' if pr['desde'] else ''}{eur(pr['final'])}</b>{ref}"
 
 
 def construir(p, max_len=None):
-    """Mensaje de chollo en HTML de Telegram: titular con semaforo segun el tipo (bajada / novedad / opinion / pack / chollo),
-    precio final destacado, codigo de la tienda y modelos. Todo viene de los JSON: nada inventado.
+    """Mensaje en HTML de Telegram: producto y rebaja en la primera línea, para qué modelo, precio y fecha.
+    Todo viene de los JSON: nada inventado.
     max_len = limite del pie de foto (1024 menos el pie): se acorta la descripcion y, si hace falta, la opinion y el titulo."""
     tienda = tienda_de(p)
     url = url_producto(p["asin"]) if tienda == "amazon" else p["url"]
@@ -276,11 +247,14 @@ def construir(p, max_len=None):
     oferta = ofertas_de_hoy().get(p["asin"])
     if oferta and (not pr or oferta["ahora"] != pr["p"]):
         oferta = None
-    titular = (f"🔥🔥 <b>{'OFERTA FLASH' if oferta['flash'] else 'CHOLLO DEL DÍA'} −{oferta['pct']} %</b> 🔥🔥"
-               if oferta else _var(p, TITULARES[tipo_de(p, baja)]))
+    # oferta del día o bajada: % y referencia de Amazon; frente al PVPR se dice, porque no es una bajada
+    pct, antes, pvpr = ((oferta["pct"], oferta["antes"], oferta["ref"] == "pvpr") if oferta
+                        else (baja["pct"], baja["antes"], False) if baja else (0, 0, False))
+    icono = ICONOS["bajada" if pct else tipo_de(p, baja)]
     titulo_es = html.unescape(a_espanol(p["titulo"]))  # algunos titulos de tienda traen &amp; ya escapado
     desc = re.sub(r",? bien valorado en Amazon\.es \(\d+ estrellas o más\)", "", html.unescape(a_espanol(p["descripcion"]))).strip()  # sin notas ni estrellas (regla de Vic)
-    if desc in ("Accesorio para tu Tesla.", "Accesorio para tu Tesla"):  # frase generica sin informacion
+    # sin información: frase genérica o los trozos cortados de «Según el vendedor» (23/12: tapaban precio y botones)
+    if desc in ("Accesorio para tu Tesla.", "Accesorio para tu Tesla") or desc.startswith("Según el vendedor"):
         desc = ""
     desc = recortar(desc, DESCRIPCION_MAX)
     modelos = _esc(p["modelos"])
@@ -289,18 +263,11 @@ def construir(p, max_len=None):
 # aviso de afiliado: va en la descripcion del canal (Vic, 23/11/2026), no en cada post
 
     def armar(titulo, desc_txt, op_txt):
-        partes = [titular, f"{p.get('emoji', '🔥')} <b>{_esc(titulo)}</b>"]
-        if oferta:
-            referencia = "PVPR" if oferta["ref"] == "pvpr" else "Antes"
-            partes.append(f"💶 {referencia} <s>{eur(oferta['antes'])}</s> ➜ <b>{eur(oferta['ahora'])}</b>\n"
-                          f"🟢 Ahorras {eur(oferta['antes'] - oferta['ahora'])}")
-        elif pr:
-            partes.append(bloque_precio(pr, baja))
-        if pr:
-            partes[-1] += "\n" + hora_precio(pr)
+        partes = [f"{icono} <b>{_esc(titular(titulo, pct, pvpr))}</b>\nPara {modelos[:1].lower() + modelos[1:] if modelos.startswith(('Coches', 'Cualquier')) else modelos}"]
         if desc_txt:
             partes.append(_esc(desc_txt))
-        partes.append(f"✅ {modelos}")
+        if pr:
+            partes.append(bloque_precio(pr, antes, pvpr) + "\n" + hora_precio(pr))
         if op_txt:
             partes.append(f"💬 Lo que dicen los compradores en Amazon: {_esc(op_txt)}")
         return "\n\n".join(partes + notas)
@@ -358,8 +325,8 @@ def recortar(texto, n=1024):
 
 
 # El pie es un enlace con UTM (anclado a «chollesla.es»): para el limite de 1024 cuenta solo el texto visible
-PIE_VISIBLE = f"🌐 Más chollos: {marca.WEB_CORTA}"
-PIE = f'🌐 Más chollos: <a href="{html.escape(marca.web_utm("telegram", "pie"), quote=True)}">{html.escape(marca.WEB_CORTA, quote=False)}</a>'
+PIE_VISIBLE = f"🌐 Más accesorios: {marca.WEB_CORTA}"
+PIE = f'🌐 Más accesorios: <a href="{html.escape(marca.web_utm("telegram", "pie"), quote=True)}">{html.escape(marca.WEB_CORTA, quote=False)}</a>'
 LIMITE_TEXTO = 1024 - len(PIE_VISIBLE) - 2  # pie de foto de Telegram: 1024 caracteres con el pie
 
 
@@ -377,14 +344,14 @@ def fila_cesta(url):
               f"AssociateTag={m[2]}&ASIN.1={m[1]}&Quantity.1=1"}]]
 
 
-def enviar(token, chat, texto, url, boton="🛒 Comprar en Amazon", imagen=None, extra=None, silencio=False):
+def enviar(token, chat, texto, url, boton="🛒 Ver en Amazon", imagen=None, extra=None, silencio=False):
     """Publica SIEMPRE con foto (sendPhoto). Si no hay foto o no se puede enviar, no publica nada (regla de Vic, 20/11/2026).
     La foto lleva el logo de Chollesla. Botones: Comprar (enlace de afiliado de SU tienda), Mas chollos (chollesla.es) y Enviar a otro dueño (23/12/2026; antes, Facebook).
     El pie con la web va en el texto de TODAS las publicaciones. 'texto' ya viene acortado por construir(max_len=LIMITE_TEXTO)."""
     teclado = {"inline_keyboard": [
         [{"text": boton, "url": url}],
         *fila_cesta(url),
-        [{"text": "🔥 Más chollos en chollesla.es", "url": marca.web_utm("telegram", nombre_canal(chat), "boton")}],
+        [{"text": "🌐 Más en chollesla.es", "url": marca.web_utm("telegram", nombre_canal(chat), "boton")}],
         [extra or {"text": "📤 Enviar a otro dueño de Tesla", "url": COMPARTIR}],
     ]}
     if not imagen:  # solo el aviso fijo (--aviso) va sin foto

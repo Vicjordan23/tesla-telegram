@@ -88,7 +88,7 @@ def main():
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
     if not token or not chat:
         sys.exit("Falta TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID")
-    res = ps._telegram(token, "sendMessage", {"chat_id": chat, "text": texto, "parse_mode": "HTML", "disable_web_page_preview": True,
+    res = ps._telegram(token, "sendMessage", {"chat_id": chat, "text": texto, "parse_mode": "HTML", "disable_notification": True, "disable_web_page_preview": True,
                                            "reply_markup": {"inline_keyboard": [[{"text": "📤 Enviar a otro dueño de Tesla", "url": ps.COMPARTIR}]]}})
     if not res.get("ok"):
         sys.exit(f"Telegram devolvio error: {res}")
