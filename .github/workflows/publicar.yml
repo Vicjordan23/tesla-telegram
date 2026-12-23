@@ -21,7 +21,18 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PRODUCTO_FORZADO: ${{ inputs.producto }}
+          VENTANA: "08:00-23:59"   # 23/12/2026: de madrugada no se publica (eran 16 mensajes que nadie esperaba); vacio = todo el dia
         run: python3 publicar_siguiente.py
+      # 23/12/2026: destacados del mensaje fijado (una vez por semana) y Top de la semana (domingo a las 20:00). El propio script mira si toca.
+      - name: Bienvenida y Top de la semana
+        if: ${{ !cancelled() && !inputs.producto }}
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 bienvenida.py
+          python3 resumen_semanal.py --si-toca
       # 11/12/2026 (Vic): vuelve el canal en inglés, solo Amazon, 7 ofertas al día (el propio script mira la hora).
       - name: Publicar en el canal en inglés
         if: ${{ !cancelled() && !inputs.producto }}
