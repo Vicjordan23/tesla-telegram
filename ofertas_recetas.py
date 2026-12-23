@@ -60,11 +60,13 @@ def producto(item):
         p = money.get("amount")
         if not (titulo and img and isinstance(p, (int, float)) and p > 0 and money.get("currency", "EUR") == "EUR"):
             continue
-        antes = ((precio.get("savingBasis") or {}).get("money") or {}).get("amount")
+        base = precio.get("savingBasis") or {}
+        antes = (base.get("money") or {}).get("amount")
         antes = antes if isinstance(antes, (int, float)) and antes > p else 0
         return {"a": item.get("asin"), "t": titulo, "img": img, "p": round(p * 100),
                 "antes": round(antes * 100), "d": int((antes - p) * 100 / antes) if antes else 0,
-                "c": tipo(titulo, item.get("asin") or "")}
+                "c": tipo(titulo, item.get("asin") or ""),
+                **({"pvpr": True} if antes and base.get("savingBasisType") == "LIST_PRICE" else {})}  # rebaja sobre el precio recomendado
     return None
 
 
