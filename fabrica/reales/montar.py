@@ -344,7 +344,7 @@ class Plano:
         r = p.get("rotulo")
         self.rotulo = None
         if r:
-            r = dict(r, _fecha=extra["fecha_precio"][:5])
+            r = dict(r, _fecha=extra.get("fecha_precio", "")[:5])
             spr = rotulo_sprite(r)
             ry = r.get("y", 0.22 if r.get("estilo") in ("precio", "rebaja") else ROTULO_Y)
             self.rotulo = (spr, r, int(H * ry - spr.height / 2))
@@ -609,7 +609,7 @@ def render(objs, subs, dur, build, ff):
 def textos_promo(g, p):
     """Vídeo de promoción del canal de Telegram y de la web (sin producto ni precio)."""
     aviso = "En la web y en Telegram hay enlaces de afiliado de Amazon: como afiliado, obtengo ingresos por las compras adscritas que cumplen los requisitos."
-    ia = "Imágenes: capturas del canal de Telegram y de la web de Chollesla. Voz creada con IA."
+    ia = g.get("imagenes", "Imágenes: capturas del canal de Telegram y de la web de Chollesla") + ". Voz creada con IA."
     etiquetas = "#Tesla #AccesoriosTesla #ModelY #Model3 #Chollos #publi"
     web = lambda red: "https://chollesla.es/?utm_source=%s&utm_medium=social&utm_campaign=%s" % (red, p["campana"])
     bloques = []
