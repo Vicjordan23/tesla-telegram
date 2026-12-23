@@ -26,6 +26,7 @@ from pathlib import Path
 
 import ganchos
 import gemini_texto
+import reel_web
 
 AQUI = Path(__file__).resolve().parent
 FABRICA = AQUI / "fabrica"
@@ -445,6 +446,15 @@ def toca(sitio):
     return bool(ofertas(sitio, hoy))
 
 
+def preparar_gemini():
+    """El motor de voz lee la clave de un archivo."""
+    clave = os.environ.get("GEMINI_API_KEY", "").strip()
+    ruta = Path.home() / ".fabrica" / "gemini.txt"
+    if clave and not ruta.exists():
+        ruta.parent.mkdir(exist_ok=True)
+        ruta.write_text(clave, encoding="utf-8")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--sitio", required=True, choices=SITIOS)
@@ -470,23 +480,30 @@ def main():
     carpeta = Path(a.prueba or a.medios)
     carpeta.mkdir(parents=True, exist_ok=True)
     fichas, web = fichas_de_hoy(hoy), web_tesla() if a.sitio == "tesla" else {}
-    clave = os.environ.get("GEMINI_API_KEY", "").strip()
-    if clave:  # el motor de voz lee la clave de este archivo
-        ruta = Path.home() / ".fabrica" / "gemini.txt"
-        if not ruta.exists():
-            ruta.parent.mkdir(exist_ok=True)
-            ruta.write_text(clave, encoding="utf-8")
+    preparar_gemini()
     cupo = 1 if a.prueba else CUANTOS
     cupo = min(cupo, len([h for h in HORAS if h > ahora.hour]) + 23 - HORAS[-1])  # nunca después de las 23 h
     nuevas = []
-    espacio = reel_espacio(carpeta, hoy) if a.medios and cupo else None
+    if a.medios and cupo and a.sitio == "tesla" and reel_web.toca(hoy):  # domingos: el que presenta la web, en lugar de uno de producto
+        id_, hora = f"dia-{hoy}-1-WEB", next((h for h in HORAS if h > ahora.hour), ahora.hour + 1)
+        try:
+            textos, titulo = reel_web.montar(hoy, carpeta / f"{id_}.mp4")
+            nuevas.append(dict({"id": id_, "desde": f"{hoy} {hora:02d}:00",
+                                "video": f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', '')}/medios/{id_}.mp4"}, **textos))
+            subir_youtube(cfg, None, hoy, carpeta / f"{id_}.mp4", nuevas[0]["desde"], textos, titulo)
+            print("hecho:", id_, nuevas[0]["desde"])
+        except Exception as e:  # si falla, el día sale como siempre
+            print(f"ERROR con el reel de la web: {type(e).__name__}: {e}")
+    espacio = reel_espacio(carpeta, hoy) if a.medios and len(nuevas) < cupo else None
     if espacio:
-        id_, hora = f"dia-{hoy}-1-ESPACIO", next((h for h in HORAS if h > ahora.hour), ahora.hour + 1)
+        i = len(nuevas)
+        libres = [h for h in HORAS if h > ahora.hour]
+        id_, hora = f"dia-{hoy}-{i + 1}-ESPACIO", libres[i] if i < len(libres) else (libres[-1] if libres else ahora.hour) + 1 + i - len(libres)
         video = (carpeta / "espacio.mp4").rename(carpeta / f"{id_}.mp4")
         nuevas.append(dict({"id": id_, "desde": f"{hoy} {hora:02d}:00",
                             "video": f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', '')}/medios/{video.name}"}, **espacio["textos"]))
-        subir_youtube(cfg, None, hoy, video, nuevas[0]["desde"], espacio["textos"], espacio["titulo"])
-        print("hecho:", video.name, nuevas[0]["desde"])
+        subir_youtube(cfg, None, hoy, video, nuevas[-1]["desde"], espacio["textos"], espacio["titulo"])
+        print("hecho:", video.name, nuevas[-1]["desde"])
     for o in lista[:CUANTOS + 4]:  # de reserva, por si algún producto falla
         if len(nuevas) == cupo:
             break

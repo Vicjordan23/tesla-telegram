@@ -2,7 +2,13 @@ name: Probar reels del dia
 
 # No publica nada: genera 1 video y lo deja en la rama «prueba» (17/12: «medios» tiene los vídeos del día). Se lanza a mano o al cambiar este archivo.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      que:
+        description: "producto = un reel de producto; web = el de los domingos que presenta la web"
+        type: choice
+        options: [producto, web]
+        default: producto
   push:
     paths: [.github/workflows/probar-reels.yml]
 
@@ -18,12 +24,12 @@ jobs:
       - name: Generar 1 reel y subirlo a la rama prueba
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          QUE: ${{ inputs.que || 'web' }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-montserrat
           pip install --quiet pillow numpy edge-tts imageio-ffmpeg
-          python3 reels_dia.py --sitio tesla --toca
           set -o pipefail
-          python3 reels_dia.py --sitio tesla --prueba "$RUNNER_TEMP/medios" 2>&1 | tee "$RUNNER_TEMP/reel.log" || { echo "::error::$(grep -E 'voz|Error|PUBLICABLE|rror' "$RUNNER_TEMP/reel.log" | sort | uniq -c | head -n 25 | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
+          { if [ "$QUE" = web ]; then python3 reel_web.py --prueba "$RUNNER_TEMP/medios"; else python3 reels_dia.py --sitio tesla --prueba "$RUNNER_TEMP/medios"; fi; } 2>&1 | tee "$RUNNER_TEMP/reel.log" || { echo "::error::$(grep -E 'voz|Error|PUBLICABLE|rror' "$RUNNER_TEMP/reel.log" | sort | uniq -c | head -n 25 | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
           echo "::notice::$(grep -m3 -E '^voz |voz gemini' "$RUNNER_TEMP/reel.log" | sed ':a;N;$!ba;s/\n/%0A/g')"
           URL="$(git remote get-url origin)"
           AUTH="$(git config --get http.https://github.com/.extraheader)"
