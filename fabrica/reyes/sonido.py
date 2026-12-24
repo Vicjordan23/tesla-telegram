@@ -1,0 +1,78 @@
+"""Sonido de los reels de Reyes: música tradicional con FluidR3, efectos sintetizados y voces."""
+import numpy as np, subprocess, os, wave, mido, json, sys, re
+import voces
+SR = voces.SR; RAIZ = voces.RAIZ; AQUI = os.path.dirname(os.path.abspath(__file__)); SF = '/usr/share/sounds/sf2/FluidR3_GM.sf2'; rng = np.random.default_rng(7)
+T = lambda d: np.arange(int(d * SR)) / SR
+env = lambda t, a, d: np.minimum(1, t / a) * np.exp(-t / d)
+ruido = lambda d: rng.standard_normal(int(d * SR))
+
+
+def datos(n):
+    d = {}; exec('\n'.join(re.findall(r'^(?:DUR = .*|LINEAS = \[(?:.|\n)*?\)\]$)', open(f'{AQUI}/{n}.py').read(), re.M)), d); return d['DUR'], d['LINEAS']
+
+
+def pon(m, s, t, g=1., pan=0):
+    i = int(t * SR); s = np.atleast_2d(s.T).T
+    if s.shape[1] == 1: s = np.c_[s * (1 - max(0, pan)), s * (1 + min(0, pan))]
+    n = min(len(s), len(m) - i); m[i:i + n] += s[:n] * g
+
+
+def filtro(x, lo, hi): F = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(F / (1 + (lo / np.maximum(f, 1)) ** 4) / (1 + (f / hi) ** 4), len(x))
+
+
+def midi(notas, prog, bpm, vel=95):
+    """[(tiempo, duración, nota)] -> audio"""
+    mf = mido.MidiFile(ticks_per_beat=480); tr = mido.MidiTrack(); mf.tracks.append(tr); tr += [mido.MetaMessage('set_tempo', tempo=mido.bpm2tempo(bpm)), mido.Message('program_change', program=prog)]; ev = sorted([(a, 1, n) for a, d, n in notas] + [(a + d, 0, n) for a, d, n in notas], key=lambda e: (e[0], e[1])); u = 0
+    for a, on, n in ev: tr.append(mido.Message('note_on' if on else 'note_off', note=n, velocity=vel if on else 0, time=int(round((a - u) * 480)))); u = a
+    f = f'/tmp/m{os.getpid()}'; mf.save(f + '.mid'); subprocess.run(['fluidsynth', '-ni', '-q', '-r', str(SR), '-g', '.8', '-F', f + '.wav', SF, f + '.mid'], check=True, capture_output=True); w = wave.open(f + '.wav'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2) / 32768; return x / max(1e-6, np.abs(x).max())
+
+
+def seq(s, oct_=0, corte=1.):
+    """'B4:2 A4 ...' -> notas"""
+    N = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11); t = 0; r = []
+    for p in s.split():
+        n, _, d = p.partition(':'); d = float(d or 1)
+        if n != '-': r.append((t, d * corte, 12 * (int(n[-1]) + 1) + N[n[0]] + ('#' in n) - ('b' in n) + oct_))
+        t += d
+    return r
+
+
+# «We Three Kings» (Hopkins, 1857) y «Noche de paz» (Gruber, 1818): dominio público
+REYES = 'B4:2 A4 G4:2 E4 F#4 G4 F#4 E4:3 B4:2 A4 G4:2 E4 F#4 G4 F#4 E4:3 G4:2 G4 A4:2 A4 B4:2 B4 D5 C5 B4 A4 B4 A4 G4:2 F#4 E4:3'
+ESTRELLA = 'G4:2 G4 G4:2 D4 G4:2 E4 G4:3 G4:2 G4 G4:2 D4 G4:2 E4 G4:3'
+NOCHE = 'G4:1.5 A4:.5 G4 E4:3 G4:1.5 A4:.5 G4 E4:3 D5:2 D5 B4:3 C5:2 C5 G4:3'
+
+
+def vals(n, acordes, corte=.35):
+    """bajo y acordes de vals: [(bajo, (notas))] por compás"""
+    r = []
+    for i in range(n): b, c = acordes[i % len(acordes)]; r += [(3 * i, corte, b)] + [(3 * i + k, corte * .8, x) for k in (1, 2) for x in c]
+    return r
+
+
+MENOR = [(40, (55, 59, 64)), (43, (55, 59, 64))]; MAYOR = [(43, (55, 59, 62)), (43, (55, 59, 62)), (48, (55, 60, 64)), (43, (55, 59, 62))]
+clic = lambda f=1900: np.sin(2 * np.pi * f * T(.06)) * env(T(.06), .0005, .008) + filtro(ruido(.06), 1500, 8000) * env(T(.06), .0004, .006)
+bip = lambda f, d=.09: np.sin(2 * np.pi * f * T(d)) * np.minimum(1, np.minimum(T(d) / .004, (d - T(d)) / .01))
+def golpe(f=70, d=.4, r=.25): t = T(d); return np.sin(2 * np.pi * (f * t + 30 * (1 - np.exp(-t * 18)) / 18)) * env(t, .002, d / 4) + filtro(ruido(d), 200, 2500) * env(t, .001, .03) * r
+def subida(f0, f1, d): t = T(d); return np.sin(2 * np.pi * np.cumsum(f0 * (f1 / f0) ** (t / d)) / SR) * np.sin(np.pi * t / d) ** .5
+def plas(d=.12): t = T(d); return filtro(ruido(d), 300, 3000) * env(t, .002, .03)
+def fru(d=.25): t = T(d); return filtro(ruido(d), 1500, 7000) * np.sin(np.pi * t / d) ** 2
+def tripas(d=1.0): t = T(d); f = 70 + 28 * np.sin(2 * np.pi * 3.1 * t) + 20 * np.sin(2 * np.pi * 7.3 * t); return np.tanh(3 * np.sin(2 * np.pi * np.cumsum(f) / SR) * (.5 + .5 * np.sin(2 * np.pi * 19 * t))) * np.sin(np.pi * t / d)
+def campana(f, d=1.2): t = T(d); return sum(a * np.sin(2 * np.pi * f * m * t) * np.exp(-t * (3 + 2 * m)) for m, a in ((1, 1), (2.76, .5), (5.4, .25))) * np.minimum(1, t / .002)
+def eco(x, golpes=((.045, .3), (.09, .2), (.15, .12), (.24, .07))):
+    z = np.zeros(len(x) + int(.3 * SR)); z[:len(x)] = x
+    for d, k in golpes: i = int(d * SR); z[i:i + len(x)] += x * k
+    return z
+
+
+def cierra(n, mus, fx, dur, lineas, pan={}, lejos=('nino',), gan={}, musica=.95):
+    vz = np.zeros_like(mus)
+    for q, a, b, t in lineas:
+        s = voces.lee(f'{RAIZ}voz/{q}.wav')[int(a * SR):int(b * SR)].copy(); k = int(.02 * SR); s[:k] *= np.linspace(0, 1, k); s[-k:] *= np.linspace(1, 0, k); s = filtro(s, 100, 10000); p = q.rstrip('0123456789')
+        r = np.sqrt((s ** 2).mean()); s *= .16 / r
+        if p in lejos: s = eco(filtro(s, 300, 3800)) * .75
+        pon(vz, s, t, gan.get((q, a), 1), pan.get(p, 0))
+    e = np.abs(vz).max(1); w = int(.12 * SR); e = np.convolve(e, np.ones(w) / w, 'same'); mix = vz + mus * (1 / (1 + 9 * e))[:, None] * musica + fx * .9; mix = mix[:int(dur * SR)]; k = int(.08 * SR); mix[-k:] *= np.linspace(1, 0, k)[:, None]; mix = np.tanh(mix * 1.15) * .9
+    os.makedirs(RAIZ + 'out', exist_ok=True); c = f'{RAIZ}out/{n}_crudo.wav'
+    with wave.open(c, 'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', c, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', '48000', f'{RAIZ}out/{n}.wav'], check=True)

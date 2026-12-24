@@ -22,7 +22,7 @@ def apertura(lineas, dur, dirv=None):
     sal = {}
     for q, a, b, t in lineas:
         x = lee(f'{dirv or RAIZ + "voz/"}{q}.wav')[int(a * SR):int(b * SR)]; n = SR // 100; e = np.array([np.sqrt((x[i:i + n * 3] ** 2).mean()) for i in range(0, len(x) - n * 3, n)]); e = np.clip(e / (np.percentile(e, 92) + 1e-6), 0, 1.1) ** .8; e = np.convolve(e, np.ones(4) / 4, 'same'); e[e < .12] = 0
-        v = sal.setdefault(q, np.zeros(int(dur * 100) + 5)); i = int(t * 100); m = min(len(e), len(v) - i); v[i:i + m] = np.maximum(v[i:i + m], e[:m])
+        v = sal.setdefault(q.rstrip('0123456789'), np.zeros(int(dur * 100) + 5)); i = int(t * 100); m = min(len(e), len(v) - i); v[i:i + m] = np.maximum(v[i:i + m], e[:m])
     return {k: [round(float(x), 2) for x in v] for k, v in sal.items()}
 
 

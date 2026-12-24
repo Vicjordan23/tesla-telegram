@@ -224,7 +224,7 @@ class Rey:
             aro(n + 'gb', (0, 0, -.01), .145, .036, bl, co); s.gorro = Tubo(n + 'gorro', ca, 20, 24); s.gorro.o.parent = co; s.gorro.pon([(0, 0, 0), (0, .01, .09), (.05, .03, .17), (.13, .04, .17), (.19, .04, .10)], [.140, .125, .08, .05, .03]); esf(n + 'pom', (.2, .04, .075), .038, bl, co)
         # pies, mangas y manos
         s.pie = [esf(n + 'pie', (0, 0, 0), (.062, .105, .048), P('zap', tuple(v * .5 for v in capa), .5, coat=.3), None, 20) for _ in 'LR']
-        s.man = {k: Tubo(n + 'manga' + k, cl, 26, 24) for k in 'LR'}; s.puno = {k: aro(n + 'puno' + k, (0, 0, 0), .066, .015, au) for k in 'LR'}; s.ma = {k: Mano(n + 'mano' + k, k, pi) for k in 'LR'}
+        s.man = {k: Tubo(n + 'manga' + k, cl, 26, 24) for k in 'LR'}; s.puno = {k: aro(n + 'puno' + k, (0, 0, 0), .060, .019, au) for k in 'LR'}; s.ma = {k: Mano(n + 'mano' + k, k, pi) for k in 'LR'}
         s.todo = arbol(s.r) + s.pie + [x.o for x in s.man.values()] + list(s.puno.values()) + [q for k in 'LR' for q in arbol(s.ma[k].o)]
 
     def _co(s, o): c = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get('co', c); return c.reshape(-1, 3).copy()
@@ -252,7 +252,7 @@ class Rey:
             if D > mx: w = h + d * (mx / D); d = w - h; D = mx
             D = max(D, .10); u = d.normalized(); po = R3 @ V((x * .75, .55, -.85)); po = (po - u * po.dot(u)); po = po.normalized() if po.length > 1e-3 else R3 @ V((x, 0, 0))
             ca = max(-1, min(1, (a * a + D * D - b * b) / (2 * a * D))); codo = h + u * (a * ca) + po * (a * math.sqrt(1 - ca * ca)); an = (w - codo).normalized()
-            den = WT @ V((x * .10, 0, .40)); s.man[k].pon([den, h, (h + codo) / 2 + po * .012, codo, (codo + w) / 2, w], [.070, .082, .072, .066, .068, .076], ref=tuple(R3 @ V((0, -1, 0))))
+            den = WT @ V((x * .10, 0, .40)); s.man[k].pon([den, h, (h + codo) / 2 + po * .012, codo, (codo + w) / 2, w], [.070, .082, .072, .064, .062, .062], ref=tuple(R3 @ V((0, -1, 0))))
             s.puno[k].matrix_world = Matrix.Translation(w - an * .004) @ an.to_track_quat('Z', 'Y').to_matrix().to_4x4()
             pa = V(palma[i]) if palma[i] is not None else (R3 @ V((-x, 0, 0)) if abs(an.dot(R3 @ V((x, 0, 0)))) < .8 else V((0, 0, -1)))
             s.ma[k].pon(w + an * .008, an, pa, cierra[i])

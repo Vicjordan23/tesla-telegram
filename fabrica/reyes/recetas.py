@@ -1,11 +1,11 @@
 """Reel de Recetas: los Reyes asaltan la cocina y la freidora de aire los delata. Uso: recetas.py <salida> <escala%> <muestras> <hilos> <fotogramas>"""
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
-DUR = 27.4
+DUR = 30.0
 # (personaje, inicio y fin en su grabación, momento en el vídeo)
 LINEAS = [('melchor', 0, .64, .55), ('melchor', 1.09, 3.2, 1.15), ('gaspar', 0, 1.84, 3.75), ('melchor', 5.31, 8.67, 5.75), ('gaspar', 3.05, 4.75, 9.95), ('melchor', 9.86, 10.37, 11.95), ('baltasar', 0, .66, 12.75),
-          ('gaspar', 7.13, 9.44, 13.95), ('nino', 0, 3.16, 19.35), ('melchor', 11.66, 12.16, 22.35), ('melchor', 12.57, 13.36, 22.85)]
-PL = [('A', 0, 3.4), ('B', 3.4, 5.6), ('C', 5.6, 9.2), ('D', 9.2, 11.8), ('E', 11.8, 13.6), ('F', 13.6, 16.3), ('G', 16.3, 18.4), ('H', 18.4, 22.1), ('I', 22.1, 25.3), ('J', 25.3, 27.4)]
+          ('gaspar', 7.13, 8.96, 13.95), ('gaspar2', .15, 4.04, 16.35), ('nino', 0, 3.16, 21.0), ('melchor', 11.66, 12.16, 24.25), ('melchor', 12.57, 13.36, 24.75)]
+PL = [('A', 0, 3.4), ('B', 3.4, 5.6), ('C', 5.6, 9.2), ('D', 9.2, 11.8), ('E', 11.8, 13.6), ('F', 13.6, 17.2), ('G', 17.2, 20.3), ('H', 20.3, 24.0), ('I', 24.0, 27.2), ('J', 27.2, 30.0)]
 if __name__ == '__main__' or 'bpy' in sys.modules:
     from nucleo import *
     import nucleo as N
@@ -62,38 +62,38 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
     pan = mat('pant', (1, .42, .06), .4, em=5); caja('afp', (0, -.170, .315), (.22, .012, .075), mat('negro', (0, 0, 0)), AF, .012); tc_ = bpy.data.curves.new('dig', 'FONT'); tc_.size = .062; tc_.align_x = 'CENTER'; tc_.align_y = 'CENTER'; DG = bpy.data.objects.new('dig', tc_); N.C.objects.link(DG); DG.parent = AF; DG.location = (0, -.178, .315); DG.rotation_euler.x = math.pi / 2; tc_.materials.append(pan); tc_.body = '200°'
     laf = luz('Laf', 'POINT', (.60, -.36, Z + .22), 0, (1, .42, .08), .08); vap = []
     # cartel final
-    cart = vacio('cart', None, (0, -.16, Z)); cp = caja('cartel', (0, 0, .15), (.62, .010, .30), bla, cart, .004); cart.rotation_euler.x = math.radians(-14); tx = bpy.data.curves.new('tx', 'FONT'); tx.size = .058; tx.align_x = 'CENTER'; tx.align_y = 'CENTER'; tx.space_line = 1.05; tx.body = 'Gracias por\nlas croquetas.\nMenos polvorones.'
+    cart = vacio('cart', None, (0, -.16, Z)); cp = caja('cartel', (0, 0, .15), (.62, .010, .30), bla, cart, .004); cart.rotation_euler.x = math.radians(-14); tx = bpy.data.curves.new('tx', 'FONT'); tx.size = .046; tx.align_x = 'CENTER'; tx.align_y = 'CENTER'; tx.space_line = 1.05; tx.body = 'Gracias por\nlas croquetas.\nMenos polvorones.\nrecetasdeairfryer.com'
     FU = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'; tx.font = tc_.font = bpy.data.fonts.load(FU) if os.path.exists(FU) else tx.font; TXO = bpy.data.objects.new('tx', tx); N.C.objects.link(TXO); TXO.parent = cart; TXO.location = (0, -.007, .155); TXO.rotation_euler.x = math.pi / 2; tx.materials.append(mat('tinta', (.05, .07, .22), .7))
     # luces: noche azulada, guirnalda, pasillo y lámparas
-    luz('Lnoche', 'AREA', (-.55, 2.9, 1.6), 30, (.35, .52, 1), 1.0, (-.3, 0, .6)); luz('Lcam', 'AREA', (-1.3, -2.6, 2.5), 26, (.55, .68, 1), 1.6, (0, .4, .8)); luz('Lgui', 'AREA', (0, 1.9, 2.25), 14, (1, .60, .28), 2.2, (0, .5, .7)); LR = luz('Lrim', 'AREA', (1.6, 1.6, 2.0), 22, (1, .62, .32), .8, (0, .5, .9)); LP = luz('Lpas', 'SPOT', (-2.6, -1.5, 1.9), 0, (1, .80, .55), .15, (0, .6, .8), 60); LL = [luz('Llam', 'SPOT', (x, .1, 1.98), 0, (1, .80, .56), .10, (x, .2, 0), 120) for x in (-.5, .5)]; LF = luz('Lfr', 'AREA', (0, -2.8, 1.9), 0, (1, .84, .66), 1.6, (0, .5, .8))
-    XM, XG, XB = -.56, .0, .56; Y = .66; REYES = {'melchor': M, 'gaspar': G, 'baltasar': B}
+    luz('Lnoche', 'AREA', (-.55, 2.9, 1.6), 45, (.35, .52, 1), 1.0, (-.3, 0, .6)); luz('Lcam', 'AREA', (-1.3, -2.6, 2.5), 90, (.55, .68, 1), 1.6, (0, .4, .8)); luz('Lgui', 'AREA', (0, 1.9, 2.25), 24, (1, .60, .28), 2.2, (0, .5, .7)); LR = luz('Lrim', 'AREA', (1.6, 1.6, 2.0), 38, (1, .62, .32), .8, (0, .5, .9)); LP = luz('Lpas', 'SPOT', (-2.6, -1.5, 1.9), 0, (1, .80, .55), .15, (0, .6, .8), 60); LL = [luz('Llam', 'SPOT', (x, .1, 1.98), 0, (1, .80, .56), .10, (x, .2, 0), 120) for x in (-.5, .5)]; LF = luz('Lfr', 'AREA', (0, -2.8, 1.9), 0, (1, .84, .66), 1.6, (0, .5, .8))
+    XM, XG, XB = -.50, .0, .50; Y = .66; REYES = {'melchor': M, 'gaspar': G, 'baltasar': B}
 
     def noche(k):
         """k=0 a oscuras, k=1 con la luz encendida"""
-        emision(lam, 14 * k); LF.data.energy = 60 * k; LP.data.energy = 0
+        emision(lam, 14 * k); LF.data.energy = 48 * k; LP.data.energy = 0
         for l in LL: l.data.energy = 75 * k
 
     def aplica(T):
         pl, a, b = next((p for p in PL if p[1] <= T < p[2]), PL[-1]); t = T - a; bo = {k: boca_de(ENV.get(k, []), T) for k in REYES}
-        noche(0); emision(vent, 0); emision(pan, 5); laf.data.energy = ltu.data.energy = 0; AF.location = (.60, -.04, Z); caj.location.y = 0; tc_.body = '--'; plato.location = (0, -.12, Z); plato.rotation_euler = (0, 0, 0); tup.location = (.10, -.05, Z)
+        noche(0); emision(vent, 0); emision(pan, 5); laf.data.energy = ltu.data.energy = 0; AF.location = (.52, -.04, Z); caj.location.y = 0; tc_.body = '--'; plato.location = (0, -.12, Z); plato.rotation_euler = (0, 0, 0); tup.location = (.10, -.05, Z)
         for r in (M, G, B): ver(r.todo, True)
-        ver(arbol(cart), pl == 'J'); ver(arbol(plato), pl in 'ABCJ'); ver([nota], pl != 'J'); ver(arbol(tup), pl in 'DEF'); ver(CC, False); ver(K.todo, pl in 'ACHIJ')
-        m = dict(loc=(XM, Y, 0), giro=6, boca=bo['melchor'], parp=parpadeo(T), incl=1.5 * math.sin(T * 1.7)); g = dict(loc=(XG, Y + .05, 0), boca=bo['gaspar'], parp=parpadeo(T, .4), incl=1.5 * math.sin(T * 1.5 + 1)); q = dict(loc=(XB, Y, 0), giro=-6, boca=bo['baltasar'], parp=parpadeo(T, .7), incl=1.5 * math.sin(T * 1.6 + 2)); k = dict(loc=(-.52, 3.75, -.12), giro=0, mast=T * 7, cab=(4, 0, 0))
+        ver(arbol(cart), pl == 'J'); ver(arbol(plato), pl in 'ABCJ'); ver([nota], pl != 'J'); ver(arbol(tup), pl in 'DEF'); ver(arbol(caj), True); ver(CC, False); ver(K.todo, pl in 'ACHIJ')
+        m = dict(loc=(XM, Y, 0), giro=6, boca=bo['melchor'], parp=parpadeo(T), incl=1.5 * math.sin(T * 1.7)); g = dict(loc=(XG, Y + .05, 0), boca=bo['gaspar'], parp=parpadeo(T, .4), incl=1.5 * math.sin(T * 1.5 + 1)); q = dict(loc=(XB, Y, 0), giro=-6, boca=bo['baltasar'], parp=parpadeo(T, .7), incl=1.5 * math.sin(T * 1.6 + 2)); k = dict(loc=(-.52, 3.75, -.50), giro=0, mast=T * 7, cab=(4, 0, 0))
         borde = lambda x, z=Z + .02: (x, .36, z)
         if pl == 'A':   # asoman uno a uno por detrás de la isla
-            camara((0, -2.95 + .10 * suave(t, 0, 3), 1.42), (0, .4, .98), 38); sm, sg, sq = [mez(-1.02, 0, salto(t, v, .34)) for v in (-.16, .28, .62)]
+            camara((0, -2.75 + .22 * suave(t, 0, 3), 1.40), (0, .4, .96), 50); sm, sg, sq = [mez(-1.02, 0, salto(t, v, .34)) for v in (-.16, .28, .62)]
             mi = 24 * math.sin((t - .3) * 4.2)
             m.update(loc=(XM, Y, sm), cab=(4, mi * (1 - suave(t, .5, .7)) + 34 * suave(t, .5, .7) - 34 * suave(t, 1.05, 1.25), 0), ojos=(20 * math.sin(t * 5) * (t > 1.1), 0), cejas=(.2, .5), corona=0)
             g.update(loc=(XG, Y + .05, sg), cab=(4, -26 * math.sin((t - .6) * 5) * (1 - suave(t, 1.3, 1.6)) - 22 * suave(t, 1.5, 1.7), 4), cejas=(1, 0)); q.update(loc=(XB, Y, sq), cab=(4, 22 * math.sin((t - .9) * 4) * (1 - suave(t, 1.5, 1.8)) + 24 * suave(t, 1.6, 1.8), 0), cejas=(0, .6))
             m.update(L=borde(XM + .16, Z + .02 + min(0, sm)), R=(XM + .02, Y - .31, 1.03 + sm) if .45 < t < 1.2 else borde(XM - .17, Z + .02 + min(0, sm)), cierra=(.35, .8 if .45 < t < 1.2 else .35), palma=((0, -.2, -1), (1, 0, 0) if .45 < t < 1.2 else (0, -.2, -1)))
             for d, x, s_ in ((g, XG, sg), (q, XB, sq)): d.update(L=borde(x + .16, Z + .02 + min(0, s_)), R=borde(x - .16, Z + .02 + min(0, s_)), palma=((0, -.2, -1),) * 2, cierra=(.35, .35))
-            k.update(loc=(-.52, 3.75, mez(-1.3, -.12, suave(t, 1.9, 2.5))))
+            k.update(loc=(-.52, 3.75, mez(-1.5, -.50, suave(t, 1.9, 2.5))))
         elif pl == 'B':  # Gaspar levanta un polvorón
-            camara((.02, -1.35, 1.12), (0, .45, .93), 36); al = suave(t, .1, .45); p = V((.02, .16, mez(Z + .10, .88, al))); plato.location = p; plato.rotation_euler.x = math.radians(-24 * al)
+            camara((.02, -1.35, 1.12), (0, .45, .93), 36); al = suave(t, .1, .45); p = V((.02, .16, mez(Z + .10, .88, al))); plato.location = p; plato.rotation_euler.x = math.radians(20 * al)
             g.update(L=p + V((.17, .06, 0)), R=p + V((-.17, .06, 0)), cierra=(.55, .55), palma=((-1, 0, .3), (1, 0, .3)), cab=(12 - 14 * suave(t, 1.5, 1.8), 0, 7 * suave(t, 1.6, 1.9)), ojos=(0, -14 + 18 * suave(t, 1.5, 1.7)), cejas=(-.3, -.7), parp=max(.30, parpadeo(T))); m.update(loc=(XM - .06, Y + .05, 0), cab=(8, 34, 0)); q.update(loc=(XB + .06, Y + .05, 0), cab=(8, -34, 0))
         elif pl == 'C':  # queja de Melchor
             camara((-.42, -.92 + .22 * suave(t, 0, 3.6), 1.17), (-.52, .5, 1.08), 34); plato.location = (-.30, -.10, Z); q.update(loc=(XB + .3, Y, 0)); g.update(cab=(6, -30, 0), cejas=(-.4, -.6))
-            m.update(giro=2, cab=(2 + 4 * math.sin(t * 1.4), 5 * math.sin(t * 1.1), -5 + 3 * math.sin(t)), ojos=(0, 0), cejas=(.1, -.8), parp=max(.34, parpadeo(T)), R=(XM - .13, .32, .87 + .02 * math.sin(t * 7)), L=(XM + .17, .33, .80), cierra=(.5, .75), palma=((0, 0, 1), (.6, -.2, .7)))
+            m.update(giro=2, cab=(2 + 4 * math.sin(t * 1.4), 5 * math.sin(t * 1.1), -5 + 3 * math.sin(t)), ojos=(0, 0), cejas=(.1, -.8), parp=max(.34, parpadeo(T)), R=(XM - .21, .20, .83 + .035 * math.sin(t * 3.2)), L=(XM + .21, .20, .83 - .035 * math.sin(t * 3.2)), cierra=(.18, .18), palma=((0, 0, 1), (0, 0, 1)))
         elif pl == 'D':  # aparecen las croquetas
             ab = suave(t, .35, .8); camara((.05, -1.25 + .28 * suave(t, .6, 2.6), 1.15), (.03, .45, .92), 36); tup.location = (0, .15, .68); ltu.data.energy = 5.5 * ab; ltu.location = (0, .20, .80)
             g.update(R=(-.17, .22, .74), L=(.17, .22, .74), cierra=(.5, .5), palma=((-1, 0, .3), (1, 0, .3)), cab=(16 - 4 * ab, 0, 3 * math.sin(t * 2)), ojos=(0, -16), cejas=(1.2 * ab, -.5), parp=0); m.update(loc=(XM + .10 * ab, Y, 0), cab=(12, 40, -6 * ab), ojos=(10, -10), cejas=(1.2 * ab, 0), parp=0); q.update(loc=(XB - .10 * ab, Y, 0), cab=(12, -40, 6 * ab), ojos=(-10, -10), cejas=(1.2 * ab, 0), parp=0)
@@ -101,29 +101,29 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
             c2 = t > .82; camara((-.12, -.75, 1.17) if not c2 else (.52, -.72, 1.17), (XM, .55, 1.12) if not c2 else (XB, .55, 1.14), 30); tup.location = (0, .15, .68); ltu.data.energy = 3; ltu.location = (0, .2, .8)
             g.update(R=(-.17, .22, .74), L=(.17, .22, .74), cierra=(.5, .5), cab=(10, 0, 0)); m.update(giro=20, cab=(4, 0, 0), cejas=(.8, .4), ojos=(8, 0)); q.update(giro=0, cab=(-3 + 7 * suave(t, .95, 1.2), 0, 0), cejas=(-.2, .9), parp=.12)
         elif pl == 'F':  # a la freidora
-            z_ = suave(t, 0, 2.7); camara((.42, -1.42 + .2 * z_, 1.00), (.38, .1, .83), 37); me = suave(t, .55, .85); caj.location.y = -.26 * (1 - me); ver(CC, True); ver(arbol(tup), False); tc_.body = '--' if t < .95 else '200°' if t < 1.75 else '8:00'; on = suave(t, 1.75, 1.95); emision(vent, 5 * on); laf.data.energy = 2.6 * on
-            ap = suave(t, .8, 1.0) * (1 - suave(t, 1.9, 2.1)); pu = V((.60, -.235, Z + .315)); tq = .02 * (abs(t - 1.0) < .07 or abs(t - 1.75) < .07); g.update(loc=(.14, Y + .02, 0), giro=18, incl=10 * ap, L=V((.36, .22, .80)).lerp(pu + V((-.02, -.10 + tq, .01)), ap), cierra=(.0 if ap > .3 else .3, .4), palma=((0, .5, -1), None), cab=(14, 16, 0), ojos=(10, -12)); q.update(loc=(.72, Y + .06, 0), R=(.62, -.20, Z + .16).__class__((.52, .20, .98)) if False else (.50, .30, .98), cab=(20, -8, 0), ojos=(-6, -14), palma=(None, (0, -.3, -1))); m.update(loc=(-.40, Y + .06, 0), cab=(12, 30, 0), ojos=(14, -10))
+            z_ = suave(t, 0, 2.7); laf.location = (.52, -.40, Z + .2); camara((.34, -1.75 + .2 * z_, 1.06), (.32, .1, .86), 44); me = suave(t, .55, .85); caj.location.y = -.26 * (1 - me); ver(CC, True); ver(arbol(tup), False); tc_.body = '--' if t < .95 else '200°' if t < 1.75 else '8:00'; on = suave(t, 1.75, 1.95); emision(vent, 5 * on); laf.data.energy = 2.6 * on
+            ap = suave(t, .8, 1.0) * (1 - suave(t, 1.9, 2.1)); pu = V((.52, -.235, Z + .315)); tq = .02 * (abs(t - 1.0) < .07 or abs(t - 1.75) < .07); g.update(loc=(.14, Y + .02, 0), giro=18, incl=10 * ap, L=V((.36, .22, .80)).lerp(pu + V((-.02, -.10 + tq, .01)), ap), cierra=(.0 if ap > .3 else .3, .4), palma=((0, .5, -1), None), cab=(14, 16, 0), ojos=(10, -12)); q.update(loc=(.66, Y + .06, 0), cab=(20, -8, 0), ojos=(-6, -14)); m.update(loc=(-.34, Y + .06, 0), cab=(12, 30, 0), ojos=(14, -10))
         elif pl == 'G':  # hipnotizados
-            camara((0, -2.05 + .55 * suave(t, 0, 2.1), .98), (.0, .4, 1.0), 36); AF.location = (0, -.10, Z - .30); emision(vent, 6); laf.location = (0, -.50, .62); laf.data.energy = 7; la = 9 * math.sin(t * 2.4)
-            for d, x in ((m, -.47), (g, 0), (q, .47)): d.update(loc=(x, Y - .02, 0), giro=-x * 26, cab=(12, 0, la), ojos=(0, -10), parp=.0, cejas=(.7, -.2), L=(x + .13, .36, .74), R=(x - .13, .36, .74), cierra=(.7, .7), palma=((-1, 0, 0), (1, 0, 0)), boca=.28 + .1 * math.sin(t * 3))
-            tc_.body = f'{max(0, 8 - int(t * 4.4))}:{(59 - int(t * 260) % 60):02d}'; ver(arbol(caj), True); ver(CC, False)
+            camara((0, -2.05 + .30 * suave(t, 0, 3.1), 1.0), (.0, .4, .93), 47); AF.location = (0, -.10, Z - .30); emision(vent, 6); laf.location = (0, -.50, .62); laf.data.energy = 7; la = 9 * math.sin(t * 2.4)
+            for d, x in ((m, -.43), (g, 0), (q, .43)): d.update(loc=(x, Y - .02, 0), giro=-x * 26, cab=(12, 0, la), ojos=(0, -10), parp=.0, cejas=(.7, -.2), L=(x + .13, .36, .74), R=(x - .13, .36, .74), cierra=(.7, .7), palma=((-1, 0, 0), (1, 0, 0)), boca=max(.22 + .1 * math.sin(t * 3), bo['gaspar'] if d is g else 0))
+            tc_.body = f'{max(0, 8 - int(t * 2.7))}:{(59 - int(t * 160) % 60):02d}'; ver(arbol(caj), False)
         elif pl == 'H':  # ¡pi, pi, pi! y la voz del pasillo
-            camara((.0, -2.75, 1.36), (0, .4, .95), 38, 1.6 * math.sin(t * 60) * math.exp(-9 * t)); pi = t < .95; on = pi and int(t * 6.6) % 2 == 0; emision(vent, 9 if on else 1.5); laf.location = (.60, -.40, Z + .2); laf.data.energy = 9 if on else 1; tc_.body = '0:00' if on or not pi else ''; AF.location.x = .60 + .008 * math.sin(t * 90) * pi
+            camara((.0, -2.45, 1.36), (0, .4, .96), 50, 1.6 * math.sin(t * 60) * math.exp(-9 * t)); pi = t < .95; on = pi and int(t * 6.6) % 2 == 0; emision(vent, 9 if on else 1.5); laf.location = (.52, -.40, Z + .2); laf.data.energy = 9 if on else 1; tc_.body = '0:00' if on or not pi else ''; AF.location.x = .52 + .008 * math.sin(t * 90) * pi
             sus = salto(t, .06, .22); oi = suave(t, 1.05, 1.2); jp = .16 * math.sin(min(1, t / .32) * math.pi); LP.data.energy = 520 * suave(t, 2.05, 2.12)
-            m.update(loc=(XM, Y, jp), cab=(-8 * (1 - oi), 30 * (1 - oi) - 48 * oi, 0), parp=0, cejas=(1.5, -.3), boca=.9 * (1 - oi) + .25 * oi, corona=10 * jp, R=(XM - .24, .34, .66 + .52 * sus * (1 - oi) + .30 * oi), L=(XM + .22, .34, .66 + .50 * sus * (1 - oi) + .30 * oi), cierra=(.0, .0), palma=((0, -1, 0), (0, -1, 0)))
-            g.update(loc=(XG, Y + .05, jp * 1.2), cab=(-6 * (1 - oi), 26 * (1 - oi) - 50 * oi, 0), parp=0, cejas=(1.5, -.3), boca=.8 * (1 - oi) + .2 * oi, R=(XG - .15, .36, .66 + .44 * sus), L=(XG + .15, .36, .66 + .44 * sus), cierra=(.1, .1), palma=((-1, 0, 0), (1, 0, 0)))
+            m.update(loc=(XM, Y, jp), cab=(-8 * (1 - oi), 30 * (1 - oi) - 48 * oi, 0), parp=0, cejas=(1.5, -.3), boca=.9 * (1 - oi) + .25 * oi, corona=10 * jp, R=(XM - .27, .38, .66 + .40 * sus * (1 - oi) + .22 * oi), L=(XM + .25, .38, .66 + .38 * sus * (1 - oi) + .22 * oi), cierra=(.0, .0), palma=((0, -1, 0), (0, -1, 0)))
+            g.update(loc=(XG, Y + .05, jp * 1.2), cab=(-6 * (1 - oi), 26 * (1 - oi) - 50 * oi, 0), parp=0, cejas=(1.5, -.3), boca=.8 * (1 - oi) + .2 * oi, R=(XG - .20, .44, .66 + .30 * sus), L=(XG + .20, .44, .66 + .30 * sus), cierra=(.1, .1), palma=((-1, 0, 0), (1, 0, 0)))
             tapa = suave(t, .25, .45) * (1 - suave(t, 1.0, 1.2)); q.update(loc=(XB, Y, jp * .7), cab=(6 * tapa, 10 * (1 - oi) - 46 * oi, 0), parp=0, cejas=(1.4, .2), boca=.5 * (1 - oi), R=V((XB - .20, .36, 1.0)).lerp(V((XB - .13, .10, Z + .46)), tapa), L=V((XB + .22, .36, 1.0)).lerp(V((XB + .15, .10, Z + .46)), tapa), palma=((0, -.2, -1), (0, -.2, -1)), cierra=(.1, .1)); k.update(cab=(0, -30 * oi, 0), parp=.35 * (1 - sus))
         elif pl == 'I':  # el belén
-            lu = suave(t, 1.42, 1.46); noche(lu); LP.data.energy = 520 * (1 - lu); camara((0, -2.95 + .55 * suave(t, 1.6, 3.1), 1.38), (0, .4, .95), 38); po = suave(t, .95, 1.30); emision(vent, 1.5); tc_.body = '0:00'; caj.location.y = -.18; ver(CC, True)
+            lu = suave(t, 1.42, 1.46); noche(lu); LP.data.energy = 520 * (1 - lu); camara((0, -2.55 + .35 * suave(t, 1.6, 3.1), 1.38), (0, .4, .96), 50); po = suave(t, .95, 1.30); emision(vent, 1.5); tc_.body = '0:00'; caj.location.y = -.18; ver(CC, True)
             tb = 0 if t > 1.35 else 1
             m.update(cab=(3 * po, -30 * (1 - po) * tb, 9 * po), ojos=(-14 * (1 - po), 6 * po), parp=0, cejas=(.7, -.6 * po), incl=0, R=V((XM - .22, .36, .96)).lerp(V((XM - .035, .30, .86)), po), L=V((XM + .22, .36, .96)).lerp(V((XM + .035, .30, .86)), po), palma=((-1, 0, 0), (1, 0, 0)), cierra=(0, 0))
             hint = suave(t, 2.25, 2.4) * (1 - suave(t, 2.75, 2.9)); masc = 0 if t < 2.3 else .35 * abs(math.sin((t - 2.3) * 9)) * (t < 2.95)
             g.update(loc=(XG, Y + .05, 0), cab=(6 * po, 0, -8 * po), incl=0, parp=0, cejas=(1, -.5), ojos=(16 * hint, 0), R=(XG - .24, .40, .70 + .06 * po), L=(XG + .24, .40, .70 + .06 * po), palma=((-.2, -.5, 1), (.2, -.5, 1)), cierra=(.15, .15), boca=max(bo['gaspar'], masc)); q.update(cab=(-10 * po, 0, 6 * po), incl=0, parp=.0, ojos=(0, 12 * po), cejas=(.9, -.3), L=(XB + .13, .34, .93), R=(XB - .25, .32, mez(.9, 1.28, po)), palma=((0, 0, 1), (0, -1, 0)), cierra=(.3, .05))
-            e = suave(t, 1.75, 2.4); k.update(loc=(-.42, mez(3.75, 2.98, e), -.12), cab=(6 + 6 * e, 8 * e, 0), cuello=(.05, -.05 * e), parp=.45, mast=T * 9 if t > 2.3 else 0)
+            e = suave(t, 1.75, 2.4); k.update(loc=(-.42, mez(3.75, 3.02, e), -.42), cab=(6 + 6 * e, 8 * e, 0), cuello=(.05, -.05 * e), parp=.45, mast=T * 9 if t > 2.3 else 0)
         else:  # se han ido
-            noche(1); camara((0, -2.3 + .15 * suave(t, 0, 2), 1.14), (0, .2, .80), 37); plato.location = (-.55, -.04, Z); caj.location.y = -.16; tc_.body = '0:00'; emision(vent, 0)
+            noche(1); camara((0, -2.2 + .12 * suave(t, 0, 2), 1.16), (-.06, .4, .98), 47); plato.location = (-.55, -.04, Z); caj.location.y = -.16; tc_.body = '0:00'; emision(vent, 0)
             for r in (M, G, B): ver(r.todo, False)
-            e = salto(t, .55, .5); k.update(loc=(-.46, mez(3.9, 1.95, e), -.32), cab=(10, 6, 4 * math.sin(t * 3)), mast=T * 10, parp=.42, cuello=(0, -.12))
+            e = salto(t, .55, .5); k.update(loc=(-.50, mez(3.9, 2.88, e), -.40), cab=(6, 6, 4 * math.sin(t * 3)), mast=T * 10, parp=.42)
         M.pon(**m); G.pon(**g); B.pon(**q); K.pon(**k); return pl
 
     def cajas():

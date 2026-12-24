@@ -1,0 +1,34 @@
+name: Dibujar reels de Reyes
+
+# No publica nada: calcula los fotogramas de fabrica/reyes y los deja como artefactos.
+# render.txt: <reel> <escala%> <muestras> <inicio:fin:paso>
+on:
+  push:
+    branches: ['claude/**']
+    paths: [fabrica/reyes/render.txt]
+
+permissions:
+  contents: read
+
+jobs:
+  dibujar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxrender1 libxxf86vm1 libxfixes3 fonts-dejavu
+          pip install -q bpy==5.2.6 numpy
+          cd fabrica/reyes
+          read REEL ESC MU RANGO < render.txt
+          for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/32" | grep -a INFO | tail -2 & done
+          wait
+          ls "$RUNNER_TEMP/f" | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: "f${{ matrix.k }}", path: "${{ runner.temp }}/f", compression-level: 0}
