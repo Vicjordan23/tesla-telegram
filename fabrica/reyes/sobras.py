@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 25.0
-LINEAS = [('noeld', 0, 1, .4)]
+LINEAS = [('noeld', 20.34, 21.16, 0.4), ('pavod', 1.62, 2.48, 2.0), ('noeld', 21.52, 21.94, 3.7), ('pavod', 2.8, 3.6, 4.95), ('noeld', 21.52, 21.94, 7.0), ('pavod', 4.22, 5.12, 8.45), ('noeld', 22.48, 22.96, 9.9), ('pavod', 5.58, 6.45, 12.0), ('noeld', 23.48, 24.38, 15.0), ('pavod', 6.82, 11.06, 17.1)]
 PL = [('A', 0, 3.2), ('B', 3.2, 6.3), ('C', 6.3, 9.5), ('D', 9.5, 11.2), ('E', 11.2, 13.4), ('F', 13.4, 16.7), ('G', 16.7, 25.0)]
 CAMP = (1.95, 4.95, 8.45)   # cuándo se levanta la campana cada noche
 if __name__ == '__main__' or 'bpy' in sys.modules:

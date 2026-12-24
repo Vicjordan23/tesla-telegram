@@ -14,4 +14,4 @@ pon(mus, seg(midi([(i * .5, .3, n) for i, n in enumerate((67, 71, 74, 79, 74, 71
 pon(fx, subida(300, 900, .3), 14.5, .16); pon(fx, plas(), 14.9, .4)
 pon(fx, fru(.4), 17.3, .25); pon(mus, seg(midi([(0, .4, 72), (.5, .4, 67), (1, .9, 60)], 58, 150, 100), 1.4), 17.9, .22)
 remate(mus, fx, 19.4, 5.9, DECK, 200)
-cierra('guisante', mus, fx, DUR, LI, pan=dict(noele=.15, pavod=-.15))
+cierra('guisante', mus, fx, DUR, LI, pan=dict(noele=.15, pavoe=-.15))

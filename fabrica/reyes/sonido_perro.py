@@ -13,4 +13,4 @@ for i in range(6): pon(fx, plas(), 13.65 + i * .18, .2)   # pasos en la nieve
 for i in range(28): pon(fx, clic(2700 + 120 * (i % 2)), 14.6 + i * .055 + .28 * (i // 7), .045)   # tiritona
 pon(fx, bip(330, .35), 17.7, .13); pon(fx, plas(), 18.85, .3)
 remate(mus, fx, 19.4, 6.0, JINGLE2, 205)
-cierra('perro', mus, fx, DUR, LI, pan=dict(noeld=-.12, elfod=-.12, renoe=0, pavod=.2))
+cierra('perro', mus, fx, DUR, LI, pan=dict(noeld=-.12, noele=-.12, elfod=-.12, renoe=0, pavod=.2))
