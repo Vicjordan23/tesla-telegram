@@ -1,7 +1,7 @@
 """Rótulos de cada reel. Marcas: (desde, hasta, objeto, color, texto). Subtítulos: (desde, hasta, texto); «@» muestra la web destacada; un cuarto valor cambia la altura. y: altura de la web al final."""
 R, V, B = 'rojo', 'verde', 'blanco'
 REELS = {
-    'recetas': dict(cam='CÁMARA COCINA', hora='03:47', color=(255, 170, 40), web='recetasdeairfryer.com', tg='@recetasdeairfryer_es', gancho=('LA CÁMARA DE MI COCINA', 'LA NOCHE DE REYES'), hasta=3.3, cortes=(3.4, 5.6, 9.2, 11.8, 12.62, 13.6, 17.2, 20.3, 24.0, 27.2),
+    'recetas': dict(cam='CÁMARA COCINA', luz=.86, hora='03:47', color=(255, 170, 40), web='recetasdeairfryer.com', tg='@recetasdeairfryer_es', gancho=('LA CÁMARA DE MI COCINA', 'LA NOCHE DE REYES'), hasta=3.3, cortes=(3.4, 5.6, 9.2, 11.8, 12.62, 13.6, 17.2, 20.3, 24.0, 27.2),
         marcas=[(1.5, 3.4, 'baltasar', V, 'REY MAGO 99 %'), (3.95, 5.6, 'plato', R, 'POLVORONES. OTRA VEZ'), (9.95, 11.8, 'tup', V, 'CROQUETAS 100 %'), (12.75, 13.6, 'cbaltasar', R, 'HAMBRE 97 %'), (18.3, 20.3, 'cmelchor', R, 'HIPNOTIZADO'), (25.75, 27.1, 'trio', V, 'FIGURAS DE BELÉN 100 %')],
         subs=[(.55, 1.12, '¡Chsss!'), (1.15, 2.25, 'Dejamos los regalos'), (2.25, 3.35, 'y nos vamos'), (3.75, 5.55, 'Otra vez polvorones…'), (5.75, 7.35, 'Dos mil años…'), (7.35, 9.15, 'comiendo polvorones'), (9.95, 11.7, 'Hay… croquetas', 1190), (11.95, 12.6, '¿Cuántas?'), (12.75, 13.5, 'Todas.'), (13.95, 14.95, '200 grados'), (14.95, 15.9, '8 minutos'), (16.35, 17.0, 'Lo pone en'), (17.0, 20.25, '@'), (21.0, 22.0, '¿Mamá?'), (22.0, 24.0, '¡Hay alguien en la cocina!'), (24.25, 24.75, '¡Quietos!'), (24.75, 25.6, 'Somos el belén')],
         cta=('Mándaselo a quien hace', 'las mejores croquetas'), final=27.75, y=905),

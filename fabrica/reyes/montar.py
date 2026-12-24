@@ -66,6 +66,7 @@ def pildora(d, y, k=1.):
 def cuadro(f):
     t = f / FPS; vin, gr = capas(); j = json.load(open(f'{FR}/{f:04d}.json')); im = Image.open(f'{FR}/{f:04d}.jpg').convert('RGB').resize((A, H), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.2, 60, 2))
     r, g, b = im.split(); im = Image.merge('RGB', (ImageChops.offset(r, 1, 0), g, b)); im = ImageChops.add(ImageChops.multiply(im, vin), gr[f % 6], 1, -128)
+    if 'luz' in C: im = im.point([round(255 * (i / 255) ** C['luz']) for i in range(256)] * 3) # aclara las escenas oscuras
     for c in C['cortes']:
         if 0 <= t - c < .08: # fallo breve de señal en cada corte
             rn = np.random.default_rng(f); a = np.asarray(im).copy()

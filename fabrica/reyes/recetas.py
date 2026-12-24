@@ -106,7 +106,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
         elif pl == 'G':  # hipnotizados
             camara((0, -2.05 + .30 * suave(t, 0, 3.1), 1.0), (.0, .4, .93), 47); AF.location = (0, -.10, Z - .30); emision(vent, 6); laf.location = (0, -.50, .62); laf.data.energy = 7; la = 9 * math.sin(t * 2.4)
             for d, x in ((m, -.43), (g, 0), (q, .43)): d.update(loc=(x, Y - .02, 0), giro=-x * 26, cab=(12, 0, la), ojos=(0, -10), parp=.0, cejas=(.7, -.2), L=(x + .13, .36, .74), R=(x - .13, .36, .74), cierra=(.7, .7), palma=((-1, 0, 0), (1, 0, 0)), boca=max(.22 + .1 * math.sin(t * 3), bo['gaspar'] if d is g else 0))
-            tc_.body = f'{max(0, 8 - int(t * 2.7))}:{(59 - int(t * 160) % 60):02d}'; ver(arbol(caj), False)
+            tc_.body = '8:00' if t * 2.7 < 1 else f'{max(0, 8 - int(t * 2.7))}:{(59 - int(t * 160) % 60):02d}'; ver(arbol(caj), False)
         elif pl == 'H':  # ¡pi, pi, pi! y la voz del pasillo
             camara((.0, -2.45, 1.36), (0, .4, .96), 50, 1.6 * math.sin(t * 60) * math.exp(-9 * t)); pi = t < .95; on = pi and int(t * 6.6) % 2 == 0; emision(vent, 9 if on else 1.5); laf.location = (.52, -.40, Z + .2); laf.data.energy = 9 if on else 1; tc_.body = '0:00' if on or not pi else ''; AF.location.x = .52 + .008 * math.sin(t * 90) * pi
             sus = salto(t, .06, .22); oi = suave(t, 1.05, 1.2); jp = .16 * math.sin(min(1, t / .32) * math.pi); LP.data.energy = 520 * suave(t, 2.05, 2.12)
@@ -116,7 +116,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
         elif pl == 'I':  # el belén
             lu = suave(t, 1.42, 1.46); noche(lu); LP.data.energy = 520 * (1 - lu); camara((0, -2.55 + .35 * suave(t, 1.6, 3.1), 1.38), (0, .4, .96), 50); po = suave(t, .95, 1.30); emision(vent, 1.5); tc_.body = '0:00'; caj.location.y = -.18; ver(CC, True)
             tb = 0 if t > 1.35 else 1
-            m.update(cab=(3 * po, -30 * (1 - po) * tb, 9 * po), ojos=(-14 * (1 - po), 6 * po), parp=0, cejas=(.7, -.6 * po), incl=0, R=V((XM - .22, .36, .96)).lerp(V((XM - .035, .30, .86)), po), L=V((XM + .22, .36, .96)).lerp(V((XM + .035, .30, .86)), po), palma=((-1, 0, 0), (1, 0, 0)), cierra=(0, 0))
+            m.update(cab=(3 * po, -30 * (1 - po) * tb, 9 * po), ojos=(-14 * (1 - po), 6 * po), parp=0, cejas=(.7, -.6 * po), incl=0, R=V((XM - .22, .36, .96)).lerp(V((XM - .088, .30, .84)), po), L=V((XM + .22, .36, .96)).lerp(V((XM + .088, .27, .85)), po), palma=((-1, 0, 0), (1, 0, 0)), cierra=(.8 * po, .8 * po))
             hint = suave(t, 2.25, 2.4) * (1 - suave(t, 2.75, 2.9)); masc = 0 if t < 2.3 else .35 * abs(math.sin((t - 2.3) * 9)) * (t < 2.95)
             g.update(loc=(XG, Y + .05, 0), cab=(6 * po, 0, -8 * po), incl=0, parp=0, cejas=(1, -.5), ojos=(16 * hint, 0), R=(XG - .24, .40, .70 + .06 * po), L=(XG + .24, .40, .70 + .06 * po), palma=((-.2, -.5, 1), (.2, -.5, 1)), cierra=(.15, .15), boca=max(bo['gaspar'], masc)); q.update(cab=(-10 * po, 0, 6 * po), incl=0, parp=.0, ojos=(0, 12 * po), cejas=(.9, -.3), L=(XB + .13, .34, .93), R=(XB - .25, .32, mez(.9, 1.28, po)), palma=((0, 0, 1), (0, -1, 0)), cierra=(.3, .05))
             e = suave(t, 1.75, 2.4); k.update(loc=(-.42, mez(3.75, 3.02, e), -.42), cab=(6 + 6 * e, 8 * e, 0), cuello=(.05, -.05 * e), parp=.45, mast=T * 9 if t > 2.3 else 0)
