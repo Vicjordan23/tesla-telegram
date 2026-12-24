@@ -1,5 +1,5 @@
 """Rótulos, filtro de cámara y montaje. Uso: montar.py <reel> <fotogramas> <audio.wav> <salida.mp4> [f1,f2 para fotos sueltas]"""
-import sys, os, json, math, subprocess, importlib, re, numpy as np
+import time, sys, os, json, math, subprocess, importlib, re, numpy as np
 from functools import lru_cache
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
@@ -76,7 +76,7 @@ def cuadro(f):
     d.rounded_rectangle((36, 196, A - 36, 306), 22, fill=(8, 10, 14, 170))
     if int(t * 2) % 2 == 0: d.ellipse((62, 216, 92, 246), fill=(*COL['rojo'], 255))
     d.text((108, 231), C['cam'], font=fu(36, 800), fill=BL, anchor='lm'); d.text((62, 277), C['web'], font=fu(32, 800), fill=(*C['color'], 255), anchor='lm')
-    d.text((A - 62, 231), f"{C['hora']}:{10 + int(t):02d}", font=mo(36), fill=BL, anchor='rm'); d.text((A - 62, 277), next((x for a_, x in reversed(C.get('fechas', ())) if t >= a_), C.get('fecha', '06/01/2027')), font=mo(26), fill=(215, 220, 230, 255), anchor='rm')
+    d.text((A - 62, 231), (time.strftime('%H:%M:%S', time.gmtime(C['reloj'] + t)) if 'reloj' in C else f"{C['hora']}:{10 + int(t):02d}"), font=mo(36), fill=BL, anchor='rm'); d.text((A - 62, 277), next((x for a_, x in reversed(C.get('fechas', ())) if t >= a_), C.get('fecha', '06/01/2027')), font=mo(26), fill=(215, 220, 230, 255), anchor='rm')
     for a_, b_, k, co, et in C['marcas']:
         if a_ <= t < b_ and (t > a_ + .3 or int(t * 15) % 2 == 0): q = caja(j, k); q and marco(d, q, COL[co], et)
     for a_, b_, p in C.get('bateria', ()):

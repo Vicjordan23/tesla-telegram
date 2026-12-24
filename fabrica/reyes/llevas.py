@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.5
-LINEAS = [('elfoi', 3.6, 4.8, 0.5), ('noell', 9, 11, 2.2), ('elfoi', 5.2, 6.4, 11.6), ('noell', 11.4, 13.6, 14.6), ('noell', 14, 16.6, 20.3)]
+LINEAS = [('elfoi', 4.53, 5.7, 0.4), ('noell', 10.25, 11.93, 2.2), ('elfoi', 6.2, 7.51, 11.35), ('noell', 12.86, 13.25, 13.6), ('noell', 14.56, 15.89, 14.6), ('noell', 16.59, 19.57, 20.3)]
 PL = [('A', 0, 2.0), ('B', 2.0, 4.6), ('C', 4.6, 11.2), ('D', 11.2, 13.0), ('E', 13.0, 14.4), ('F', 14.4, 17.2), ('G', 17.2, 20.0), ('H', 20.0, 26.5)]
 SUBE = [4.75, 6.05, 7.35, 8.65, 9.95]   # se van subiendo: duende, reno, pavo, Melchor y el robot
 if __name__ == '__main__' or 'bpy' in sys.modules:
