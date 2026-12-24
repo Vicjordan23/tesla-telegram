@@ -89,18 +89,18 @@ def cuadro(f):
             f_ = fu(ti); w = d.textlength(tx, font=f_); d.rounded_rectangle((A / 2 - w / 2 - 26, y - ti * .66, A / 2 + w / 2 + 26, y + ti * .66), 16, fill=(10, 10, 14, 235)); d.text((A / 2, y), tx, font=f_, fill=(*(AMA if i else COL['blanco']), 255), anchor='mm'); y += ti * 1.42
     fin = t >= C['final']; act = [x for x in C['subs'] if x[0] <= t < x[1]]
     if act:
-        a0, _, tx = act[-1]; k = pop(t, a0)
-        if tx == '@': pildora(d, 1360, max(.2, k))
+        a0, _, tx, *alto = act[-1]; k = pop(t, a0)
+        if tx == '@': pildora(d, 1325, max(.2, k))
         else:
             f_ = fu(int(86 * max(.3, k))); lin = []
             for p in tx.split():
                 if lin and d.textlength(lin[-1] + ' ' + p, font=f_) < 840: lin[-1] += ' ' + p
                 else: lin.append(p)
-            y = (1130 if fin else 1385) - (len(lin) - 1) * 50
+            y = (alto[0] if alto else 1130 if fin else 1385) - (len(lin) - 1) * 50
             for l in lin: d.text((A / 2, y), l, font=f_, fill=(*AMA, 255), anchor='mm', stroke_width=11, stroke_fill=(0, 0, 0, 255)); y += 100
     if fin:
         for i, l in enumerate(C['cta']): d.text((A / 2, 402 + i * 80), l, font=fu(66), fill=BL if i == 0 else (*AMA, 255), anchor='mm', stroke_width=9, stroke_fill=(0, 0, 0, 255))
-        k = pop(t, C['final']); pildora(d, 1290, max(.2, k)); f_ = fu(46, 800); w = d.textlength(C['tg'], font=f_) + 92; x = A / 2 - w / 2; y = 1425
+        k = pop(t, C['final']); y = C.get('y', 1290); pildora(d, y, max(.2, k)); f_ = fu(46, 800); w = d.textlength(C['tg'], font=f_) + 92; x = A / 2 - w / 2; y += 130
         d.rounded_rectangle((x - 24, y - 46, x + w + 28, y + 46), 46, fill=(255, 255, 255, 245)); avion(d, x + 26, y, 34); d.text((x + 82, y), C['tg'], font=f_, fill=(20, 24, 32, 255), anchor='lm')
     im.paste(o, (0, 0), o); return im.tobytes()
 
