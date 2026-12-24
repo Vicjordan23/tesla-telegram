@@ -10,7 +10,6 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
     import nucleo as N
     nueva((.012, .022, .065), 1); S = N.S; P = papa_noel(); E = duende(); R = Reno('reno', (.55, .03, .05), (.85, .02, .02), brilla=1.2); ENV = json.load(open(AQUI + '/bocas_actualiza.json'))
     K = tejado(); globals().update(vars(K))
-    def gorra(r, z, w, y=.0): return fundir('acum', [((0, y, z), (w, w * .9, .045)), ((w * .45, y, z + .02), (w * .55, w * .6, .05)), ((-w * .4, y + .01, z + .015), (w * .6, w * .6, .045))], nie, r.c, .010, 5)
     AC = [gorra(P, .355, .13, .02), gorra(E, .335, .125, .01), gorra(R, .315, .10)] + [fundir('acumh', [((s_ * .16, .0, .425), (.10, .10, .05)), ((s_ * .20, -.02, .40), (.07, .09, .045))], nie, r.t, .012, 5) for r in (P, E, R) for s_ in (-1, 1)] + [fundir('acumt', [((-.86, y, 1.12), (.10, .10, .05)) for y in (-.3, -.1, .1, .3)] + [((.90, y, .90), (.09, .10, .05)) for y in (-.3, -.1, .1, .3)], nie, TR, .015, 5)]
 
     def aplica(T):

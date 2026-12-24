@@ -41,6 +41,8 @@ def tejado():
     # luces: luna, relleno cálido, pantalla y contraluz
     luz('Llun', 'AREA', (4, 5, 6.5), 330, (.55, .70, 1), 2.4, (0, .3, .6)); luz('Lfri', 'AREA', (-4, -4, 5), 130, (.50, .65, 1), 3, (0, .3, .7)); LF = luz('Lcal', 'AREA', (1.6, -3.0, 2.2), 78, (1, .82, .62), 1.4, (0, .4, .9)); LP = luz('Lpan', 'AREA', (.42, -.28, 1.05), 5, (.45, .75, 1), .35, (-.3, .1, 1.1)); luz('Lchi', 'POINT', (-1.0, 1.7, .7), 14, (1, .60, .28), .3)
 
+    def gorra(r, z, w, y=.0): return fundir('acum', [((0, y, z), (w, w * .9, .045)), ((w * .45, y, z + .02), (w * .55, w * .6, .05)), ((-w * .4, y + .01, z + .015), (w * .6, w * .6, .045))], nie, r.c, .010, 5)
+
     def nieva(T, y=None):
         """coloca los copos; con `y` esconde los que quedan por delante de esa distancia"""
         for i, o in enumerate(CO): p, q, v, f = cq[i]; o.location = (-2.6 + 5.2 * p + .12 * math.sin(T * 1.3 + 9 * f), -.9 + 3.6 * q, 3.0 * ((v - T * (.16 + .08 * f)) % 1)); o.hide_render = y is not None and o.location.y < y
