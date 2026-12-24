@@ -121,3 +121,12 @@ class Robot:
     def pon(s, loc=(0, 0, 0), giro=0, on=0, t=0, tumba=0):
         g = math.radians; k = on; s.r.location = V(loc) + V((0, 0, .018 * abs(math.sin(t * 17)) * k)); s.r.rotation_euler = (g(tumba), g(5 * math.sin(t * 17) * k), g(giro + 9 * math.sin(t * 8.5) * k)); s.c.rotation_euler = (0, 0, g(28 * math.sin(t * 12) * k)); s.br['L'].rotation_euler.x = g(-90 + 80 * math.sin(t * 17)) * k; s.br['R'].rotation_euler.x = g(-90 - 80 * math.sin(t * 17)) * k
         emision(s.luz, 7 * k * (.6 + .4 * math.sin(t * 25))); s.boc.scale = (1, 1, 1 + 1.6 * abs(math.sin(t * 20)) * k); return s
+
+
+def monigote(par, y=.262, z=.20):
+    """muñeco de papel de los Santos Inocentes, pegado en la espalda"""
+    MO = vacio('moni', par, (0, y, z)); pa = mat('papelm', (.95, .95, .92), .8, em=.08); tn = mat('tintam', (.03, .03, .035), .6)
+    pts = [(-.035, .15), (-.045, .20), (-.02, .24), (.02, .24), (.045, .20), (.035, .15), (.13, .13), (.13, .08), (.045, .08), (.045, .0), (.08, -.14), (.025, -.14), (0, -.03), (-.025, -.14), (-.08, -.14), (-.045, .0), (-.045, .08), (-.13, .08), (-.13, .13)]
+    o = malla('mon', [(x, 0, z_) for x, z_ in pts], [tuple(range(len(pts)))], pa, MO, False); m = o.modifiers.new('s', 'SOLIDIFY'); m.thickness = .004
+    for x in (-.017, .017): esf('mo', (x, .004, .205), (.006, .003, .008), tn, MO, 10)
+    b = Tubo('mob', tn, 12, 8); b.o.parent = MO; b.pon([(-.02, .005, .182), (0, .005, .172), (.02, .005, .182)], [.003]); return MO

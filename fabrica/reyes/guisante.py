@@ -20,12 +20,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
     P2 = vacio('platoc', None, (-.02, -.17, Z)); torno('pl', perfil, bla, P2, 48)
     for i in range(16): a = i * 2.4; r = .036 * math.sqrt(i % 9); o = esf('cr', (r * math.cos(a), r * math.sin(a), .034 + .038 * (i // 9)), (.028, .046, .027), dor, P2, 20); o.rotation_euler.z = a * 1.7
     GO = vacio('toque', A.c, (0, .012, .085)); tela = mat('tela', (.88, .88, .86), .85, sheen=.4); torno('to1', [(.082, -.02), (.086, .055)], tela, GO, 40, grosor=.006); fundir('to2', [((.055 * math.cos(a), .055 * math.sin(a), .085), (.052, .052, .045)) for a in np.linspace(0, 6.28, 8)[:-1]] + [((0, 0, .10), (.07, .07, .05))], tela, GO, .008, 3)
-    # monigote de los Inocentes: un muñeco de papel pegado en la espalda
-    MO = vacio('moni', P.t, (0, .262, .20)); pa = mat('papelm', (.95, .95, .92), .8, em=.08); pts = [(-.035, .15), (-.045, .20), (-.02, .24), (.02, .24), (.045, .20), (.035, .15), (.13, .13), (.13, .08), (.045, .08), (.045, .0), (.08, -.14), (.025, -.14), (0, -.03), (-.025, -.14), (-.08, -.14), (-.045, .0), (-.045, .08), (-.13, .08), (-.13, .13)]
-    o = malla('mon', [(x, 0, z) for x, z in pts], [tuple(range(len(pts)))], pa, MO, False); m_ = o.modifiers.new('s', 'SOLIDIFY'); m_.thickness = .004
-    tn = mat('tintam', (.03, .03, .035), .6)
-    for x in (-.017, .017): esf('mo', (x, .004, .205), (.006, .003, .008), tn, MO, 10)
-    b_ = Tubo('mob', tn, 12, 8); b_.o.parent = MO; b_.pon([(-.02, .005, .182), (0, .005, .172), (.02, .005, .182)], [.003])
+    MO = monigote(P.t)
     luz('Lfre2', 'AREA', (-.8, -3.2, 2.0), 34, (1, .86, .70), 1.6, (0, .2, .9))
 
     def aplica(T):

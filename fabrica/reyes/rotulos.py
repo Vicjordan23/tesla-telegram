@@ -61,4 +61,13 @@ REELS = {
     'hasta': dict(cam='CÁMARA DEL TEJADO', luz=.86, hora='23:58', fecha='24/12/2026', fechas=((8.8, '27/12/2026'), (9.75, '31/12/2026'), (10.7, '02/01/2027'), (11.65, '05/01/2027')), color=(70, 235, 130), web='chollovoltio.es', tg='@CholloVoltio', gancho=('CARGAR EN UN', 'ENCHUFE NORMAL'), hasta=3.7, cortes=(3.7, 5.7, 7.0, 8.8, 9.75, 10.7, 11.65, 12.6, 15.0, 17.0, 19.2),
         marcas=[(2.9, 3.65, 'ench', B, '2,3 kW')],
         subs=[], cta=('Mándaselo a quien carga', 'en un enchufe normal'), final=24.0, y=1290),
+    # ---- 28/12, Santos Inocentes
+    'guisante': dict(cam='CÁMARA COCINA', luz=.92, hora='14:05', fecha='28/12/2026', color=(255, 170, 40), web='recetasdeairfryer.com', tg='@recetasdeairfryer_es', gancho=('PRIMER DÍA', 'DE DIETA'), hasta=1.7, cortes=(3.0, 5.4, 8.4, 12.0, 14.4, 17.2, 19.4),
+        marcas=[(3.2, 4.0, 'guis', R, 'COMIDA COMPLETA'), (8.8, 10.0, 'hnoel', B, 'VALOR 100 %'), (17.95, 19.35, 'moni', R, 'INOCENTE')], subs=[], cta=('Mándaselo a quien', 'empieza hoy la dieta'), final=24.0, y=1290),
+    'freno': dict(cam='CÁMARA DEL TEJADO', luz=.86, hora='22:28', fecha='28/12/2026', color=(255, 90, 90), web='chollesla.es', tg='@teslaaccesorios', gancho=('EL FRENO AHORA VA', 'POR SUSCRIPCIÓN'), hasta=3.4, cortes=(3.4, 5.3, 6.6, 8.6, 10.6, 13.0, 15.2, 17.2, 19.4),
+        marcas=[(9.4, 10.55, 'hreno', B, 'AGUANTA LA RISA'), (11.2, 12.9, 'cart', R, 'VACÍA'), (16.0, 17.15, 'moni', R, 'INOCENTE')], subs=[], cta=('Mándaselo a quien ya', 'paga suscripción por todo'), final=24.0, y=1290),
+    'gasoil': dict(cam='CÁMARA DEL TEJADO', luz=.86, hora='07:40', fecha='28/12/2026', color=(70, 235, 130), web='chollovoltio.es', tg='@CholloVoltio', gancho=('LE HA ECHADO DIÉSEL', 'A UN ELÉCTRICO'), hasta=3.2, cortes=(3.2, 5.2, 7.8, 8.8, 10.4, 13.6, 16.4, 18.0, 19.6),
+        marcas=[(7.95, 8.75, 'toma', R, 'ESTO NO VA AQUÍ'), (17.1, 17.95, 'moni', R, 'INOCENTE')], subs=[], cta=('Mándaselo a quien aún', 'pregunta dónde se le echa'), final=24.0, y=1290),
+    'mueble': dict(cam='CÁMARA SALÓN', luz=.95, hora='16:00', fecha='28/12/2026', color=(255, 190, 30), web='chollobrico.es', tg='@chollobrico_es', gancho=('SE MONTA', 'EN 5 MINUTOS'), hasta=3.2, cortes=(3.2, 4.8, 6.0, 7.2, 8.4, 10.8, 13.2, 15.0, 16.2, 18.4, 20.0),
+        marcas=[(9.9, 10.75, 'balda', R, 'SOBRA'), (17.4, 18.35, 'mueble', R, 'TERMINADO')], subs=[(4.85, 5.95, '1 hora después', 480), (6.05, 7.15, '5 horas después', 480), (7.25, 8.35, 'Las 3 de la mañana', 480)], cta=('Mándaselo a quien', 'nunca lee las instrucciones'), final=24.4, y=1290),
 }
