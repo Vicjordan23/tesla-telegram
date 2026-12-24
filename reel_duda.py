@@ -71,6 +71,7 @@ def guion(hoy, duda, carpeta):
 
 def montar(hoy, destino, solo=None):
     """Monta el vídeo en `destino` y devuelve (textos por red, título de YouTube)."""
+    from PIL import Image, ImageOps
     from publicar_reels import seccion
     duda = next(d for d in dudas() if d["slug"] == solo) if solo else elegir(hoy)
     nombre = "duda-" + duda["slug"]
@@ -78,7 +79,10 @@ def montar(hoy, destino, solo=None):
     shutil.rmtree(carpeta, ignore_errors=True)
     (carpeta / "fotos").mkdir(parents=True)
     for k in range(1, 5):
-        shutil.copy(DUDAS / "capturas" / f"{duda['slug']}-{k}.jpg", carpeta / "fotos" / f"a{k:02d}.jpg")
+        foto = Image.open(DUDAS / "capturas" / f"{duda['slug']}-{k}.jpg").convert("RGB")
+        if k < 4:  # margen blanco: el montador mueve la foto y cortaba el texto por los lados
+            foto = ImageOps.expand(foto, (100, 80), "white")
+        foto.save(carpeta / "fotos" / f"a{k:02d}.jpg", quality=90)
     g = guion(hoy, duda, carpeta)
     (carpeta / "guion.json").write_text(json.dumps(g, ensure_ascii=False, indent=1), encoding="utf-8")
     base = FABRICA / "PUBLICAR" / f"real-{nombre}"

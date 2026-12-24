@@ -38,4 +38,4 @@ jobs:
           git add -A
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Prueba de reel"
           git -c http.https://github.com/.extraheader="$AUTH" push -qf "$URL" prueba
-# voz arreglada 12/12
+# voz arreglada 12/12; reel de dudas 24/12
