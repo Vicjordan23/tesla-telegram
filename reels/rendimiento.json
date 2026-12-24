@@ -17,46 +17,46 @@
  "dia-2026-12-18-1-B0DKNH9MVF": {
   "fecha": "2026-12-18T12:01:00+00:00",
   "facebook": 0,
-  "instagram": 122
+  "instagram": 123
  },
  "dia-2026-12-18-2-B0H51XRJGT": {
   "fecha": "2026-12-18T18:01:00+00:00",
-  "facebook": 214,
+  "facebook": 216,
   "instagram": 100
  },
  "dia-2026-12-18-3-B0GKJHR7F3": {
   "fecha": "2026-12-18T21:01:00+00:00",
-  "facebook": 211,
+  "facebook": 213,
   "instagram": 148
  },
  "dia-2026-12-19-1-B0CRR369BM": {
   "fecha": "2026-12-19T12:01:00+00:00",
   "facebook": 238,
-  "instagram": 123
+  "instagram": 124
  },
  "dia-2026-12-19-2-B0CQP99M9F": {
   "fecha": "2026-12-19T18:01:00+00:00",
   "facebook": 249,
-  "instagram": 125
+  "instagram": 127
  },
  "dia-2026-12-19-3-B0HPSGHTDQ": {
   "fecha": "2026-12-19T20:01:00+00:00",
   "facebook": 233,
-  "instagram": 131
+  "instagram": 132
  },
  "dia-2026-12-20-1-B0FC21DNGX": {
   "fecha": "2026-12-20T12:01:00+00:00",
   "facebook": 215,
-  "instagram": 94
+  "instagram": 95
  },
  "dia-2026-12-20-2-B0DJTYBY2W": {
   "fecha": "2026-12-20T18:01:00+00:00",
-  "facebook": 204,
-  "instagram": 127
+  "facebook": 205,
+  "instagram": 129
  },
  "dia-2026-12-20-3-B0G2MFKWWF": {
   "fecha": "2026-12-20T20:01:00+00:00",
-  "facebook": 230,
+  "facebook": 231,
   "instagram": 166
  },
  "dia-2026-12-21-1-B0BNBR336V": {
@@ -81,7 +81,7 @@
  },
  "dia-2026-12-22-2-B0H36TQKXN": {
   "fecha": "2026-12-22T18:02:00+00:00",
-  "facebook": 250,
+  "facebook": 251,
   "instagram": 146
  },
  "dia-2026-12-22-3-B0FC21DNGX": {
@@ -97,21 +97,36 @@
  "dia-2026-12-23-2-B0FC21DNGX": {
   "fecha": "2026-12-23T18:01:00+00:00",
   "facebook": 228,
-  "instagram": 96
+  "instagram": 113
  },
  "dia-2026-12-23-3-B0DJTYBY2W": {
   "fecha": "2026-12-23T20:01:00+00:00",
-  "facebook": 202,
-  "instagram": 85
+  "facebook": 208,
+  "instagram": 120
+ },
+ "dia-2026-12-24-1-ESPACIO": {
+  "fecha": "2026-12-24T12:02:00+00:00",
+  "facebook": 243,
+  "instagram": 146
+ },
+ "dia-2026-12-24-2-B0FC21DNGX": {
+  "fecha": "2026-12-24T18:01:00+00:00",
+  "facebook": 94,
+  "instagram": 60
+ },
+ "dia-2026-12-24-3-B0DJTYBY2W": {
+  "fecha": "2026-12-24T20:09:00+00:00",
+  "facebook": 20,
+  "instagram": 74
  },
  "espacio-2026-12-22": {
   "fecha": "2026-12-22T10:01:00+00:00",
   "facebook": 237,
-  "instagram": 160
+  "instagram": 161
  },
  "video-centinela": {
   "fecha": "2026-12-24T10:01:00+00:00",
-  "facebook": 73,
-  "instagram": 144
+  "facebook": 299,
+  "instagram": 1882
  }
 }
