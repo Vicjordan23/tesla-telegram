@@ -7,5 +7,72 @@
    "Han sido las zanahorias.",
    "Las zanahorias."
   ]
+ },
+ "noeld": {
+  "voz": "Algenib",
+  "estilo": "Papá Noel mayor, voz grave, cálida, seria y muy cansada. Comedia española seca, natural, ritmo ágil. Dice las direcciones de las webs claras y seguidas, pronunciando «air fraier» y «cho-yes-la».",
+  "lineas": [
+   "Vuelvo enseguida. Te dejo en modo perro.",
+   "¿Y yo?",
+   "Lo enchufo aquí, y en un rato nos vamos.",
+   "Hasta Reyes.",
+   "Al ochenta por ciento.",
+   "Un cargador de pared, en chollo voltio punto es.",
+   "Pásame la llave del diez.",
+   "La del diez.",
+   "Nunca está.",
+   "Herramientas, en chollo brico punto es.",
+   "¿Qué hay de cenar?",
+   "¿Y hoy?",
+   "¡Por fin!",
+   "Están buenísimas."
+  ]
+ },
+ "elfod": {
+  "voz": "Puck",
+  "estilo": "Duende joven ayudante de Papá Noel, voz aguda, nerviosa y rápida, comedia española, casi susurrando.",
+  "lineas": [
+   "¡Anda, veintiún grados!",
+   "¿Queda sitio?",
+   "Jefe, ¿cuánto le queda?",
+   "La del ocho, la del nueve, la del once…",
+   "No está."
+  ]
+ },
+ "renoe": {
+  "voz": "Orus",
+  "estilo": "Un reno cuñado: sabelotodo, voz grave, español de España, comedia seca. Pronuncia muy claro.",
+  "lineas": [
+   "¿Perro?",
+   "Completo.",
+   "A mí no me mires."
+  ]
+ },
+ "pavod": {
+  "voz": "Fenrir",
+  "estilo": "Un pavo muy gracioso que ahora manda en la cocina. Voz teatral, rápida, muy cómica, español de España. Dice las direcciones de las webs claras y seguidas, pronunciando «air fraier» y «cho-yes-la».",
+  "lineas": [
+   "¿Cabe un pavo?",
+   "Sobras.",
+   "Sobras.",
+   "Croquetas.",
+   "De sobras.",
+   "Las croquetas, en recetas de air fryer punto com."
+  ]
+ },
+ "melchord": {
+  "voz": "Charon",
+  "estilo": "Rey Mago mayor, voz grave, elegante y cansada, español de España, comedia seca.",
+  "lineas": [
+   "¿Todavía estás aquí?",
+   "Nosotros venimos en camello."
+  ]
+ },
+ "robotd": {
+  "voz": "Zephyr",
+  "estilo": "Robot de juguete barato, voz metálica, aguda, eufórica y repetitiva, a todo volumen, español de España.",
+  "lineas": [
+   "¡Diez! ¡Diez! ¡Diez! ¡Diez!"
+  ]
  }
 }
