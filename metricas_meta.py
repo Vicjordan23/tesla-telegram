@@ -68,6 +68,7 @@ def valor(insights: dict, *nombres: str):
 
 
 AVISOS: dict[str, str] = {}
+POR_REEL: dict[str, int] = {}  # vistas de cada publicación, para aprende.py
 
 
 def vistas_facebook(ids: list[str], token: str) -> tuple[int, int]:
@@ -83,6 +84,7 @@ def vistas_facebook(ids: list[str], token: str) -> tuple[int, int]:
             n = None
         if n is not None:
             total, leidos = total + n, leidos + 1
+            POR_REEL[i] = n
     return total, leidos
 
 
@@ -102,6 +104,7 @@ def vistas_instagram(ids: list[str], token: str) -> tuple[int, int]:
                 continue
         if n is not None:
             total, leidos = total + n, leidos + 1
+            POR_REEL[i] = n
     return total, leidos
 
 
@@ -124,6 +127,13 @@ def medir(token: str, publicados: dict, ahora: datetime) -> dict:
     return datos
 
 
+def filas_por_reel(publicados: dict) -> list[tuple]:
+    """(id del reel, red, fecha ISO, vistas) de lo que se acaba de leer."""
+    return [(id_, red, fecha_utc(v.get("fecha", "")).isoformat(), POR_REEL[str(v["id"])])
+            for id_, porred in publicados.items() for red in ("facebook", "instagram")
+            if (v := (porred or {}).get(red) or {}) and str(v.get("id")) in POR_REEL]
+
+
 def main() -> int:
     token = os.environ.get("FB_PAGE_TOKEN", "").strip()
     publicados = json.loads(PUBLICADOS.read_text(encoding="utf-8")) if PUBLICADOS.exists() else {}
@@ -133,6 +143,8 @@ def main() -> int:
     print(texto)
     if "--sin-guardar" not in sys.argv:
         SALIDA.write_text(texto + "\n", encoding="utf-8")
+        import aprende
+        aprende.apuntar(filas_por_reel(publicados))
     return 0
 
 
