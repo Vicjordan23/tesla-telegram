@@ -22,6 +22,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
     for i in range(3):
         e = vacio('mus', PP, ((i - 1) * .078, .012 - .02 * (i % 2), .052)); e.rotation_euler = (math.radians(18), 0, math.radians(-12 + 12 * i)); fundir('mu', [((0, .02, 0), (.040, .048, .036)), ((0, -.025, .002), (.027, .040, .025)), ((0, -.055, .003), (.017, .025, .016))], po, e, .006, 4); cil('hu', (0, -.06, .003), (0, -.115, .005), .009, hue, e, .008); [esf('hu2', (x * .010, -.118, .006), .012, hue, e, 12) for x in (-1, 1)]
     [esf('en', (.115 * math.cos(a), .115 * math.sin(a), .035), (.026, .020, .010), ens, PP, 12) for a in np.linspace(0, 6.28, 15)[:-1]]
+    caja('altos', (0, 2.47, 3.5), (7, .2, 1.1), bpy.data.materials['pared'], bis=0)
     luz('Lfre2', 'AREA', (-.8, -3.4, 2.0), 40, (1, .86, .70), 1.6, (0, -.5, .9)); luz('Lbas', 'POINT', (BX + .30, BY - .35, 1.2), 1.2, (.35, 1, .75), .10)
 
     def aplica(T):

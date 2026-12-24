@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]   # 14 y no 20: deja máquinas libres para los bots que publican
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,7 +35,7 @@ jobs:
           [ -z "$L" ] && exit 0
           echo "hay=si" >> "$GITHUB_OUTPUT"
           read REEL ESC MU RANGO <<< "$L"
-          for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f1" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/32" | grep -a INFO | tail -2 & done
+          for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f1" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/28" | grep -a INFO | tail -2 & done
           wait
           echo "$REEL" > "$RUNNER_TEMP/f1/reel.txt"
       - if: steps.l1.outputs.hay == 'si'
@@ -48,7 +48,7 @@ jobs:
           [ -z "$L" ] && exit 0
           echo "hay=si" >> "$GITHUB_OUTPUT"
           read REEL ESC MU RANGO <<< "$L"
-          for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f2" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/32" | grep -a INFO | tail -2 & done
+          for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f2" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/28" | grep -a INFO | tail -2 & done
           wait
           echo "$REEL" > "$RUNNER_TEMP/f2/reel.txt"
       - if: steps.l2.outputs.hay == 'si'
@@ -61,7 +61,7 @@ jobs:
           [ -z "$L" ] && exit 0
           echo "hay=si" >> "$GITHUB_OUTPUT"
           read REEL ESC MU RANGO <<< "$L"
-          for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f3" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/32" | grep -a INFO | tail -2 & done
+          for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f3" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/28" | grep -a INFO | tail -2 & done
           wait
           echo "$REEL" > "$RUNNER_TEMP/f3/reel.txt"
       - if: steps.l3.outputs.hay == 'si'
@@ -74,7 +74,7 @@ jobs:
           [ -z "$L" ] && exit 0
           echo "hay=si" >> "$GITHUB_OUTPUT"
           read REEL ESC MU RANGO <<< "$L"
-          for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f4" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/32" | grep -a INFO | tail -2 & done
+          for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f4" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/28" | grep -a INFO | tail -2 & done
           wait
           echo "$REEL" > "$RUNNER_TEMP/f4/reel.txt"
       - if: steps.l4.outputs.hay == 'si'
