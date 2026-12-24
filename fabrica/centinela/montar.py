@@ -69,12 +69,13 @@ def cuadro(f):
     if 7.1<=t<11.7 and s and t>7.4:marco(d,s,VERDE if t<9.45 else ROJO,'PAPÁ NOEL 99 %' if t<9.45 else 'ROBANDO LUZ 100 %')
     if 12.25<t<13.12:bateria(d,640,1220,3+int((t-12.25)*11),VERDE)
     if 13.4<t<16.3 and s:marco(d,s,ROJO,'PILLADO 100 %')
-    if 16.95<t<20.9 and s:
-        n='NERVIOSO 97 %' if t<17.75 else 'AMENAZANDO 100 %';marco(d,(345,600,865,1215),ROJO,n)
+    if 16.95<t<20.25 and s:
+        k=j['santa'];w=(k[2]-k[0])*A;cx=(k[0]+k[2])/2*A;y0=k[1]*H-24  # la cabeza, no los hombros
+        n='NERVIOSO 97 %' if t<17.75 else 'AMENAZANDO 100 %';marco(d,(cx-.23*w,y0,cx+.23*w,y0+.42*w),ROJO,n)
     if t>=22.75 and t<24.6:
         k=caja(j,'caja')
         if k and k[2]-k[0]>20:marco(d,k,ROJO,'TU CARGADOR')
-    if t>=25.95:marco(d,(265,650,815,1890),VERDE if t<26.35 else ROJO,'MUÑECO DE NIEVE' if t<26.35 else '¿SE HA MOVIDO?')
+    if t>=25.95:marco(d,(120,940,690,1890),VERDE if t<26.35 else ROJO,'MUÑECO DE NIEVE' if t<26.35 else '¿SE HA MOVIDO?')
     # gancho
     if t<3.0:
         e=1.0;y=400
