@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.0
-LINEAS = [('renof', 0, 1, .4)]
+LINEAS = [('renof', 0, 2.62, 0.4), ('noele', 16.02, 16.82, 3.5), ('renof', 3.22, 5.1, 5.5), ('noele', 18.04, 18.96, 8.9), ('elfoe', 5.74, 6.68, 12.4), ('renof', 5.74, 8.24, 13.75), ('noele', 19.8, 23.2, 19.9)]
 PL = [('A', 0, 3.2), ('B', 3.2, 5.2), ('C', 5.2, 7.8), ('D', 7.8, 10.4), ('E', 10.4, 13.6), ('F', 13.6, 16.4), ('G', 16.4, 18.0), ('H', 18.0, 19.6), ('I', 19.6, 26.0)]
 if __name__ == '__main__' or 'bpy' in sys.modules:
     from navidad import *

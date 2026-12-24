@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.0
-LINEAS = [('noeld', 0, 1, .4)]
+LINEAS = [('noeld', 3.88, 6.2, 0.4), ('elfod', 2.84, 4.32, 4.0), ('noeld', 6.5, 7.26, 7.4), ('melchord', 0, 1.12, 13.5), ('noeld', 7.96, 9.08, 15.3), ('melchord', 1.78, 3.6, 17.2), ('noeld', 9.56, 12.28, 19.8)]
 PL = [('A', 0, 3.7), ('B', 3.7, 5.7), ('C', 5.7, 7.0), ('D', 7.0, 8.8), ('E', 8.8, 12.6), ('F', 12.6, 15.0), ('G', 15.0, 17.0), ('H', 17.0, 19.2), ('I', 19.2, 26.0)]
 # días que se ven en la espera: comienzo, fecha y batería
 DIAS = [(8.8, '27 de diciembre', 4), (9.75, '31 de diciembre', 34), (10.7, '2 de enero', 52), (11.65, '5 de enero', 80)]

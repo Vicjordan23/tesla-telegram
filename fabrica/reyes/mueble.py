@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.5
-LINEAS = [('elfoe', 0, 1, .4)]
+LINEAS = [('elfoe', 7.28, 8.9, 0.4), ('noele', 23.72, 24.3, 3.5), ('noele', 25.62, 26.64, 9.3), ('elfoe', 9.34, 10.8, 11.6), ('noele', 27.42, 28.08, 13.8), ('noeld', 17.38, 19.62, 20.3)]
 PL = [('A', 0, 3.2), ('B', 3.2, 4.8), ('C', 4.8, 8.4), ('D', 8.4, 10.8), ('E', 10.8, 13.2), ('F', 13.2, 16.2), ('G', 16.2, 18.4), ('H', 18.4, 20.0), ('I', 20.0, 26.5)]
 HORAS = (4.8, 6.0, 7.2)   # saltos de tiempo
 if __name__ == '__main__' or 'bpy' in sys.modules:
