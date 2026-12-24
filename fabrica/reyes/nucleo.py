@@ -161,32 +161,32 @@ class Rey:
     """Mira hacia -Y. Su derecha es -X."""
     H = 1.0
 
-    def __init__(s, n, piel, pelo, ropa, capa, oro=(1, .62, .18), tipo='corona', gema=(.8, .02, .05), barba='larga', forro=None, joven=False):
-        s.n = n; P = lambda k, *a, **kw: mat(n + k, *a, **kw)
+    def __init__(s, n, piel, pelo, ropa, capa, oro=(1, .62, .18), tipo='corona', gema=(.8, .02, .05), barba='larga', forro=None, joven=False, esc=1., gordo=1., pelaje=False):
+        s.esc = esc; s.n = n; P = lambda k, *a, **kw: mat(n + k, *a, **kw)
         pi = P('piel', piel, .45, sss=.12, coat=.05); cl = P('ropa', ropa, .8, sheen=.6, bump=.25, esc=90); ca = P('capa', capa, .85, sheen=.8, bump=.2, esc=70); pe = P('pelo', pelo, .75, bump=.6, esc=60)
-        au = P('oro', oro, .22, me=1); bl = mat('armiño', (.86, .82, .76), .95, sheen=.5, bump=.9, esc=55); ne = mat('negro', (.012, .012, .014), .25, coat=.6); ge = P('gema', gema, .08, coat=1, em=.25); oj = mat('ojo', (.92, .92, .9), .18, coat=1); bo = mat('boca', (.10, .012, .012), .6)
+        au = P('oro', oro, .22, me=1); bl = mat('armiño', (.86, .82, .76), .95, sheen=.5, bump=.9, esc=55); ne = mat('negro', (.012, .012, .014), .25, coat=.6); au = bl if pelaje else au; ge = P('gema', gema, .08, coat=1, em=.25); oj = mat('ojo', (.92, .92, .9), .18, coat=1); bo = mat('boca', (.10, .012, .012), .6)
         labio = P('labio', tuple(c * .72 for c in piel), .5)
-        s.r = vacio(n); s.t = vacio(n + 'T', s.r, (0, 0, .42)); s.c = vacio(n + 'C', s.t, (0, 0, .57))
+        s.r = vacio(n); s.r.scale = (esc,) * 3; s.t = vacio(n + 'T', s.r, (0, 0, .42)); s.c = vacio(n + 'C', s.t, (0, 0, .57))
         # túnica: la falda queda en el suelo y el torso se inclina
         per = [(.30, .035), (.315, .05), (.30, .12), (.275, .24), (.25, .36), (.232, .46), (.235, .54), (.235, .64), (.225, .74), (.200, .83), (.150, .91), (.085, .965)]
         pl = lambda t, z: 1 + .055 * math.sin(11 * t) * max(0, 1 - z / .5) + .02 * math.sin(5 * t + 1) * max(0, 1 - z / .5)
         den = []
         for (r0, z0), (r1, z1) in zip(per, per[1:]): den += [(mez(r0, r1, k / 4), mez(z0, z1, k / 4)) for k in range(4)]
-        den.append(per[-1]); s.tun = torno(n + 'tunica', den, cl, s.r, 72, pl); s.tun.scale = (1, .86, 1)
+        den.append(per[-1]); s.tun = torno(n + 'tunica', den, cl, s.r, 72, pl); s.tun.scale = (gordo, .86 * gordo, 1)
         s.tr = [torno(n + 'orla', [(.318, .035), (.326, .045), (.318, .10), (.306, .115)], au, s.r, 72, pl)]
-        s.tr[0].scale = (1, .86, 1); s.def_ = [(s.tun, s._co(s.tun))]
-        s.faja = aro(n + 'faja', (0, 0, 0), .228, .026, P('faja', gema, .7, sheen=.5), s.r); s.faja.data.transform(Matrix.Diagonal((1, .87, 1.5, 1)) ); s.faja.data.transform(Matrix.Translation((0, 0, .50))); s.def_.append((s.faja, s._co(s.faja)))
+        s.tr[0].scale = (gordo, .86 * gordo, 1); s.def_ = [(s.tun, s._co(s.tun))]
+        s.faja = aro(n + 'faja', (0, 0, 0), .228, .026, P('faja', gema, .7, sheen=.5), s.r); s.faja.data.transform(Matrix.Diagonal((1, .87, 1.5, 1)) ); s.faja.data.transform(Matrix.Diagonal((gordo, gordo, 1, 1))); s.faja.data.transform(Matrix.Translation((0, 0, .50))); s.def_.append((s.faja, s._co(s.faja)))
         s.fr = malla(n + 'frente', [], [], None, s.r)
         vs = []; fs = []
         for k in range(30):
-            z = mez(.06, .92, k / 29); rr = np.interp(z, [p[1] for p in per], [p[0] for p in per]) * .86 * pl(-math.pi / 2, z) + .007
+            z = mez(.06, .92, k / 29); rr = np.interp(z, [p[1] for p in per], [p[0] for p in per]) * .86 * gordo * pl(-math.pi / 2, z) + .007
             vs += [(-.028, -rr + .003, z), (0, -rr - .003, z), (.028, -rr + .003, z)]
             if k: a = 3 * k; fs += [(a - 3, a - 2, a + 1, a), (a - 2, a - 1, a + 2, a + 1)]
         bpy.data.objects.remove(s.fr); s.fr = malla(n + 'frente', vs, fs, au, s.r); s.def_.append((s.fr, s._co(s.fr)))
         # capa y cuello
         pc = [(.44, .03), (.42, .10), (.38, .25), (.335, .45), (.30, .62), (.275, .76), (.235, .86), (.17, .925), (.11, .96)]; dc = []
         for (r0, z0), (r1, z1) in zip(pc, pc[1:]): dc += [(mez(r0, r1, k / 4), mez(z0, z1, k / 4)) for k in range(4)]
-        dc.append(pc[-1]); s.capa = torno(n + 'capa', dc, ca, s.r, 60, lambda t, z: 1 + .05 * math.sin(13 * t) * max(.12, 1 - z / .8), (math.radians(-22), math.radians(202)), .014); s.capa.scale = (.98, .86, 1); s.def_.append((s.capa, s._co(s.capa)))
+        dc.append(pc[-1]); s.capa = torno(n + 'capa', dc, ca, s.r, 60, lambda t, z: 1 + .05 * math.sin(13 * t) * max(.12, 1 - z / .8), (math.radians(-22), math.radians(202)), .014); s.capa.scale = (.98 * gordo, .86 * gordo, 1); s.def_.append((s.capa, s._co(s.capa)))
         cu = fundir(n + 'cuello', [((.165 * math.cos(a), .135 * math.sin(a) - .005, .925 + .02 * math.sin(a)), (.058, .058, .042)) for a in np.linspace(0, 2 * math.pi, 15)[:-1]], bl, s.t, .012, 4, .004, 40); cu.location = (0, 0, -.42)
         # cabeza
         c = s.c; esf(n + 'cab', (0, 0, .145), (.150, .142, .165), pi, c, 40)
@@ -202,12 +202,13 @@ class Rey:
         s.ba = vacio(n + 'barba', c, (0, -.02, .10))
         if barba == 'larga': bb = [((0, -.095, -.045), (.075, .05, .05)), ((-.07, -.07, -.02), (.05, .055, .065)), ((.07, -.07, -.02), (.05, .055, .065)), ((0, -.10, -.11), (.08, .05, .07)), ((0, -.105, -.175), (.055, .04, .06)), ((0, -.105, -.225), (.028, .025, .04)), ((-.115, -.02, .03), (.032, .05, .06)), ((.115, -.02, .03), (.032, .05, .06))]
         elif barba == 'media': bb = [((0, -.095, -.045), (.075, .048, .045)), ((-.07, -.07, -.02), (.05, .055, .06)), ((.07, -.07, -.02), (.05, .055, .06)), ((0, -.10, -.09), (.062, .042, .05)), ((-.115, -.02, .03), (.030, .05, .06)), ((.115, -.02, .03), (.030, .05, .06))]
+        elif barba == 'no': bb = [((0, -.068, -.036), (.062, .050, .034)), ((0, -.092, -.040), (.032, .030, .024))]
         else: bb = [((0, -.095, -.052), (.058, .040, .032)), ((-.068, -.068, -.03), (.044, .046, .042)), ((.068, -.068, -.03), (.044, .046, .042)), ((-.118, -.025, .02), (.022, .04, .055)), ((.118, -.025, .02), (.022, .04, .055))]
-        fundir(n + 'barbam', bb, pe, s.ba, .008, 5, .0035 if barba != 'corta' else .001, 34)
+        fundir(n + 'barbam', bb if barba != 'no' else [((x, y, z - .02), t) for (x, y, z), t in bb], pe if barba != 'no' else pi, s.ba, .008, 5, 0 if barba == 'no' else .0035 if barba != 'corta' else .001, 34)
         s.bo = esf(n + 'boca', (0, -.133, .078), (.036, .018, .013), bo, c, 20); s.le = esf(n + 'lengua', (0, -.137, .070), (.02, .012, .006), mat('lengua', (.55, .10, .10), .4), c, 14)
-        for x in (-1, 1): fundir(n + 'bigote', [((x * (.012 + .068 * k), -.158 + .034 * k * k, .100 - .010 * math.sin(k * 3) - (.022 if barba == 'larga' else .008) * k * k), (.021 * (1 - .55 * k), .015, .0145 * (1 - .5 * k))) for k in np.linspace(0, 1, 7)], pe, c, .004, 4)
+        for x in (-1, 1) if barba != 'no' else (): fundir(n + 'bigote', [((x * (.012 + .068 * k), -.158 + .034 * k * k, .100 - .010 * math.sin(k * 3) - (.022 if barba == 'larga' else .008) * k * k), (.021 * (1 - .55 * k), .015, .0145 * (1 - .5 * k))) for k in np.linspace(0, 1, 7)], pe, c, .004, 4)
         fundir(n + 'pelom', [((0, .035, .165), (.158, .135, .158)), ((-.105, .05, .06), (.052, .07, .075)), ((.105, .05, .06), (.052, .07, .075)), ((0, .09, .05), (.10, .06, .075))], pe, c, .011, 5, .003 if tipo != 'turbante' else 0, 40)
-        co = vacio(n + 'corona', c, (0, .012, .278 if tipo == 'turbante' else .258)); co.rotation_euler.x = math.radians(-5); s.co = co
+        co = vacio(n + 'corona', c, (0, .012, .278 if tipo in ('turbante', 'elfo') else .258)); co.rotation_euler.x = math.radians(-5); s.co = co
         def corona(R, h, z=0, k=8):
             vs = []; fs = []; N = k * 8
             for i in range(N + 1):
@@ -222,6 +223,9 @@ class Rey:
             esf(n + 'turt', (0, 0, .085), (.09, .09, .05), mat(n + 'turb', (1, 1, 1)), co); corona(.105, .085, .095, 7); esf(n + 'joya', (0, -.172, .035), (.022, .012, .028), ge, co, 18); aro(n + 'joyar', (0, -.168, .035), .025, .005, au, co, (math.pi / 2, 0, 0), 20)
         elif tipo == 'noel':
             aro(n + 'gb', (0, 0, -.01), .145, .036, bl, co); s.gorro = Tubo(n + 'gorro', ca, 20, 24); s.gorro.o.parent = co; s.gorro.pon([(0, 0, 0), (0, .01, .09), (.05, .03, .17), (.13, .04, .17), (.19, .04, .10)], [.140, .125, .08, .05, .03]); esf(n + 'pom', (.2, .04, .075), .038, bl, co)
+        elif tipo == 'elfo':
+            aro(n + 'gb', (0, 0, -.012), .140, .030, P('banda', (.80, .04, .05), .8, sheen=.6), co); g_ = Tubo(n + 'gorro', ca, 24, 24); g_.o.parent = co; g_.pon([(0, 0, 0), (0, .01, .10), (-.02, .04, .22), (-.09, .07, .32), (-.17, .06, .30)], [.138, .118, .075, .045, .016]); esf(n + 'cas', (-.185, .055, .275), .032, mat('cascabel', (1, .62, .18), .2, me=1), co, 18)
+            for x in (-1, 1): o = torno(n + 'orejap', [(.001, .0), (.030, .02), (.036, .06), (.022, .12), (.001, .175)], pi, c, 18); o.scale = (1, .45, 1); o.location = (x * .135, .015, .135); o.rotation_euler = (0, x * 1.15, 0)
         # pies, mangas y manos
         s.pie = [esf(n + 'pie', (0, 0, 0), (.062, .105, .048), P('zap', tuple(v * .5 for v in capa), .5, coat=.3), None, 20) for _ in 'LR']
         s.man = {k: Tubo(n + 'manga' + k, cl, 26, 24) for k in 'LR'}; s.puno = {k: aro(n + 'puno' + k, (0, 0, 0), .060, .019, au) for k in 'LR'}; s.ma = {k: Mano(n + 'mano' + k, k, pi) for k in 'LR'}
@@ -231,7 +235,7 @@ class Rey:
 
     def pon(s, loc=(0, 0, 0), giro=0, incl=0, lad=0, cab=(0, 0, 0), L=None, R=None, boca=0, parp=0, cejas=(0, 0), ojos=(0, 0), paso=None, tw=0, cierra=(.25, .25), palma=(None, None), corona=0):
         """L/R: punto del mundo para la muñeca (None = brazo caído). cab=(inclina, gira, ladea). ojos=(gira, sube). cejas=(sube, enfado)"""
-        g = math.radians; bo = 0 if paso is None else .022 * abs(math.sin(paso)); s.r.location = V(loc) + V((0, 0, bo)); s.r.rotation_euler = (0, 0 if paso is None else g(2.2 * math.sin(paso)), g(giro)); s.t.rotation_euler = (g(incl), g(lad), g(tw))
+        g = math.radians; E_ = s.esc; bo = 0 if paso is None else .022 * abs(math.sin(paso)); s.r.location = V(loc) + V((0, 0, bo)); s.r.rotation_euler = (0, 0 if paso is None else g(2.2 * math.sin(paso)), g(giro)); s.t.rotation_euler = (g(incl), g(lad), g(tw))
         s.c.rotation_euler = (g(cab[0]), g(cab[2]), g(cab[1])); M = Euler((g(incl), g(lad), g(tw))).to_matrix()
         # la túnica y la capa siguen al torso
         for o, co in s.def_:
@@ -244,18 +248,19 @@ class Rey:
         s.ba.rotation_euler.x = g(13 * boca); s.ba.location.z = .10 - .012 * boca; s.bo.scale = (1 - .18 * boca, 1, .35 + 2.0 * boca); s.bo.location.z = .078 - .012 * boca; s.le.location.z = .070 - .022 * boca; s.co.rotation_euler = (g(-5 + corona), g(corona * .8), 0)
         bpy.context.view_layer.update(); W = s.r.matrix_world; WT = s.t.matrix_world; R3 = WT.to_3x3()
         for i, x in enumerate((1, -1)):
-            f = 0 if paso is None else math.sin(paso + (0 if x > 0 else math.pi)); s.pie[i].location = W @ V((x * .11, -.235 - .13 * f, .042 + (0 if paso is None else .05 * max(0, math.cos(paso + (0 if x > 0 else math.pi)))) - bo)); s.pie[i].rotation_euler = (0, 0, g(giro + x * 9))
+            f = 0 if paso is None else math.sin(paso + (0 if x > 0 else math.pi)); s.pie[i].scale = (E_,) * 3; s.pie[i].location = W @ V((x * .11, -.235 - .13 * f, .042 + (0 if paso is None else .05 * max(0, math.cos(paso + (0 if x > 0 else math.pi)))) - bo)); s.pie[i].rotation_euler = (0, 0, g(giro + x * 9))
         for i, (k, x, p) in enumerate((('L', 1, L), ('R', -1, R))):
             h = WT @ V((x * .185, .0, .415)); br = 0 if paso is None or p is not None else .10 * math.sin(paso + (math.pi if x > 0 else 0))
-            w = V(p) if p is not None else W.to_3x3() @ V((x * .335, -.05 + br, 0)) + V((W.translation.x, W.translation.y, 0)) + V((0, 0, W.translation.z + .47))
-            a, b = .30, .27; d = w - h; D = d.length; mx = (a + b) * .985
+            w = V(p) if p is not None else W.to_3x3() @ V((x * .335, -.05 + br, 0)) + V((W.translation.x, W.translation.y, 0)) + V((0, 0, W.translation.z + .47 * E_))
+            a, b = .30 * E_, .27 * E_; d = w - h; D = d.length; mx = (a + b) * .985
             if D > mx: w = h + d * (mx / D); d = w - h; D = mx
-            D = max(D, .10); u = d.normalized(); po = R3 @ V((x * .75, .55, -.85)); po = (po - u * po.dot(u)); po = po.normalized() if po.length > 1e-3 else R3 @ V((x, 0, 0))
+            D = max(D, .10 * E_); u = d.normalized(); po = R3 @ V((x * .75, .55, -.85)); po = (po - u * po.dot(u)); po = po.normalized() if po.length > 1e-3 else R3 @ V((x, 0, 0))
             ca = max(-1, min(1, (a * a + D * D - b * b) / (2 * a * D))); codo = h + u * (a * ca) + po * (a * math.sqrt(1 - ca * ca)); an = (w - codo).normalized()
-            den = WT @ V((x * .10, 0, .40)); s.man[k].pon([den, h, (h + codo) / 2 + po * .012, codo, (codo + w) / 2, w], [.070, .082, .072, .064, .062, .062], ref=tuple(R3 @ V((0, -1, 0))))
-            s.puno[k].matrix_world = Matrix.Translation(w - an * .004) @ an.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+            den = WT @ V((x * .10, 0, .40)); s.man[k].pon([den, h, (h + codo) / 2 + po * .012 * E_, codo, (codo + w) / 2, w], [v * E_ for v in (.070, .082, .072, .064, .062, .062)], ref=tuple(R3 @ V((0, -1, 0))))
+            s.puno[k].matrix_world = Matrix.Translation(w - an * .004) @ an.to_track_quat('Z', 'Y').to_matrix().to_4x4() @ Matrix.Scale(E_, 4)
             pa = V(palma[i]) if palma[i] is not None else (R3 @ V((-x, 0, 0)) if abs(an.dot(R3 @ V((x, 0, 0)))) < .8 else V((0, 0, -1)))
-            s.ma[k].pon(w + an * .008, an, pa, cierra[i])
+            s.ma[k].pon(w + an * .008 * E_, an, pa, cierra[i])
+            if E_ != 1: s.ma[k].o.matrix_world = s.ma[k].o.matrix_world @ Matrix.Scale(E_, 4)
         return s
 
 
