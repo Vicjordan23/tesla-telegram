@@ -53,7 +53,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
         elif pl == 'D':  # ¿y me cargas el móvil?
             camara((.44, -1.68 + .06 * suave(t, 0, 1.8), 1.30), (.44, .0, 1.18), 42); h = V((.32, -.34, 1.02)); el.update(giro=-14, lad=0, R=h, palma=((0, -1, 0), (.6, .5, .1)), cierra=(.1, .55), cab=(0, -16, 8), cejas=(1.1, -.4), parp=.12); mo = h + V((.03, -.055, .075)); ver(P.todo + R.todo + A.todo + M.todo + B.todo, False)
         elif pl in 'EF':  # uno: dije que llevaba a uno
-            camara((-.04, -1.62 + .10 * suave(T, 13, 17.2), 1.50), (-.05, .0, 1.34), 43); no.update(giro=2, cab=(3, 0, 0), cejas=(-.4, .7), parp=.42 if pl == 'E' else .30, L=g0(.16, -.34, 1.06), palma=((0, -1, .1), None), cierra=(.55 if pl == 'F' else .3, .3))
+            camara((-.04, -1.66 + .10 * suave(T, 13, 17.2), 1.54), (-.05, .0, 1.41), 44); no.update(giro=2, cab=(3, 0, 0), cejas=(-.4, .7), parp=.42 if pl == 'E' else .30, L=g0(.16, -.34, 1.06), palma=((0, -1, .1), None), cierra=(.55 if pl == 'F' else .3, .3))
         elif pl == 'G':  # el robot se pone a bailar encima de él
             camara((.0, -3.75, 1.54), (.0, .1, 1.18), 53); no.update(cab=(3, 0, 2 * math.sin(T * 17)), cejas=(-.2, .5), parp=.46)
         else:
