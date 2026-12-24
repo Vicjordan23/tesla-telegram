@@ -1776,5 +1776,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-perro-chollesla",
+    "desde": "2026-12-27 18:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-perro-chollesla.mp4",
+    "facebook": "Ha dejado al reno en modo perro y al volver ya no había sitio para él 🦌🌡️\n\n21 grados dentro. Fuera, Papá Noel.\n\n🌐 Todo para tu Tesla en https://chollesla.es/?utm_source=facebook&utm_medium=reel&utm_campaign=video-perro-chollesla\n📢 Telegram: https://t.me/teslaaccesorios\n\nMándaselo a quien se queda en el coche por el aire.\n\nAnimación 3D con voces creadas con IA.\n#ModoPerro #Navidad #PapáNoel #Tesla #humor",
+    "instagram": "Ha dejado al reno en modo perro y al volver ya no había sitio para él 🦌🌡️\n\n21 grados dentro. Fuera, Papá Noel.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @teslaaccesorios\n\nMándaselo a quien se queda en el coche por el aire.\n\nAnimación 3D con voces creadas con IA.\n#ModoPerro #Navidad #PapáNoel #Tesla #humor",
+    "tiktok": "Ha dejado al reno en modo perro y al volver ya no había sitio para él 🦌🌡️\n\n21 grados dentro. Fuera, Papá Noel.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @teslaaccesorios\n\nMándaselo a quien se queda en el coche por el aire.\n\nAnimación 3D con voces creadas con IA.\n#ModoPerro #Navidad #PapáNoel #Tesla #humor",
+    "telegram": {
+      "texto": "🌡️ El modo perro no era para él\n\n21 grados dentro. Fuera, Papá Noel.\n\nMándaselo a quien se queda en el coche por el aire.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fteslaaccesorios&text=%F0%9F%8C%A1%EF%B8%8F%20El%20modo%20perro%20no%20era%20para%20%C3%A9l"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=reel&utm_campaign=video-perro-chollesla"
+        ]
+      ]
+    }
   }
 ]
