@@ -1,82 +1,69 @@
 {
- "noel": {
+ "noelb": {
   "voz": "Algenib",
   "estilo": "Papá Noel mayor, voz grave, cálida, seria y muy cansada. Comedia española seca, natural, ritmo ágil. Dice las direcciones de las webs claras y seguidas, pronunciando «air fraier» y «cho-yes-la».",
   "lineas": [
-   "Actualizar ahora.",
-   "Ponía: novedades de Navidad.",
-   "El claxon nuevo.",
+   "Estoy solo.",
+   "No llevo saco.",
+   "Será el traje.",
+   "¿Ese no es tu primo?",
+   "Apaga la calefacción.",
+   "La radio.",
+   "Las luces.",
+   "Apágala.",
+   "Hemos llegado.",
+   "Carga en casa y ahorra. En chollo voltio punto es.",
+   "¿Has mirado si pasa un cable?",
+   "¿Ha pasado?",
+   "Detectores de cables, en chollo brico punto es.",
+   "Siéntate, siéntate.",
    "¡Jo, jo, jo!",
-   "Todo para tu Tesla, en chollesla punto es.",
-   "¿Tú no eres el pavo?",
-   "Haz de reno.",
-   "Ya.",
-   "¿Dónde?",
-   "Contratado.",
-   "Me he comprado un trineo eléctrico.",
-   "Vosotros paráis cada hora a por zanahorias.",
-   "Las cuentas claras, en chollo voltio punto es.",
-   "¿Y las pilas?",
-   "Pilas no incluidas.",
-   "Eso no se hace.",
-   "Dámelo.",
-   "Pilas y taladros, en chollo brico punto es."
+   "Todo para tu Tesla, en chollesla punto es."
   ]
  },
- "elfo": {
+ "elfob": {
   "voz": "Puck",
   "estilo": "Duende joven ayudante de Papá Noel, voz aguda, nerviosa y rápida, comedia española, casi susurrando.",
   "lineas": [
-   "Jefe, ¿qué ha tocado?",
-   "¿Ahora? ¡Quedan cien casas!",
-   "¿Y qué trae?",
-   "Último regalo. Listo.",
-   "¿Qué pilas?",
-   "Jefe… el mando de la tele.",
-   "¡Apágalo, apágalo!"
+   "Jefe, queda un uno por ciento.",
+   "Hecho.",
+   "¿Algo más?",
+   "Ha sido el trineo. Modo bromas.",
+   "Jefe… ahora estaba apagado."
   ]
  },
- "pavo": {
-  "voz": "Fenrir",
-  "estilo": "Un pavo que se hace pasar por reno para que no lo cocinen. Voz nerviosa, teatral, muy cómica, español de España. Dice las direcciones de las webs claras y seguidas, pronunciando «air fraier» y «cho-yes-la».",
-  "lineas": [
-   "¿Yo? Yo soy un reno.",
-   "Glu, glu, glu.",
-   "¡Espera! ¡Croquetas! ¡Patatas! ¡Gambones!",
-   "En recetas de air fryer punto com.",
-   "Hoy, de pavo, nada."
-  ]
- },
- "reno": {
+ "renoc": {
   "voz": "Orus",
   "estilo": "Un reno cuñado en la comida de Navidad: sabelotodo, voz grave y nasal, español de España, comedia seca.",
   "lineas": [
-   "¿Y si te quedas tirado?",
-   "¿Y la batería, qué?",
-   "No es lo mismo.",
-   "Yo no me actualizo nunca."
+   "¿Qué? A mí no me mires.",
+   "Ahora no veo nada.",
+   "Este cuadro lo cuelgo yo en cinco minutos.",
+   "Por aquí no pasa nada.",
+   "Ha pasado.",
+   "No he sido yo.",
+   "Las zanahorias.",
+   "Eso también venía de serie."
   ]
  },
- "renob": {
-  "voz": "Iapetus",
-  "estilo": "Un reno cuñado, gracioso de sobremesa, voz ronca y lenta, español de España, muy seguro de sí mismo.",
+ "pavob": {
+  "voz": "Fenrir",
+  "estilo": "Un pavo muy gracioso que ahora manda en la cocina. Voz teatral, rápida, muy cómica, español de España. Dice las direcciones de las webs claras y seguidas, pronunciando «air fraier» y «cho-yes-la».",
   "lineas": [
-   "En invierno no anda.",
-   "Donde esté un buen diésel…"
+   "Será el turrón.",
+   "Hoy, pollo en la freidora. Ligerito.",
+   "No nos hablamos.",
+   "Más ideas ligeras, en recetas de air fryer punto com."
   ]
  },
- "robot": {
-  "voz": "Zephyr",
-  "estilo": "Robot de juguete barato, voz metálica, aguda, eufórica y repetitiva, a todo volumen, español de España.",
+ "bascula": {
+  "voz": "Kore",
+  "estilo": "Báscula de baño parlante, voz de mujer automática, neutra y educada, como el contestador de un ascensor, español de España, comedia seca.",
   "lineas": [
-   "¡Feliz Navidad! ¡Feliz Navidad! ¡Feliz Navidad!"
-  ]
- },
- "nino": {
-  "voz": "Leda",
-  "estilo": "Niña pequeña medio dormida que llama desde el pasillo, español de España.",
-  "lineas": [
-   "¿Papá Noel?"
+   "De uno en uno, por favor.",
+   "Pues suelte el saco.",
+   "Ay, madre.",
+   "Gracias por su visita."
   ]
  }
 }
