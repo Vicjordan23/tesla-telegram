@@ -1,41 +1,41 @@
 name: Probar reels del dia
 
-# No publica nada: genera 1 video y lo deja en la rama «prueba» (17/12: «medios» tiene los vídeos del día). Se lanza a mano o al cambiar este archivo.
+# Rama de trabajo: genera las voces del reel «Centinela» y las deja como artefacto. No publica nada.
 on:
-  workflow_dispatch:
-    inputs:
-      que:
-        description: "producto = un reel de producto; web = el de los domingos que presenta la web"
-        type: choice
-        options: [producto, web]
-        default: producto
   push:
     paths: [.github/workflows/probar-reels.yml]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  probar:
+  voces:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Generar 1 reel y subirlo a la rama prueba
-        env:
+      - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          QUE: ${{ inputs.que || 'web' }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-montserrat
-          pip install --quiet pillow numpy edge-tts imageio-ffmpeg
-          set -o pipefail
-          { if [ "$QUE" = web ]; then python3 reel_web.py --prueba "$RUNNER_TEMP/medios"; else python3 reels_dia.py --sitio tesla --prueba "$RUNNER_TEMP/medios"; fi; } 2>&1 | tee "$RUNNER_TEMP/reel.log" || { echo "::error::$(grep -E 'voz|Error|PUBLICABLE|rror' "$RUNNER_TEMP/reel.log" | sort | uniq -c | head -n 25 | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
-          echo "::notice::$(grep -m3 -E '^voz |voz gemini' "$RUNNER_TEMP/reel.log" | sed ':a;N;$!ba;s/\n/%0A/g')"
-          URL="$(git remote get-url origin)"
-          AUTH="$(git config --get http.https://github.com/.extraheader)"
-          cd "$RUNNER_TEMP/medios"
-          git init -q -b prueba
-          git add -A
-          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Prueba de reel"
-          git -c http.https://github.com/.extraheader="$AUTH" push -qf "$URL" prueba
-# voz arreglada 12/12
+          pip install --quiet numpy edge-tts imageio-ffmpeg
+          mkdir -p voces
+          python3 - <<'PY'
+          import sys
+          sys.path[:0] = [".", "fabrica/motor"]
+          from reels_dia import preparar_gemini
+          preparar_gemini()
+          import voz
+          lineas = ["Rodolfo... ¡Deja el coche, hombre!", "Al tres por ciento... y me quedan cuatrocientas casas.",
+                    "Cinco minutitos... que aquí no se entera nadie.", "Uy.", "¿Eso... está grabando?",
+                    "Como subas esto a internet... carbón.", "¡Tira, Rodolfo, tira, tira!", "¡Jo, jo, jo, jo! ¡Feliz Navidad!"]
+          estilo = ("Papá Noel, hombre de 65 años, voz muy grave, ronca y cálida, cansado tras una noche larga de reparto. Habla para sí mismo, "
+                    "en voz baja, natural y con mucha gracia seca, como en una comedia española. «¿Eso está grabando?» es lento y con apuro; "
+                    "«carbón» es una amenaza seca y muy seria. Las dos últimas frases, a gritos y con alegría.")
+          for v in ("Algenib", "Charon"):
+              try:
+                  open(f"voces/{v}.wav", "wb").write(voz.pedir_gemini(" <long pause> ".join(lineas), v, estilo))
+              except Exception as e:
+                  print("::warning::", v, e)
+          PY
+      - uses: actions/upload-artifact@v4
+        with: {name: voces, path: voces}
