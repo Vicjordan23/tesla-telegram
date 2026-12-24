@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       que:
-        description: "producto = un reel de producto; web = el de los domingos que presenta la web"
+        description: "producto = un reel de producto; web = el de los domingos que presenta la web; duda = el que contesta una duda con una página de la web"
         type: choice
-        options: [producto, web]
+        options: [producto, web, duda]
         default: producto
   push:
     paths: [.github/workflows/probar-reels.yml]
@@ -24,12 +24,12 @@ jobs:
       - name: Generar 1 reel y subirlo a la rama prueba
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          QUE: ${{ inputs.que || 'web' }}
+          QUE: ${{ inputs.que || 'duda' }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu fonts-montserrat
           pip install --quiet pillow numpy edge-tts imageio-ffmpeg
           set -o pipefail
-          { if [ "$QUE" = web ]; then python3 reel_web.py --prueba "$RUNNER_TEMP/medios"; else python3 reels_dia.py --sitio tesla --prueba "$RUNNER_TEMP/medios"; fi; } 2>&1 | tee "$RUNNER_TEMP/reel.log" || { echo "::error::$(grep -E 'voz|Error|PUBLICABLE|rror' "$RUNNER_TEMP/reel.log" | sort | uniq -c | head -n 25 | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
+          { if [ "$QUE" = web ]; then python3 reel_web.py --prueba "$RUNNER_TEMP/medios"; elif [ "$QUE" = duda ]; then python3 reel_duda.py --prueba "$RUNNER_TEMP/medios"; else python3 reels_dia.py --sitio tesla --prueba "$RUNNER_TEMP/medios"; fi; } 2>&1 | tee "$RUNNER_TEMP/reel.log" || { echo "::error::$(grep -E 'voz|Error|PUBLICABLE|rror' "$RUNNER_TEMP/reel.log" | sort | uniq -c | head -n 25 | sed ':a;N;$!ba;s/\n/%0A/g')"; exit 1; }
           echo "::notice::$(grep -m3 -E '^voz |voz gemini' "$RUNNER_TEMP/reel.log" | sed ':a;N;$!ba;s/\n/%0A/g')"
           URL="$(git remote get-url origin)"
           AUTH="$(git config --get http.https://github.com/.extraheader)"

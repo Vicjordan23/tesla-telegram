@@ -26,6 +26,7 @@ from pathlib import Path
 
 import ganchos
 import gemini_texto
+import reel_duda
 import reel_web
 
 AQUI = Path(__file__).resolve().parent
@@ -399,7 +400,10 @@ def subir_youtube(cfg, o, hoy, video, desde, red, titulo=None):
     desc.write_text(red["facebook"].replace("utm_source=facebook", "utm_source=youtube") if titulo else  # el de la web no lleva producto
                     f"👉 Ficha con fotos y precio: {web}\n\n" + red["tiktok"].replace(" (enlace en la bio)", "")
                     + f"\nhttps://www.amazon.es/dp/{o['asin']}?tag={cfg['tag_telegram']}\n", encoding="utf-8")
-    titulo = (titulo or f"{o['nombre']} a {euros(o['ahora'])} el {hoy[8:10]}/{hoy[5:7]} #Shorts")[:99]
+    # 24/12: con la pregunta del gancho delante; los títulos «X a 28,39 € solo hoy» se quedaban en 3-14 vistas
+    gancho = (red.get("gancho") or {}).get("hablado", "").strip()
+    titulo = titulo or (f"{gancho} {o['nombre']}" if gancho else f"{o['nombre']} a {euros(o['ahora'])} el {hoy[8:10]}/{hoy[5:7]}")
+    titulo = titulo[:90].rsplit(" ", 1)[0] + " #Shorts" if len(titulo) > 90 else titulo + " #Shorts" * ("#Shorts" not in titulo)
     r = subprocess.run([sys.executable, str(AQUI / "youtube_api.py"), "subir", str(video), "--titulo", titulo,
                         "--descripcion", str(desc), "--publicar-en", cuando, "--promocion", "--ia"])
     if r.returncode:
@@ -484,16 +488,17 @@ def main():
     cupo = 1 if a.prueba else CUANTOS
     cupo = min(cupo, len([h for h in HORAS if h > ahora.hour]) + 23 - HORAS[-1])  # nunca después de las 23 h
     nuevas = []
-    if a.medios and cupo and a.sitio == "tesla" and reel_web.toca(hoy):  # domingos: el que presenta la web, en lugar de uno de producto
-        id_, hora = f"dia-{hoy}-1-WEB", next((h for h in HORAS if h > ahora.hour), ahora.hour + 1)
+    if a.medios and cupo and a.sitio == "tesla" and (reel_web.toca(hoy) or reel_duda.toca(hoy)):  # el que presenta la web (domingos) o contesta una duda, en lugar de uno de producto
+        web_o_duda, marca_id = (reel_web, "WEB") if reel_web.toca(hoy) else (reel_duda, "DUDA")
+        id_, hora = f"dia-{hoy}-1-{marca_id}", next((h for h in HORAS if h > ahora.hour), ahora.hour + 1)
         try:
-            textos, titulo = reel_web.montar(hoy, carpeta / f"{id_}.mp4")
+            textos, titulo = web_o_duda.montar(hoy, carpeta / f"{id_}.mp4")
             nuevas.append(dict({"id": id_, "desde": f"{hoy} {hora:02d}:00",
                                 "video": f"https://raw.githubusercontent.com/{os.environ.get('GITHUB_REPOSITORY', '')}/medios/{id_}.mp4"}, **textos))
             subir_youtube(cfg, None, hoy, carpeta / f"{id_}.mp4", nuevas[0]["desde"], textos, titulo)
             print("hecho:", id_, nuevas[0]["desde"])
         except Exception as e:  # si falla, el día sale como siempre
-            print(f"ERROR con el reel de la web: {type(e).__name__}: {e}")
+            print(f"ERROR con el reel {marca_id}: {type(e).__name__}: {e}")
     espacio = reel_espacio(carpeta, hoy) if a.medios and len(nuevas) < cupo else None
     if espacio:
         i = len(nuevas)
