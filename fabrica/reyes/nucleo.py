@@ -275,7 +275,7 @@ class Camello:
         for x in (-1, 1):
             esf(n + 'nar', (x * .034, -.415, -.028), (.013, .010, .007), ne, c, 12).rotation_euler = (0, x * .6, 0); e = vacio(n + 'e', c, (x * .112, -.075, .045)); esf(n + 'gl', (0, 0, 0), (.040, .046, .046), mat('ojo', (1, 1, 1)), e, 24); q = vacio(n + f'pup{x}', e); esf(n + 'iris', (x * .016, -.022, 0), (.028, .028, .030), mat(n + 'iris', (.05, .022, .01), .15, coat=1), q, 20)
             esf(n + 'br', (x * .028, -.046, .012), (.006, .005, .006), mat('brillo', (1, 1, 1), .2, em=2.2), q, 8); s.oj.append(q)
-            p = vacio(n + 'par', e); o = torno(n + 'parp', [(.0475 * math.cos(a), .052 * math.sin(a)) for a in np.linspace(0, math.pi / 2, 9)], pi, p, 24); s.par.append(p)
+            p = vacio(n + 'par', e); p.scale = (1.10,) * 3; o = torno(n + 'parp', [(.0475 * math.cos(a), .052 * math.sin(a)) for a in np.linspace(0, math.pi / 2, 9)], pi, p, 24); s.par.append(p)
             for k in range(6): a = math.radians(200 + k * 28) if x < 0 else math.radians(340 - k * 28); cil(n + 'pest', (.046 * math.cos(a), .046 * math.sin(a), .004), (.078 * math.cos(a), .078 * math.sin(a), .012), .0035, ne, p, .001, 6)
             o = esf(n + 'orej', (x * .125, .10, .115), (.032, .026, .068), pi, c, 16); o.rotation_euler = (0, x * .8, 0); s.ore.append(o)
         # silla con borlas
