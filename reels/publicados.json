@@ -1898,5 +1898,23 @@
       "fecha": "2026-12-24 10:03 UTC",
       "id": "2230"
     }
+  },
+  "dia-2026-12-24-1-ESPACIO": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-24 12:02 UTC",
+      "id": "1208896378322616",
+      "comentario": "ok"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-24 12:03 UTC",
+      "id": "18115977482265187"
+    },
+    "telegram": {
+      "estado": "publicado",
+      "fecha": "2026-12-24 12:03 UTC",
+      "id": "2235"
+    }
   }
 }
