@@ -1,3 +1,4 @@
-pilas 60 28 0:795:1
-cunado 60 28 0:735:1
-actualiza 60 28 0:825:1
+taladro 60 28 0:750:1
+bascula 60 28 0:810:1
+uno 60 28 0:825:1
+bromas 60 28 0:780:1
