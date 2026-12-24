@@ -36,7 +36,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
             q = suave(k * 1.6 - i * .1, 0, 1); o.location = s.lerp(c, q) + V((0, 0, .25 * math.sin(math.pi * q))); f = 1 - q; torc = caos * (0, 0, 7, -9, 6, -4)[i]; o.rotation_euler = (math.radians(g[0] * f), math.radians(g[1] * f + torc), math.radians(g[2] * f))
 
     def aplica(T):
-        pl, a, b = next((p for p in PL if p[1] <= T < p[2]), PL[-1]); t = T - a; bn, be = (boca_de(ENV.get(k, []), T) for k in ('noele', 'elfoe'))
+        pl, a, b = next((p for p in PL if p[1] <= T < p[2]), PL[-1]); t = T - a; bn, bn2, be = (boca_de(ENV.get(k, []), T) for k in ('noele', 'noeld', 'elfoe')); bn = max(bn, bn2)
         ver(P.todo + E.todo, True); ver(arbol(HO), True); ver(CR, T < 13.9); ver(DT, T >= 13.9); ver([SB], 8.4 <= T < 13.2 or T > 20); ver(arbol(MO), T >= 16.2); tl_ = T >= 7.2; [ver(arbol(w), tl_ and T < 20) for w in BB]; ver(TR_, True); LF.data.energy = 46; ES.location = (X0, Y0, 0)
         no = dict(loc=(-.58, .10, 0), giro=18, boca=bn, parp=max(.14, parpadeo(T)), incl=1.2 * math.sin(T * 1.6), L=(-.36, -.20, .80), R=(-.80, -.20, .80)); el = dict(loc=(.60, .06, 0), giro=-16, boca=be, parp=max(.05, parpadeo(T, .4)), incl=1.2 * math.sin(T * 2 + 1), L=(.73, -.27, .72), R=(.45, -.27, .72), palma=((-1, 0, 0), (1, 0, 0)), cierra=(.6, .6)); ho = (V((.59, -.32, .65)), (-.10, 0, -.12))
         if pl == 'A':    # se monta en cinco minutos

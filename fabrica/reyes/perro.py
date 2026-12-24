@@ -17,7 +17,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
     LC = luz('Lcab', 'POINT', (-.05, -.10, 1.45), 0, (1, .72, .42), .25)
 
     def aplica(T):
-        pl, a, b = next((p for p in PL if p[1] <= T < p[2]), PL[-1]); t = T - a; bn, bn2, be, br, bp = (boca_de(ENV.get(k, []), T) for k in ('noeld', 'noelb', 'elfod', 'renoe', 'pavod')); bn = max(bn, bn2)
+        pl, a, b = next((p for p in PL if p[1] <= T < p[2]), PL[-1]); t = T - a; bn, bn2, be, br, bp = (boca_de(ENV.get(k, []), T) for k in ('noeld', 'noele', 'elfod', 'renoe', 'pavod')); bn = max(bn, bn2)
         on = T >= 3.0; ce = pl not in 'A' or T > 2.9; nieva(T, None if pl in 'AFHI' else -.1); ver([CU, aro_.o], ce); LC.data.energy = 5 * on; emision(led, 6)
         X1.data.body = 'MODO PERRO'; X1.data.size = .046; X2.data.body = '21 ºC' if on else '-6 ºC'; X3.data.body = 'Mi humano vuelve enseguida.' if on else 'Activando…'; X3.data.size = .0235; X4.data.body = 'COMPLETO' if T >= 17.6 else ''; X4.data.size = .040; ver([BR, ba0], False)
         PA.location = (.60, -.10, .98); PA.rotation_euler = (math.radians(-8), 0, math.radians(-14)); VO.location = (.42, -.02, .62)
