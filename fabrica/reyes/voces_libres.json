@@ -1,76 +1,79 @@
 {
- "noell": [
+ "noelo": [
   "Hombre español mayor con acento de España, voz grave, cálida y bonachona de abuelo tranquilo. Comedia seca, dicción muy clara, ritmo natural, grabación de estudio limpia.",
   [
-   "Este año lo arreglo todo.",
-   "Mejor. Así ya está escrita.",
-   "Todo para empezar, en Chollo Brico punto es.",
-   "Feliz año nuevo.",
-   "Yo os llevo, que no bebo.",
-   "Uno. Dije que llevaba a uno.",
-   "Todo para tu eléctrico, en Chollo Voltio punto es."
+   "Cojea. Un poquito de aquí.",
+   "Ahora cojea de esta.",
+   "Perfecta.",
+   "Cena japonesa.",
+   "Todo para tus chapuzas, en Chollo Brico punto es.",
+   "No hay nada.",
+   "Sigue sin haber nada."
   ]
  ],
- "noelm": [
+ "noelp": [
   "Hombre español mayor con acento de España, voz grave, cálida y bonachona de abuelo tranquilo. Comedia seca, dicción muy clara, ritmo natural, grabación de estudio limpia.",
   [
-   "Un espectáculo de luces, para despedir el año.",
-   "Otra.",
-   "Hoy ordeno el trastero.",
-   "El año que viene.",
-   "Este año, nada de fritos.",
-   "Eso es frito.",
-   "Ah. Entonces, ponme doce."
+   "Buenas noches. Es eléctrico.",
+   "¡Un ladrón! Ponlo.",
+   "Bórralo.",
+   "Un clavito, y ya está.",
+   "No te muevas.",
+   "No pide nada.",
+   "¡Ha dicho más!"
   ]
  ],
- "noeln": [
+ "noelq": [
   "Hombre español mayor con acento de España, voz grave, cálida y bonachona de abuelo tranquilo. Comedia seca, dicción muy clara, ritmo natural, grabación de estudio limpia.",
   [
-   "A las tres de la mañana, la luz es más barata.",
-   "¿Cómo que se programa?",
-   "Llevo un año levantándome.",
-   "Pon música tranquila.",
-   "Abre el maletero.",
-   "¡Pero tú eres tonto!",
+   "No arranca.",
+   "Brum, brum, brum, brum.",
+   "Es que lo echo de menos.",
+   "¿Qué dice?",
+   "¡Si la estaba mirando!",
+   "Todo para tu eléctrico, en Chollo Voltio punto es.",
    "Todo para tu Tesla, en Choyesla punto es."
   ]
  ],
- "elfoi": [
+ "elfoj": [
   "Chico español joven con acento de España, voz aguda, alegre y un poco ingenua. Dicción muy clara, ritmo ágil y natural, grabación de estudio limpia.",
   [
-   "Es la misma lista del año pasado.",
-   "Y del anterior.",
-   "¿Me llevas a casa?",
-   "¿Y me cargas el móvil?",
-   "¡Jefe! ¿Está bien?",
-   "Jefe, eso se programa.",
-   "Con un botón."
+   "Jefe, ¿y dónde cenamos?",
+   "Un minuto.",
+   "Jefe, doscientos catorce avisos.",
+   "Es usted.",
+   "Siempre es usted.",
+   "Harina, la que pida.",
+   "Pues queda bien."
   ]
  ],
- "pavoi": [
+ "renok": [
+  "Hombre español de mediana edad con acento de España, voz grave de cuñado sabelotodo, muy seguro de sí mismo. Comedia seca, dicción muy clara, grabación limpia.",
+  [
+   "¿Cuánto tarda en decir que es eléctrico?",
+   "Un segundo.",
+   "Hoy no cenamos.",
+   "Lleva diez minutos encendido.",
+   "¿Y ese ruido?"
+  ]
+ ],
+ "pavoj": [
   "Hombre español joven con acento de España, voz clara y socarrona, de camarero gracioso. Habla normal y claro, comedia seca, grabación de estudio limpia.",
   [
-   "Doce uvas. Una por campanada.",
-   "Eso eran los cuartos.",
-   "La cena de esta noche, en recetas de er fráier punto com.",
-   "Churros.",
-   "Es freidora de aire.",
-   "Los churros, en recetas de er fráier punto com."
+   "¿Qué esperabas?",
+   "Ideas para cenar, en recetas de er fráier punto com.",
+   "El mío también.",
+   "Buenos días.",
+   "Más.",
+   "Con las cantidades, en recetas de er fráier punto com."
   ]
  ],
- "vecinoi": [
-  "Hombre español enfadado con acento de España, vecino que grita desde la ventana de madrugada. Voz fuerte, dicción muy clara, grabación limpia.",
-  [
-   "¡Que son las cuatro de la mañana!",
-   "¡Apagad eso ya!"
-  ]
- ],
- "cochei": [
+ "cochej": [
   "Voz de mujer española, asistente de navegador de coche. Tono neutro, amable y muy educado, ritmo pausado, dicción perfecta, grabación de estudio limpia.",
   [
-   "Reproduciendo: heavy metal.",
-   "Abriendo el maletero.",
-   "Llamando a Antonio."
+   "Presta atención a la carretera.",
+   "No me mires a mí.",
+   "Tú tampoco."
   ]
  ]
 }
