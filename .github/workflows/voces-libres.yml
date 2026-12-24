@@ -1,0 +1,29 @@
+name: Voces libres de los reels
+
+# No publica nada: crea las voces con un modelo libre (Qwen3-TTS, Apache 2.0) y las deja como artefacto. No gasta el cupo de Gemini.
+on:
+  push:
+    branches: ['claude/**']
+    paths: [fabrica/reyes/voces_libres.json]
+
+permissions:
+  contents: read
+
+jobs:
+  voces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: qwen3-tts-voicedesign-1}
+      - run: |
+          sudo apt-get install -y -qq sox >/dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 soundfile
+          python fabrica/reyes/voces_libres.py voces 1 2
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: voces-libres, path: voces}
