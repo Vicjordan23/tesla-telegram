@@ -1,0 +1,37 @@
+name: Render del reel Centinela
+
+# No publica nada: calcula los fotogramas y los deja como artefactos.
+on:
+  push:
+    paths: [fabrica/centinela/render.txt]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - env:
+          CENT_W: ${{ runner.temp }}/w/
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxrender1 libxxf86vm1 libxfixes3
+          pip install -q bpy==5.2.6 numpy
+          cd fabrica/centinela
+          python bajar.py
+          python rig.py santa > /dev/null; python rig.py reno > /dev/null; python escena.py > /dev/null
+          read ESC MU RANGO < render.txt
+          python anim.py "$RUNNER_TEMP/f" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}))/36" | grep -a INFO | tail -3 &
+          python anim.py "$RUNNER_TEMP/f" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+1))/36" | grep -a INFO | tail -3 &
+          wait
+          ls "$RUNNER_TEMP/f" | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: "f${{ matrix.k }}", path: "${{ runner.temp }}/f", compression-level: 0}
