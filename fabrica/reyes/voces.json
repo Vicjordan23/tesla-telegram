@@ -1,69 +1,10 @@
 {
- "noelb": {
+ "noelc": {
   "voz": "Algenib",
   "estilo": "Papá Noel mayor, voz grave, cálida, seria y muy cansada. Comedia española seca, natural, ritmo ágil. Dice las direcciones de las webs claras y seguidas, pronunciando «air fraier» y «cho-yes-la».",
   "lineas": [
-   "Estoy solo.",
-   "No llevo saco.",
-   "Será el traje.",
-   "¿Ese no es tu primo?",
-   "Apaga la calefacción.",
-   "La radio.",
-   "Las luces.",
-   "Apágala.",
-   "Hemos llegado.",
-   "Carga en casa y ahorra. En chollo voltio punto es.",
-   "¿Has mirado si pasa un cable?",
-   "¿Ha pasado?",
-   "Detectores de cables, en chollo brico punto es.",
-   "Siéntate, siéntate.",
-   "¡Jo, jo, jo!",
-   "Todo para tu Tesla, en chollesla punto es."
-  ]
- },
- "elfob": {
-  "voz": "Puck",
-  "estilo": "Duende joven ayudante de Papá Noel, voz aguda, nerviosa y rápida, comedia española, casi susurrando.",
-  "lineas": [
-   "Jefe, queda un uno por ciento.",
-   "Hecho.",
-   "¿Algo más?",
-   "Ha sido el trineo. Modo bromas.",
-   "Jefe… ahora estaba apagado."
-  ]
- },
- "renoc": {
-  "voz": "Orus",
-  "estilo": "Un reno cuñado en la comida de Navidad: sabelotodo, voz grave y nasal, español de España, comedia seca.",
-  "lineas": [
-   "¿Qué? A mí no me mires.",
-   "Ahora no veo nada.",
-   "Este cuadro lo cuelgo yo en cinco minutos.",
-   "Por aquí no pasa nada.",
-   "Ha pasado.",
-   "No he sido yo.",
-   "Las zanahorias.",
-   "Eso también venía de serie."
-  ]
- },
- "pavob": {
-  "voz": "Fenrir",
-  "estilo": "Un pavo muy gracioso que ahora manda en la cocina. Voz teatral, rápida, muy cómica, español de España. Dice las direcciones de las webs claras y seguidas, pronunciando «air fraier» y «cho-yes-la».",
-  "lineas": [
-   "Será el turrón.",
-   "Hoy, pollo en la freidora. Ligerito.",
-   "No nos hablamos.",
-   "Más ideas ligeras, en recetas de air fryer punto com."
-  ]
- },
- "bascula": {
-  "voz": "Kore",
-  "estilo": "Báscula de baño parlante, voz de mujer automática, neutra y educada, como el contestador de un ascensor, español de España, comedia seca.",
-  "lineas": [
-   "De uno en uno, por favor.",
-   "Pues suelte el saco.",
-   "Ay, madre.",
-   "Gracias por su visita."
+   "Un taladro con detector. En chollo brico punto es.",
+   "Un taladro con detector, en chollo brico punto es."
   ]
  }
 }
