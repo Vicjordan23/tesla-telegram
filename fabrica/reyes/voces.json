@@ -1,10 +1,19 @@
 {
- "melchor": {"voz": "Charon", "estilo": "Melchor, rey mago muy mayor, voz grave, cálida y cansada, el jefe del grupo. Comedia española: habla bajito y con prisa para no despertar a nadie, con gracia muy seca. «Dos mil años comiendo polvorones» es una queja amarga y resignada. «Quietos, somos el belén» es un susurro urgente. «¿Ocho horas?» es de indignación.",
-  "lineas": ["¡Chsss! Dejamos los regalos y nos vamos.", "Dos mil años... comiendo polvorones.", "¿Cuántas?", "¡Quietos! Somos el belén.", "¡Gaspar! ¡Que hay niños!", "Ha quedado... perfecta.", "Sobran tornillos.", "¿Cuánto le queda?", "¿Ocho horas?", "¿Y el rápido?"]},
- "gaspar": {"voz": "Zubenelgenubi", "estilo": "Gaspar, rey mago de mediana edad, despistado y tranquilo, voz informal y simpática. Comedia española, tono de susurro divertido y natural. «Otra vez polvorones» suena a decepción. «Hay croquetas» es un descubrimiento sagrado, lento y emocionado. «Todos» es culpable y muy bajito.",
-  "lineas": ["Otra vez polvorones.", "Hay... croquetas.", "Doscientos grados. Ocho minutos.", "Perdón.", "Todos.", "Ocho horas.", "Es que es el lento.", "Ocupado.", "Papá Noel. Al cien por cien. Y durmiendo."]},
- "baltasar": {"voz": "Algieba", "estilo": "Baltasar, rey mago elegante, voz profunda, segura y muy seria, que dice cosas absurdas sin inmutarse. Comedia española seca. «Todas» es solemne. Lee las instrucciones despacio, como un locutor. «Tengo dos mil años» es de ofendido. «Cinta americana» es una solución genial dicha con total calma.",
-  "lineas": ["Todas.", "Paso uno. Pida ayuda a un adulto.", "Tengo dos mil años.", "¿Cuántos?", "Cinta americana.", "Os lo dije. El de gasolina."]},
- "nino": {"voz": "Leda", "estilo": "Una niña española de seis años medio dormida que llama desde el pasillo, voz aguda, lejos.",
-  "lineas": ["¿Mamá...? ¡Hay alguien en la cocina!"]}
+ "gaspar": {
+  "voz": "Zubenelgenubi",
+  "estilo": "Gaspar, rey mago de mediana edad, despistado y simpático, voz informal. Comedia española, susurro divertido. Dice las direcciones de las webs claras y seguidas, pronunciando «air fraier».",
+  "lineas": [
+   "Lo pone en recetas de air fryer punto com.",
+   "Doscientos grados.",
+   "La próxima, taladro nuevo. De chollo brico punto es.",
+   "Ponte un cargador en casa. En chollo voltio punto es."
+  ]
+ },
+ "melchor": {
+  "voz": "Charon",
+  "estilo": "Melchor, rey mago muy mayor, voz grave, cálida y cansada, comedia española seca, en voz baja y natural.",
+  "lineas": [
+   "Poned croquetas. Y las recetas, en recetas de air fryer punto com."
+  ]
+ }
 }
