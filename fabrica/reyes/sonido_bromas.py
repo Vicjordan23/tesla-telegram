@@ -1,0 +1,16 @@
+from sonido import *
+DUR, LI = datos('bromas'); mus = np.zeros((int((DUR + 3) * SR), 2)); fx = np.zeros_like(mus); x = T(DUR)
+pon(fx, filtro(ruido(DUR), 90, 420) / 3 * (.7 + .3 * np.sin(2 * np.pi * .19 * x)), 0, .05)
+pz = midi(seq(JINGLE, 0, .35), 45, 150, 90); tu = midi(seq(JINGLE, -24, .4), 70, 150, 80); mc = midi(marcha(8, SOLM), 45, 150, 70)
+for t0, d, g in ((0, 3.55, 1), (7.1, 2.6, .7)):
+    for a, k in ((pz, .36), (tu, .18), (mc, .18)): pon(mus, seg(a, d), t0, k * g)
+pon(fx, bip(980, .07), 3.62, .22); pon(fx, bip(1310, .09), 3.69, .22); pon(fx, pedo(.85, 105), 3.75, .52); pon(fx, disco(.3), 3.72, .18)
+for t in (5.15, 5.5): pon(fx, grillo(.3), t, .06)
+for i in range(5): pon(fx, cascabel(), 10.05 + i * .17, .12)
+pon(mus, seg(midi([(0, 3, 40), (0, 3, 46), (.6, 2, 52)], 44, 60, 70), 1.0), 11.72, .12)
+pon(fx, pedo(1.55, 88, .9, .42), 12.75, .62); pon(fx, golpe(55, .5, .2), 12.75, .3)
+pon(fx, grillo(.4), 14.35, .06); pon(mus, seg(midi([(0, .3, 55), (.35, .3, 54), (.7, 1.6, 53)], 61, 120, 110), 1.2), 17.05, .18)
+for t in (17.55, 18.05): pon(fx, clic(1700), t, .10)
+pon(mus, seg(midi([(0, .22, 60), (.3, .22, 59), (.6, 1.2, 58)], 58, 130, 110), .8), 19.45, .20)
+remate(mus, fx, 20.1, 4.85, JINGLE2, 205); pon(fx, pedo(.35, 120, .3, .8), 25.0, .55); pon(fx, metal(1500, .6), 25.42, .08)
+cierra('bromas', mus, fx, DUR, LI, pan=dict(noelb=.15, elfob=-.15), gan={('noelb', 30.02): 1.15})

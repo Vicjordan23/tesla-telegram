@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 25.0
-LINEAS = [('renoc', 4.07, 6.76, .35), ('noelb', 20.82, 22.4, 3.35), ('renoc', 8.43, 9.45, 5.5), ('noelb', 22.68, 23.34, 10.2), ('renoc', 10.58, 11.04, 12.75), ('noelb', 23.81, 27.2, 17.3)]
+LINEAS = [('renoc', 4.07, 6.76, .35), ('noelb', 20.82, 22.4, 3.35), ('renoc', 8.43, 9.45, 5.5), ('noelb', 22.68, 23.34, 10.2), ('renoc', 10.58, 11.04, 12.75), ('noelc', 5.87, 10.24, 17.2)]
 PL = [('A', 0, 3.2), ('B', 3.2, 5.1), ('C', 5.1, 6.8), ('D', 6.8, 9.0), ('E', 9.0, 11.6), ('F', 11.6, 14.1), ('G', 14.1, 17.0), ('H', 17.0, 25.0)]
 ZAP = 8.70; LUZ = 14.35; CAE = 21.7
 if __name__ == '__main__' or 'bpy' in sys.modules:
@@ -28,7 +28,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
     XN, XE, XR = -.62, -.28, .10
 
     def aplica(T):
-        pl, a, b = next((p for p in PL if p[1] <= T < p[2]), PL[-1]); t = T - a; bn, be, br = (boca_de(ENV.get(k, []), T) for k in ('noelb', 'elfob', 'renoc'))
+        pl, a, b = next((p for p in PL if p[1] <= T < p[2]), PL[-1]); t = T - a; bn, be, br, bc = (boca_de(ENV.get(k, []), T) for k in ('noelb', 'elfob', 'renoc', 'noelc')); bn = max(bn, bc)
         for r in (P, E, R): ver(r.todo, True)
         # corriente eléctrica
         k = 1 if T < ZAP or T >= LUZ + .5 else (1 if LUZ < T < LUZ + .08 or LUZ + .22 < T < LUZ + .30 else 0); osc = 1 - k

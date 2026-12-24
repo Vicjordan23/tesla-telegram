@@ -108,3 +108,14 @@ def remate(mus, fx, t0, d, tema=JINGLE2, bp=205, g=1.):
     for p, o, k in ((61, 0, .24), (73, 12, .20), (48, 0, .20), (9, 24, .12)): pon(mus, seg(midi([(a, q, n + o) for a, q, n in es], p, bp, 105), d), t0, k * g)
     pon(mus, seg(midi(marcha(10, SOLM), 45, bp, 95), d), t0, .28 * g)
     for i in range(int(d * bp / 60)): pon(fx, cascabel(), t0 + i * 60 / bp, .10 * (1 if i % 2 else .6))
+
+
+def pedo(d=.9, f=95, r=.5, cae=.55):
+    """trompetilla: pulsos irregulares con boquilla que se abre y se cierra"""
+    t = T(d); u = t / d; g = np.random.default_rng(int(d * 100)); w = np.interp(t, np.linspace(0, d, 24), g.uniform(-1, 1, 24)); fr = f * (1 - (1 - cae) * u) * (1 + .22 * w + .10 * np.sin(2 * np.pi * 11 * t)); ph = np.cumsum(fr) / SR; p = np.maximum(0, np.sin(2 * np.pi * ph)) ** 3 * (.75 + r * .5 * np.sin(np.pi * ph)); x = p * (1 + .5 * filtro(ruido(d), 300, 3500) / 3); x = filtro(x - x.mean(), 70, 1900) + .7 * filtro(x, 350, 900); x *= np.minimum(1, np.minimum(t / .015, (d - t) / .06)); return np.tanh(2.2 * x / np.abs(x).max())
+
+
+def rasca(d=.35): t = T(d); return np.tanh(3 * np.sin(2 * np.pi * np.cumsum(420 - 260 * (t / d) ** .5) / SR)) * np.sin(np.pi * t / d) ** .5 * .4 + filtro(ruido(d), 700, 6000) * np.sin(np.pi * t / d) * .4   # disco que se para
+def taladrada(d): t = T(d); f = 95 * np.minimum(1, t / .25) * (1 - .14 * np.sin(np.pi * t / d)); ph = np.cumsum(f) / SR; return np.tanh(1.6 * (np.sin(2 * np.pi * ph) + .7 * np.sin(4 * np.pi * ph) + .6 * np.sin(14 * np.pi * ph) + .35 * np.sin(22 * np.pi * ph))) * .5 * np.minimum(1, np.minimum(t / .03, (d - t) / .05)) + filtro(ruido(d), 900, 7000) * .10 * np.minimum(1, t / .3)
+def calambre(d=.4): t = T(d); return (np.sign(np.sin(2 * np.pi * 100 * t)) * .5 + filtro(ruido(d), 1500, 12000) * .5) * (.4 + .6 * (np.sin(2 * np.pi * 23 * t) > -.2)) * np.minimum(1, (d - t) / .03)
+def apagon(d=1.2): t = T(d); return np.sin(2 * np.pi * np.cumsum(220 * np.exp(-t * 2.6) + 24) / SR) * np.exp(-t * 1.6) + .4 * np.sin(2 * np.pi * np.cumsum(440 * np.exp(-t * 2.6) + 48) / SR) * np.exp(-t * 2.2)

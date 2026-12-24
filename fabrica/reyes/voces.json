@@ -1,10 +1,11 @@
 {
- "noelc": {
-  "voz": "Algenib",
-  "estilo": "Papá Noel mayor, voz grave, cálida, seria y muy cansada. Comedia española seca, natural, ritmo ágil. Dice las direcciones de las webs claras y seguidas, pronunciando «air fraier» y «cho-yes-la».",
+ "renod": {
+  "voz": "Orus",
+  "estilo": "Un reno cuñado: sabelotodo, voz grave, español de España, comedia seca. Pronuncia muy claro.",
   "lineas": [
-   "Un taladro con detector. En chollo brico punto es.",
-   "Un taladro con detector, en chollo brico punto es."
+   "Las zanahorias.",
+   "Han sido las zanahorias.",
+   "Las zanahorias."
   ]
  }
 }
