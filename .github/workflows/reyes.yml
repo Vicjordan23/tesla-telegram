@@ -1,11 +1,14 @@
 name: Dibujar reels de Reyes
 
 # No publica nada: calcula los fotogramas de fabrica/reyes y los deja como artefactos.
-# render.txt: <reel> <escala%> <muestras> <inicio:fin:paso>
+# render.txt: una línea por reel (hasta 4): <reel> <escala%> <muestras> <inicio:fin:paso>
 on:
   push:
     branches: ['claude/**']
     paths: [fabrica/reyes/render.txt]
+
+concurrency:
+  group: dibujar-reyes
 
 permissions:
   contents: read
@@ -13,7 +16,7 @@ permissions:
 jobs:
   dibujar:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
@@ -25,10 +28,55 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxrender1 libxxf86vm1 libxfixes3 fonts-dejavu
           pip install -q bpy==5.2.6 numpy
+      - id: l1
+        run: |
           cd fabrica/reyes
-          read REEL ESC MU RANGO < render.txt
-          for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/32" | grep -a INFO | tail -2 & done
+          L="$(sed -n 1p render.txt)"
+          [ -z "$L" ] && exit 0
+          echo "hay=si" >> "$GITHUB_OUTPUT"
+          read REEL ESC MU RANGO <<< "$L"
+          for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f1" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/32" | grep -a INFO | tail -2 & done
           wait
-          ls "$RUNNER_TEMP/f" | wc -l
-      - uses: actions/upload-artifact@v4
-        with: {name: "f${{ matrix.k }}", path: "${{ runner.temp }}/f", compression-level: 0}
+          echo "$REEL" > "$RUNNER_TEMP/f1/reel.txt"
+      - if: steps.l1.outputs.hay == 'si'
+        uses: actions/upload-artifact@v4
+        with: {name: "l1-${{ matrix.k }}", path: "${{ runner.temp }}/f1", compression-level: 0}
+      - id: l2
+        run: |
+          cd fabrica/reyes
+          L="$(sed -n 2p render.txt)"
+          [ -z "$L" ] && exit 0
+          echo "hay=si" >> "$GITHUB_OUTPUT"
+          read REEL ESC MU RANGO <<< "$L"
+          for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f2" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/32" | grep -a INFO | tail -2 & done
+          wait
+          echo "$REEL" > "$RUNNER_TEMP/f2/reel.txt"
+      - if: steps.l2.outputs.hay == 'si'
+        uses: actions/upload-artifact@v4
+        with: {name: "l2-${{ matrix.k }}", path: "${{ runner.temp }}/f2", compression-level: 0}
+      - id: l3
+        run: |
+          cd fabrica/reyes
+          L="$(sed -n 3p render.txt)"
+          [ -z "$L" ] && exit 0
+          echo "hay=si" >> "$GITHUB_OUTPUT"
+          read REEL ESC MU RANGO <<< "$L"
+          for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f3" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/32" | grep -a INFO | tail -2 & done
+          wait
+          echo "$REEL" > "$RUNNER_TEMP/f3/reel.txt"
+      - if: steps.l3.outputs.hay == 'si'
+        uses: actions/upload-artifact@v4
+        with: {name: "l3-${{ matrix.k }}", path: "${{ runner.temp }}/f3", compression-level: 0}
+      - id: l4
+        run: |
+          cd fabrica/reyes
+          L="$(sed -n 4p render.txt)"
+          [ -z "$L" ] && exit 0
+          echo "hay=si" >> "$GITHUB_OUTPUT"
+          read REEL ESC MU RANGO <<< "$L"
+          for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f4" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/32" | grep -a INFO | tail -2 & done
+          wait
+          echo "$REEL" > "$RUNNER_TEMP/f4/reel.txt"
+      - if: steps.l4.outputs.hay == 'si'
+        uses: actions/upload-artifact@v4
+        with: {name: "l4-${{ matrix.k }}", path: "${{ runner.temp }}/f4", compression-level: 0}

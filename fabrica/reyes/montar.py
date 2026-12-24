@@ -34,7 +34,7 @@ def caja(j, k):
     if k == 'trio':
         q = [j[n] for n in ('melchor', 'gaspar', 'baltasar') if n in j]
         b = [min(x[0] for x in q), min(x[1] for x in q), max(x[2] for x in q), max(x[3] for x in q)] if q else None
-    elif k[0] == 'c' and k[1:] in j: # solo la cabeza
+    elif k[0] == 'c' and k[1:] in j and k not in j: # solo la cabeza
         b = j[k[1:]]; w = b[2] - b[0]; cx = (b[0] + b[2]) / 2; b = [cx - .27 * w, b[1], cx + .27 * w, b[1] + .60 * w * A / H]
     else: b = j.get(k)
     if not b: return None
@@ -76,7 +76,7 @@ def cuadro(f):
     d.rounded_rectangle((36, 196, A - 36, 306), 22, fill=(8, 10, 14, 170))
     if int(t * 2) % 2 == 0: d.ellipse((62, 216, 92, 246), fill=(*COL['rojo'], 255))
     d.text((108, 231), C['cam'], font=fu(36, 800), fill=BL, anchor='lm'); d.text((62, 277), C['web'], font=fu(32, 800), fill=(*C['color'], 255), anchor='lm')
-    d.text((A - 62, 231), f"{C['hora']}:{10 + int(t):02d}", font=mo(36), fill=BL, anchor='rm'); d.text((A - 62, 277), '06/01/2027', font=mo(26), fill=(215, 220, 230, 255), anchor='rm')
+    d.text((A - 62, 231), f"{C['hora']}:{10 + int(t):02d}", font=mo(36), fill=BL, anchor='rm'); d.text((A - 62, 277), C.get('fecha', '06/01/2027'), font=mo(26), fill=(215, 220, 230, 255), anchor='rm')
     for a_, b_, k, co, et in C['marcas']:
         if a_ <= t < b_ and (t > a_ + .3 or int(t * 15) % 2 == 0): q = caja(j, k); q and marco(d, q, COL[co], et)
     for a_, b_, p in C.get('bateria', ()):
@@ -88,6 +88,9 @@ def cuadro(f):
             ti = 88
             while d.textlength(tx, font=fu(ti)) > 900: ti -= 2
             f_ = fu(ti); w = d.textlength(tx, font=f_); d.rounded_rectangle((A / 2 - w / 2 - 26, y - ti * .66, A / 2 + w / 2 + 26, y + ti * .66), 16, fill=(10, 10, 14, 235)); d.text((A / 2, y), tx, font=f_, fill=(*(AMA if i else COL['blanco']), 255), anchor='mm'); y += ti * 1.42
+    if 'cartel' in C and C['cartel'][0] <= t < C['cartel'][1]:
+        d.rectangle((0, 0, A, H), fill=(6, 10, 24, int(150 * (1 - sua(t, C['cartel'][1] - .3, C['cartel'][1])))))
+        for i, tx in enumerate(C['cartel'][2:]): d.text((A / 2, 640 + i * 130), tx, font=fu(116), fill=(*(AMA if i else COL['blanco']), 255), anchor='mm', stroke_width=12, stroke_fill=(0, 0, 0, 255))
     fin = t >= C['final']; act = [x for x in C['subs'] if x[0] <= t < x[1]]
     if act:
         a0, _, tx, *alto = act[-1]; k = pop(t, a0)

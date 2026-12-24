@@ -1,0 +1,15 @@
+from sonido import *
+DUR, LI = datos('cunado'); mus = np.zeros((int((DUR + 3) * SR), 2)); fx = np.zeros_like(mus); bp = 176
+for p, o, g in ((0, 0, .26), (71, 0, .10), (45, -12, .16)): pon(mus, seg(midi(seq(DECK, o, .7), p, bp, 85), 3.05), 0, g)
+pon(mus, seg(midi(marcha(8, SOLM), 0, bp, 60), 3.05), 0, .16); mastica(fx, .1, 12, .16, .235); pon(fx, filtro(ruido(DUR), 80, 300) / 3, 0, .025)
+pon(fx, disco(.45), 2.98, .42); pon(fx, metal(2600, .7), 3.42, .10); pon(fx, golpe(200, .1, .8), 3.42, .2)
+for t in (3.75, 4.2): pon(fx, grillo(.3), t, .05)
+def redoble(t, n, g=.35): pon(mus, seg(midi([(0, 2, n), (0, 2, n - 12)], 47, 60, 110), 1.2), t, g)
+for t, n in ((4.7, 43), (6.25, 41), (8.55, 40), (10.05, 38)): redoble(t, n)
+pon(mus, seg(midi([(0, 9, 40), (0, 9, 47), (0, 9, 46)], 44, 60, 70), 4.1), 8.6, .16)
+for k in range(8): pon(fx, clic(2100 if k % 2 else 1700), 8.7 + k * .5, .10)
+pon(mus, seg(midi([(0, .5, 43), (.6, .5, 43), (1.2, .5, 46), (1.8, .5, 43), (2.4, .5, 48), (3.0, .5, 46)], 32, 110, 105), 3.3), 12.95, .30)
+pon(fx, golpe(50, 1.0, .3), 16.28, .7); pon(mus, seg(midi([(0, .3, 55), (.3, .3, 55), (.6, 1.6, 51)], 61, 130, 110), 1.2), 16.3, .22)
+mastica(fx, 16.75, 1, .5); pon(fx, grillo(.35), 16.95, .05); mastica(fx, 18.25, 2, .3)
+remate(mus, fx, 18.6, 5.9, JINGLE2, 205); mastica(fx, 22.2, 9, .12, .24)
+cierra('cunado', mus, fx, DUR, LI, pan=dict(reno=-.22, renob=.22))

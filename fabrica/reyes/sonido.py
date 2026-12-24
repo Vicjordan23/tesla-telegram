@@ -76,3 +76,35 @@ def cierra(n, mus, fx, dur, lineas, pan={}, lejos=('nino',), gan={}, musica=.95)
     os.makedirs(RAIZ + 'out', exist_ok=True); c = f'{RAIZ}out/{n}_crudo.wav'
     with wave.open(c, 'wb') as f: f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', c, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', '48000', f'{RAIZ}out/{n}.wav'], check=True)
+
+
+# villancicos de dominio público: «Jingle Bells» (Pierpont, 1857), «Deck the Halls» (tradicional galés)
+JINGLE = 'B4 B4 B4:2 B4 B4 B4:2 B4 D5 G4:1.5 A4:.5 B4:4 C5 C5 C5:1.5 C5:.5 C5 B4 B4 B4:.5 B4:.5 B4 A4 A4 B4 A4:2 D5:2'
+JINGLE2 = 'B4 B4 B4:2 B4 B4 B4:2 B4 D5 G4:1.5 A4:.5 B4:4 C5 C5 C5:1.5 C5:.5 C5 B4 B4 B4:.5 B4:.5 D5 D5 C5 A4 G4:4'
+JMENOR = JINGLE.replace('B4', 'Bb4').replace('A4', 'A4')
+DECK = 'D5:1.5 C5:.5 B4 A4 G4 A4 B4 G4 A4:.5 B4:.5 C5:.5 A4:.5 B4:1.5 A4:.5 G4 F#4 G4:2 D5:1.5 C5:.5 B4 A4 G4 A4 B4 G4 A4:.5 B4:.5 C5:.5 A4:.5 B4:1.5 A4:.5 G4 F#4 G4:2'
+seg = lambda x, d: x[:int(d * SR)] * np.minimum(1, np.linspace(d / .12, 0, int(d * SR)))[:, None][:len(x)]
+
+
+def marcha(n, acordes, corte=.35):
+    """bajo y acordes a dos partes por compás de 4: [(bajo, (notas))]"""
+    r = []
+    for i in range(n): b, c = acordes[i % len(acordes)]; r += [(4 * i, corte, b), (4 * i + 2, corte, b - 5)] + [(4 * i + k, corte * .8, x) for k in (1, 3) for x in c]
+    return r
+
+
+SOLM = [(43, (55, 59, 62))] * 4 + [(48, (55, 60, 64)), (43, (55, 59, 62)), (45, (57, 61, 64)), (50, (57, 60, 62))]; MENM = [(43, (55, 58, 62))]
+def cascabel(g=1.): t = T(.16); return sum(np.sin(2 * np.pi * f * t + i) for i, f in enumerate((5210, 6130, 7040, 7990, 9120))) / 5 * env(t, .001, .035) * g + filtro(ruido(.16), 6000, 14000) * env(t, .001, .02) * .3
+def disco(d=.5): t = T(d); return filtro(ruido(d), 500, 5000) * (np.abs(np.sin(2 * np.pi * (6 * t + 9 * t * t)))) * np.minimum(1, (d - t) / .08) + subida(900, 120, d) * .5
+def metal(f=1500, d=1.1): t = T(d); return sum(np.sin(2 * np.pi * f * k * t + k) / (i + 1) for i, k in enumerate((1, 1.51, 2.37, 3.13, 4.41))) * env(t, .001, .22)
+def grillo(d=.5): t = T(d); return np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 32 * t) > 0) * np.sin(np.pi * t / d)
+def mastica(fx, t0, n, g=.3, paso=.21):
+    for i in range(n): pon(fx, filtro(ruido(.09), 900, 6500) * env(T(.09), .004, .025) * (1 + .8 * np.sign(np.sin(T(.09) * 700))), t0 + i * paso, g)
+
+
+def remate(mus, fx, t0, d, tema=JINGLE2, bp=205, g=1.):
+    """la despedida, siempre la misma idea: villancico alegre, cascabeles y final"""
+    es = seq(tema, 0, .85)
+    for p, o, k in ((61, 0, .24), (73, 12, .20), (48, 0, .20), (9, 24, .12)): pon(mus, seg(midi([(a, q, n + o) for a, q, n in es], p, bp, 105), d), t0, k * g)
+    pon(mus, seg(midi(marcha(10, SOLM), 45, bp, 95), d), t0, .28 * g)
+    for i in range(int(d * bp / 60)): pon(fx, cascabel(), t0 + i * 60 / bp, .10 * (1 if i % 2 else .6))
