@@ -1943,8 +1943,9 @@
       "comentario": "ok"
     },
     "instagram": {
-      "estado": "revisar",
-      "fecha": "2026-12-24 20:10 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-24 20:10 UTC",
+      "id": "18025644386728067"
     }
   }
 }
