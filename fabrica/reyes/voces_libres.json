@@ -1,9 +1,42 @@
 {
-"noeld":["Hombre español de unos setenta años con acento de España, voz grave, cálida y rasposa, como un Papá Noel muy cansado. Comedia seca, natural, ritmo ágil, dicción clara.",["Vuelvo enseguida. Te dejo en modo perro.","¿Y yo?","Lo enchufo aquí, y en un rato nos vamos.","Hasta Reyes.","Al ochenta por ciento.","Un cargador de pared, en Chollo Voltio punto es.","Pásame la llave del diez.","La del diez.","Nunca está.","Herramientas, en Chollo Brico punto es.","¿Qué hay de cenar?","¿Y hoy?","¡Por fin!","Están buenísimas."]],
-"noele":["Hombre español de unos setenta años con acento de España, voz grave, cálida y rasposa, como un Papá Noel muy cansado. Comedia seca, natural, ritmo ágil, dicción clara.",["¿Esto es todo?","Está… ligero.","¿El freno también?","Vale. ¿Cuánto es?","Todo para tu Tesla, en Choyesla punto es.","¿Llenado de qué?","¡Que es eléctrico!","Todo para tu eléctrico, en Chollo Voltio punto es.","¿Cinco?","Sobra una balda.","Inocente."]],
-"pavod":["Hombre español con acento de España, voz teatral, nasal, muy cómica y chulesca, de cocinero presumido. Habla rápido y con mucha gracia.",["¿Cabe un pavo?","Sobras.","Sobras.","Croquetas.","De sobras.","Las croquetas, en recetas de er fráier punto com.","Hoy, menú de dieta.","Viene con guarnición.","¡Inocente!","Las recetas de verdad, en recetas de er fráier punto com."]],
-"melchord":["Hombre español mayor con acento de España, voz muy grave, elegante, solemne y cansada, de rey antiguo. Comedia seca.",["¿Todavía estás aquí?","Nosotros venimos en camello."]],
-"robotd":["Voz de robot de juguete barato, muy aguda, metálica, eufórica y repetitiva, a todo volumen.",["¡Diez! ¡Diez! ¡Diez! ¡Diez!"]],
-"elfoe":["Chico joven español con acento de España, voz aguda, nerviosa y rápida, de duende ayudante, casi susurrando. Comedia.",["Jefe, el trineo ahora va por suscripción.","El freno es prémium.","Está rico.","Se monta en cinco minutos.","Aquí atrás pone algo."]],
-"renof":["Hombre español de mediana edad con acento de España, voz grave de cuñado sabelotodo, muy seguro de sí mismo. Comedia seca, dicción clara.",["Tranquilo, jefe. Ya lo he llenado.","De diésel. Del bueno.","Es cacao. Inocente.","Inocente."]]
+"pavoda": [
+"Hombre español de unos cuarenta años con acento de España, voz media, algo nasal y chulesca, de cocinero presumido. Dicción muy clara, ritmo ágil y natural, sin gritar, sin música ni ruido de fondo.",
+[
+"¿Cabe un pavo?",
+"Sobras.",
+"Sobras.",
+"Croquetas.",
+"De sobras.",
+"Las croquetas, en recetas de er fráier punto com."
+]
+],
+"pavoea": [
+"Hombre español de unos cuarenta años con acento de España, voz media, algo nasal y chulesca, de cocinero presumido. Dicción muy clara, ritmo ágil y natural, sin gritar, sin música ni ruido de fondo.",
+[
+"Hoy, menú de dieta.",
+"Viene con guarnición.",
+"¡Inocente!",
+"Las recetas de verdad, en recetas de er fráier punto com."
+]
+],
+"pavodb": [
+"Hombre español joven con acento de España, voz clara y socarrona, de camarero gracioso. Habla normal y claro, comedia seca, grabación de estudio limpia.",
+[
+"¿Cabe un pavo?",
+"Sobras.",
+"Sobras.",
+"Croquetas.",
+"De sobras.",
+"Las croquetas, en recetas de er fráier punto com."
+]
+],
+"pavoeb": [
+"Hombre español joven con acento de España, voz clara y socarrona, de camarero gracioso. Habla normal y claro, comedia seca, grabación de estudio limpia.",
+[
+"Hoy, menú de dieta.",
+"Viene con guarnición.",
+"¡Inocente!",
+"Las recetas de verdad, en recetas de er fráier punto com."
+]
+]
 }
