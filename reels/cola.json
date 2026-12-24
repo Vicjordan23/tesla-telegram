@@ -1713,5 +1713,26 @@
       "hablado": "Deja de pagar la luz cara. Haz cargas en horas valle.",
       "pantalla": "CARGA EN HORAS VALLE"
     }
+  },
+  {
+    "id": "video-centinela",
+    "desde": "2026-12-24 11:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-centinela.mp4",
+    "facebook": "Esta noche el modo Centinela ha grabado a alguien en el garaje. Trineo al 3 %, 400 casas pendientes y mi cable «prestado». 🎅⚡\n\n(Sí, el cable se bloquea con el coche cerrado. A Papá Noel eso le da igual.)\n\n👀 ¿Has visto lo que hace el muñeco de nieve? Míralo otra vez.\n\n📲 Mándaselo a quien siempre te quita el cargador.\n\n📢 Telegram para dueños de Tesla: https://t.me/teslaaccesorios\n🌐 https://chollesla.es/?utm_source=facebook&utm_medium=social&utm_campaign=video-centinela\n\nAnimación 3D con voz creada con IA. Modelos (CC BY 4.0, Sketchfab, adaptados): «Santa» de lawtrigg, «Deer» de Huargenn, «Santa Claus's Sleigh» de unleasharun y «Tesla 2018 Model 3» de Ameer Studio.\n#Tesla #ModoCentinela #SentryMode #PapáNoel #Navidad",
+    "instagram": "Esta noche el modo Centinela ha grabado a alguien en el garaje. Trineo al 3 %, 400 casas pendientes y mi cable «prestado». 🎅⚡\n\n(Sí, el cable se bloquea con el coche cerrado. A Papá Noel eso le da igual.)\n\n👀 ¿Has visto lo que hace el muñeco de nieve? Míralo otra vez.\n\n📲 Mándaselo a quien siempre te quita el cargador.\n\n📢 Telegram: t.me/teslaaccesorios · 🌐 chollesla.es (enlace en la bio)\n\nAnimación 3D con voz creada con IA. Modelos (CC BY 4.0, Sketchfab, adaptados): «Santa» de lawtrigg, «Deer» de Huargenn, «Santa Claus's Sleigh» de unleasharun y «Tesla 2018 Model 3» de Ameer Studio.\n#Tesla #ModoCentinela #SentryMode #PapáNoel #Navidad",
+    "telegram": {
+      "texto": "🎅 Lo que ha grabado el Centinela esta noche\n\nTrineo al 3 %, 400 casas pendientes y el cable de un Tesla «prestado». Fíjate en el muñeco de nieve.\n\n¡Feliz Navidad! Reenvíalo a quien siempre te quita el cargador.\n\nAnimación 3D con voz creada con IA. Modelos (CC BY 4.0, Sketchfab, adaptados): «Santa» de lawtrigg, «Deer» de Huargenn, «Santa Claus's Sleigh» de unleasharun y «Tesla 2018 Model 3» de Ameer Studio.",
+      "botones": [
+        [
+          "📲 Mandárselo a un amigo",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fteslaaccesorios&text=Mira%20lo%20que%20ha%20grabado%20el%20Centinela%20de%20un%20Tesla%20en%20Nochebuena"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=social&utm_campaign=video-centinela"
+        ]
+      ]
+    },
+    "tiktok": "Esta noche el modo Centinela ha grabado a alguien en el garaje. Trineo al 3 %, 400 casas pendientes y mi cable «prestado». 🎅⚡\n\n(Sí, el cable se bloquea con el coche cerrado. A Papá Noel eso le da igual.)\n\n👀 ¿Has visto lo que hace el muñeco de nieve? Míralo otra vez.\n\n📲 Mándaselo a quien siempre te quita el cargador.\n\n📢 Telegram: t.me/teslaaccesorios · 🌐 chollesla.es (enlace en la bio)\n\nAnimación 3D con voz creada con IA. Modelos (CC BY 4.0, Sketchfab, adaptados): «Santa» de lawtrigg, «Deer» de Huargenn, «Santa Claus's Sleigh» de unleasharun y «Tesla 2018 Model 3» de Ameer Studio.\n#Tesla #ModoCentinela #SentryMode #PapáNoel #Navidad"
   }
 ]

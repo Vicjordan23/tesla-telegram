@@ -56,7 +56,7 @@ def cuadro(f):
     seg=7+int(t);d.rounded_rectangle((36,196,A-36,300),20,fill=(8,10,14,150))
     if int(t*2)%2==0 or al:d.ellipse((60,232,92,264),fill=(*ROJO,255))
     d.text((108,229),'MODO CENTINELA' if not al else 'PRESENCIA DETECTADA',font=fu(34,800),fill=(*c,255),anchor='lm');cn=[n for a_,n in CAMS if t>=a_][-1];d.text((108,270),cn,font=mo(24),fill=(215,220,230,255),anchor='lm')
-    d.text((A-62,229),f'03:12:{seg:02d}',font=mo(36),fill=(255,255,255,255),anchor='rm');d.text((A-62,270),'25/12/2026',font=mo(24),fill=(215,220,230,255),anchor='rm')
+    d.text((A-62,229),f'03:12:{seg:02d}',font=mo(36),fill=(255,255,255,255),anchor='rm');d.text((A-62,270),'24/12/2026',font=mo(24),fill=(215,220,230,255),anchor='rm')
     if al:
         g=int(150+80*math.sin(t*11));
         for i in range(7):d.rectangle((i,i,A-1-i,H-1-i),outline=(*ROJO,g))
