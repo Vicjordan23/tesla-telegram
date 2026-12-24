@@ -34,7 +34,7 @@ REELS = {
     # ---- 26/12
     'bromas': dict(cam='CÁMARA DEL TEJADO', luz=.86, hora='00:17', fecha='26/12/2026', color=(255, 90, 90), web='chollesla.es', tg='@teslaaccesorios', gancho=('EL TESLA TRAE UN MODO', 'PARA TU CUÑADO'), hasta=3.1, cortes=(3.1, 5.0, 7.1, 9.75, 11.7, 14.7, 17.3, 20.1),
         marcas=[(3.85, 4.9, 'reno', R, 'RUIDO DETECTADO'), (12.95, 14.6, 'reno', R, 'RUIDO SIN IDENTIFICAR'), (15.0, 17.2, 'mov', R, 'APAGADO'), (17.5, 18.6, 'hreno', R, 'CULPABLE 100 %')],
-        subs=[(.45, 1.35, 'Siéntate,'), (1.35, 2.6, 'siéntate'), (6.0, 7.0, 'No he sido yo'), (7.35, 8.25, 'Ha sido el trineo'), (8.45, 9.5, 'Modo bromas'), (10.0, 11.0, '¡Jo, jo, jo!'), (15.05, 15.8, 'Jefe…'), (15.95, 17.2, 'Ahora estaba apagado'), (18.75, 19.8, 'Las zanahorias'), (20.55, 22.05, 'Todo para tu Tesla'), (22.1, 23.95, '@')],
+        subs=[(.45, 1.35, 'Siéntate,'), (1.35, 2.6, 'siéntate'), (6.0, 7.0, 'No he sido yo'), (7.35, 8.25, 'Ha sido el trineo'), (8.45, 9.5, 'Modo bromas'), (10.0, 11.0, '¡Jo, jo, jo!'), (15.05, 15.8, 'Jefe…'), (15.95, 17.2, 'Ahora estaba apagado'), (18.65, 20.05, 'Las zanahorias'), (20.55, 22.05, 'Todo para tu Tesla'), (22.1, 23.95, '@')],
         cta=('Mándaselo a ese cuñado', 'que nunca ha sido'), final=24.0, y=1290),
     'uno': dict(cam='CÁMARA DEL TRINEO', luz=.86, hora='03:41', fecha='26/12/2026', color=(70, 235, 130), web='chollovoltio.es', tg='@CholloVoltio', gancho=('CUANDO TE QUEDA UN 1 %', 'Y FALTAN 10 KM'), hasta=3.05, cortes=(3.05, 5.0, 6.35, 8.25, 10.2, 12.3, 14.6, 15.9, 18.7, 20.9),
         marcas=[(1.5, 3.0, 'pan', R, 'BATERÍA 1 %'), (5.15, 6.3, 'helfo', B, 'ELFO CONGELADO'), (11.4, 12.3, 'nariz', R, 'CONSUMO: 3 W'), (12.45, 14.5, 'nariz', R, 'ENCENDIDA'), (18.95, 20.8, 'carg', V, 'CARGADOR EN CASA')],

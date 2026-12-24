@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.0
-LINEAS = [('noelb', 27.72, 29.95, .45), ('renoc', 11.96, 12.6, 6.0), ('elfob', 5.61, 7.52, 7.35), ('noelb', 30.02, 30.80, 10.0), ('elfob', 8.29, 10.34, 15.05), ('renoc', 13.71, 14.6, 18.75), ('noelb', 31.22, 34.74, 20.55)]
+LINEAS = [('noelb', 27.72, 29.95, .45), ('renoc', 11.96, 12.6, 6.0), ('elfob', 5.61, 7.52, 7.35), ('noelb', 30.02, 30.80, 10.0), ('elfob', 8.29, 10.34, 15.05), ('renod', .0, 1.45, 18.6), ('noelb', 31.22, 34.74, 20.55)]
 PL = [('A', 0, 3.1), ('B', 3.1, 5.0), ('C', 5.0, 7.1), ('D', 7.1, 9.75), ('E', 9.75, 11.7), ('F', 11.7, 14.7), ('G', 14.7, 17.3), ('H', 17.3, 20.1), ('I', 20.1, 26.0)]
 PED = [(3.75, .85), (12.75, 1.55), (25.0, .35)]   # (momento, duración) de cada ruido
 if __name__ == '__main__' or 'bpy' in sys.modules:
@@ -21,7 +21,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
     XN, XE, XR = -.56, .56, .06
 
     def aplica(T):
-        pl, a, b = next((p for p in PL if p[1] <= T < p[2]), PL[-1]); t = T - a; bn, be, br = (boca_de(ENV.get(k, []), T) for k in ('noelb', 'elfob', 'renoc')); f = fuerza(T); vi = f * math.sin(T * 88)
+        pl, a, b = next((p for p in PL if p[1] <= T < p[2]), PL[-1]); t = T - a; bn, be, br, bz = (boca_de(ENV.get(k, []), T) for k in ('noelb', 'elfob', 'renoc', 'renod')); br = max(br, bz); f = fuerza(T); vi = f * math.sin(T * 88)
         for r in (P, E, R): ver(r.todo, True)
         ver(arbol(PA), True); ver([BR, ba0], False); nieva(T, -.1 if pl in 'CGH' else None); ap = 14.7 <= T; emision(led, 6)
         X1.data.body = 'Caja de juguetes'; X2.data.body = 'BROMAS'; X2.data.size = .062; X3.data.body = 'Apagado' if T > 11.7 else 'Encendido'; M3.data.body = 'APAGADO' if ap else 'ENCENDIDO'; emision(em_, 2.5, (1, .30, .22) if ap else (.3, 1, .45)); emision(bot, .25 if ap else 1.6 + 2 * f, (.35, .35, .38) if ap else (.10, .85, .25))
