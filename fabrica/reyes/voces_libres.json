@@ -1,50 +1,95 @@
 {
-"pavoda": [
-"Hombre español de unos cuarenta años con acento de España, voz media, algo nasal y chulesca, de cocinero presumido. Dicción muy clara, ritmo ágil y natural, sin gritar, sin música ni ruido de fondo.",
-[
-"¿Cabe un pavo?",
-"Sobras.",
-"Sobras.",
-"Croquetas.",
-"De sobras.",
-"Las croquetas, en recetas de er fráier punto com."
-]
-],
-"pavoea": [
-"Hombre español de unos cuarenta años con acento de España, voz media, algo nasal y chulesca, de cocinero presumido. Dicción muy clara, ritmo ágil y natural, sin gritar, sin música ni ruido de fondo.",
-[
-"Hoy, menú de dieta.",
-"Viene con guarnición.",
-"¡Inocente!",
-"Las recetas de verdad, en recetas de er fráier punto com."
-]
-],
-"pavodb": [
-"Hombre español joven con acento de España, voz clara y socarrona, de camarero gracioso. Habla normal y claro, comedia seca, grabación de estudio limpia.",
-[
-"¿Cabe un pavo?",
-"Sobras.",
-"Sobras.",
-"Croquetas.",
-"De sobras.",
-"Las croquetas, en recetas de er fráier punto com."
-]
-],
-"pavoeb": [
-"Hombre español joven con acento de España, voz clara y socarrona, de camarero gracioso. Habla normal y claro, comedia seca, grabación de estudio limpia.",
-[
-"Hoy, menú de dieta.",
-"Viene con guarnición.",
-"¡Inocente!",
-"Las recetas de verdad, en recetas de er fráier punto com."
-]
-],
-"renog": [
-"Hombre español de mediana edad con acento de España, voz grave de cuñado sabelotodo, muy seguro de sí mismo. Comedia seca, dicción muy clara, grabación limpia.",
-[
-"Tranquilo, jefe. Ya lo he llenado.",
-"De diésel. Del bueno.",
-"Es cacao. Inocente."
-]
-]
+ "noelh": [
+  "Hombre español mayor con acento de España, voz grave, cálida y bonachona de abuelo tranquilo. Comedia seca, dicción muy clara, ritmo natural, grabación de estudio limpia.",
+  [
+   "Tranquilo. Esto lo pega todo.",
+   "Ya está. Como nuevo.",
+   "Tira de mí.",
+   "Pues sí. Lo pega todo.",
+   "Todo para tus chapuzas, en Chollo Brico punto es.",
+   "Me da igual.",
+   "No.",
+   "Uf.",
+   "Otra vez, no.",
+   "Me da igual.",
+   "¡Eso! ¡Eso quería yo!"
+  ]
+ ],
+ "noeli": [
+  "Hombre español mayor con acento de España, voz grave, cálida y bonachona de abuelo tranquilo. Comedia seca, dicción muy clara, ritmo natural, grabación de estudio limpia.",
+  [
+   "Lo enchufo, y nos vamos.",
+   "No llega.",
+   "Pues le doy la vuelta.",
+   "Por un palmo.",
+   "Un cable más largo, en Chollo Voltio punto es.",
+   "Ahora mi trineo se abre con el móvil.",
+   "Eso no pasa nunca.",
+   "Vaya.",
+   "Todo para tu Tesla, en Choyesla punto es."
+  ]
+ ],
+ "noelj": [
+  "Hombre español mayor con acento de España, voz grave, cálida y bonachona de abuelo tranquilo. Comedia seca, dicción muy clara, ritmo natural, grabación de estudio limpia.",
+  [
+   "Yo no mido. Yo, a ojo.",
+   "Está recta.",
+   "Ese nivel está roto.",
+   "Lo que está torcido es la casa.",
+   "Un nivel, en Chollo Brico punto es.",
+   "Cógela tú.",
+   "Yo no he sido."
+  ]
+ ],
+ "noelk": [
+  "Hombre español mayor con acento de España, voz grave, cálida y bonachona de abuelo tranquilo. Comedia seca, dicción muy clara, ritmo natural, grabación de estudio limpia.",
+  [
+   "Un café mientras carga, y nos vamos.",
+   "Pues otro café.",
+   "¡Ya está! ¡Vámonos! ¡Vámonos! ¡Vámonos!",
+   "Carga en casa. Chollo Voltio punto es.",
+   "Mirad. Mi trineo viene solo.",
+   "También se va solo.",
+   "Todo para tu Tesla, en Choyesla punto es."
+  ]
+ ],
+ "elfoh": [
+  "Chico español joven con acento de España, voz aguda, alegre y un poco ingenua. Dicción muy clara, ritmo ágil y natural, grabación de estudio limpia.",
+  [
+   "Jefe, se ha roto el jarrón.",
+   "¿Y las manos?",
+   "Es que la toma está al otro lado.",
+   "Ahora tampoco.",
+   "¿Y si te quedas sin batería?",
+   "Está torcida.",
+   "No, no. Yo estoy lleno.",
+   "Va por el veinte por ciento.",
+   "Conduzco yo.",
+   "¡Adiós, jefe!"
+  ]
+ ],
+ "renoh": [
+  "Hombre español de mediana edad con acento de España, voz grave de cuñado sabelotodo, muy seguro de sí mismo. Comedia seca, dicción muy clara, grabación limpia.",
+  [
+   "Quitad, que ya lo hago yo.",
+   "Ya tiro yo.",
+   "Ahora sí llega.",
+   "Jefe. El trineo no tiene puertas.",
+   "Yo tampoco puedo más."
+  ]
+ ],
+ "pavoh": [
+  "Hombre español joven con acento de España, voz clara y socarrona, de camarero gracioso. Habla normal y claro, comedia seca, grabación de estudio limpia.",
+  [
+   "¿Qué quieres cenar?",
+   "¿Pescado?",
+   "¿Ensalada?",
+   "¿Tortilla?",
+   "¿Entonces, qué quieres?",
+   "Las ideas, en recetas de er fráier punto com.",
+   "Queda una.",
+   "¿Quién ha sido?",
+   "La próxima vez, haz el doble. En recetas de er fráier punto com."
+  ]
+ ]
 }
