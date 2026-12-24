@@ -48,4 +48,17 @@ REELS = {
         marcas=[(8.5, 9.25, 'tripa', R, 'SACO ENCONTRADO'), (12.7, 14.1, 'tripa', R, 'TURRÓN 98 %'), (14.8, 17.1, 'pollo', V, 'LIGERITO')],
         subs=[(1.35, 3.1, 'De uno en uno, por favor'), (3.55, 4.8, 'Estoy solo'), (5.15, 6.5, 'Pues suelte el saco'), (7.35, 8.9, 'No llevo saco'), (9.6, 10.7, 'Ay, madre'), (11.0, 12.3, 'Será el traje'), (12.45, 14.1, 'Será el turrón'), (14.5, 16.0, 'Hoy, pollo en la freidora'), (16.05, 17.0, 'Ligerito'), (17.45, 18.95, '¿Ese no es tu primo?'), (19.2, 20.6, 'No nos hablamos'), (20.95, 22.4, 'Más ideas ligeras'), (22.45, 24.65, '@'), (24.85, 26.5, 'Gracias por su visita')],
         cta=('Mándaselo a quien hoy', 'no quiere ni pesarse'), final=24.7, y=1290),
+    # ---- 27/12
+    'diez': dict(cam='CÁMARA DEL TEJADO', luz=.86, hora='21:10', fecha='27/12/2026', color=(255, 190, 30), web='chollobrico.es', tg='@chollobrico_es', gancho=('LA LLAVE DEL 10', 'SIEMPRE SE PIERDE'), hasta=3.0, cortes=(3.0, 6.5, 8.1, 10.0, 11.7, 14.3, 17.4, 19.9),
+        marcas=[(8.6, 9.9, 'hueco', R, 'DESAPARECIDA'), (12.0, 14.2, 'hreno', B, 'SOSPECHOSO'), (14.7, 17.3, 'monton', R, '130 LLAVES DEL 10')],
+        subs=[], cta=('Mándaselo a quien', 'pierde la llave del 10'), final=24.0, y=1290),
+    'sobras': dict(cam='CÁMARA COCINA', luz=.92, hora='21:30', fecha='27/12/2026', color=(255, 170, 40), web='recetasdeairfryer.com', tg='@recetasdeairfryer_es', gancho=('TERCER DÍA SEGUIDO', 'CENANDO SOBRAS'), hasta=1.9, cortes=(3.2, 6.3, 9.5, 11.2, 13.4, 16.7),
+        marcas=[(2.4, 3.15, 'taper', R, 'QUEDAN 8 TÁPERES'), (5.4, 6.25, 'taper', R, 'QUEDAN 11'), (12.2, 13.3, 'plato', R, 'SOBRAS 100 %')],
+        subs=[], cta=('Mándaselo a quien', 'sigue cenando sobras'), final=21.0, y=1290),
+    'perro': dict(cam='CÁMARA DEL TEJADO', luz=.86, hora='02:12', fecha='27/12/2026', color=(255, 90, 90), web='chollesla.es', tg='@teslaaccesorios', gancho=('EL MODO PERRO', 'NO ERA PARA ÉL'), hasta=3.6, cortes=(3.6, 5.4, 7.9, 11.0, 13.6, 15.6, 17.6, 19.4),
+        marcas=[(4.6, 5.35, 'hreno', V, 'PERRO 4 %'), (11.4, 13.5, 'cup', V, '21 ºC'), (14.6, 15.5, 'hnoel', R, '-6 ºC')],
+        subs=[], cta=('Mándaselo a quien se queda', 'en el coche por el aire'), final=23.8, y=1290),
+    'hasta': dict(cam='CÁMARA DEL TEJADO', luz=.86, hora='23:58', fecha='24/12/2026', fechas=((8.8, '27/12/2026'), (9.75, '31/12/2026'), (10.7, '02/01/2027'), (11.65, '05/01/2027')), color=(70, 235, 130), web='chollovoltio.es', tg='@CholloVoltio', gancho=('CARGAR EN UN', 'ENCHUFE NORMAL'), hasta=3.7, cortes=(3.7, 5.7, 7.0, 8.8, 9.75, 10.7, 11.65, 12.6, 15.0, 17.0, 19.2),
+        marcas=[(2.9, 3.65, 'ench', B, '2,3 kW')],
+        subs=[], cta=('Mándaselo a quien carga', 'en un enchufe normal'), final=24.0, y=1290),
 }
