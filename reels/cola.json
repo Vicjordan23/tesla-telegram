@@ -1755,5 +1755,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-bromas-chollesla",
+    "desde": "2026-12-26 18:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-bromas-chollesla.mp4",
+    "facebook": "El modo más tonto del Tesla, estrenado con el cuñado en el asiento 🦌💨\n\nEl segundo ya no ha sido el trineo.\n\n(En el coche existe de verdad: está en la Caja de juguetes.)\n\n🌐 Todo para tu Tesla en https://chollesla.es/?utm_source=facebook&utm_medium=reel&utm_campaign=video-bromas-chollesla\n📢 Telegram: https://t.me/teslaaccesorios\n\nMándaselo a ese cuñado que nunca ha sido.\n\nAnimación 3D con voces creadas con IA.\n#ToyBox #cuñado #Navidad #Tesla #humor",
+    "instagram": "El modo más tonto del Tesla, estrenado con el cuñado en el asiento 🦌💨\n\nEl segundo ya no ha sido el trineo.\n\n(En el coche existe de verdad: está en la Caja de juguetes.)\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @teslaaccesorios\n\nMándaselo a ese cuñado que nunca ha sido.\n\nAnimación 3D con voces creadas con IA.\n#ToyBox #cuñado #Navidad #Tesla #humor",
+    "tiktok": "El modo más tonto del Tesla, estrenado con el cuñado en el asiento 🦌💨\n\nEl segundo ya no ha sido el trineo.\n\n(En el coche existe de verdad: está en la Caja de juguetes.)\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @teslaaccesorios\n\nMándaselo a ese cuñado que nunca ha sido.\n\nAnimación 3D con voces creadas con IA.\n#ToyBox #cuñado #Navidad #Tesla #humor",
+    "telegram": {
+      "texto": "💨 El modo bromas del Tesla, estrenado con el cuñado\n\nEl primero fue el trineo. El segundo, no. En el coche lo tienes en la Caja de juguetes.\n\nMándaselo a ese cuñado que nunca ha sido.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fteslaaccesorios&text=%F0%9F%92%A8%20El%20modo%20bromas%20del%20Tesla%2C%20estrenado%20con%20el%20cu%C3%B1ado"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=reel&utm_campaign=video-bromas-chollesla"
+        ]
+      ]
+    }
   }
 ]
