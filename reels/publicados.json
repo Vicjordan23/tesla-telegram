@@ -1880,5 +1880,23 @@
       "fecha": "2026-12-23 20:02 UTC",
       "id": "2217"
     }
+  },
+  "video-centinela": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-24 10:01 UTC",
+      "id": "1125983787142936",
+      "comentario": "ok"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-24 10:02 UTC",
+      "id": "18081952625589130"
+    },
+    "telegram": {
+      "estado": "publicado",
+      "fecha": "2026-12-24 10:03 UTC",
+      "id": "2230"
+    }
   }
 }
