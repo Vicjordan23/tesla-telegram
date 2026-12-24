@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.0
-LINEAS = [('renof', 0, 2.62, 0.4), ('noele', 16.02, 16.82, 3.5), ('renof', 3.22, 5.1, 5.5), ('noele', 18.04, 18.96, 8.9), ('elfoe', 5.74, 6.68, 12.4), ('renof', 5.74, 8.24, 13.75), ('noele', 19.8, 23.2, 19.9)]
+LINEAS = [('renog', 0, 2.76, 0.4), ('noele', 16.02, 16.82, 3.5), ('renog', 3.46, 5.24, 5.5), ('noele', 18.04, 18.96, 8.9), ('elfoe', 5.74, 6.68, 12.4), ('renog', 6.1, 8.1, 13.8), ('noele', 19.8, 23.2, 19.9)]
 PL = [('A', 0, 3.2), ('B', 3.2, 5.2), ('C', 5.2, 7.8), ('D', 7.8, 10.4), ('E', 10.4, 13.6), ('F', 13.6, 16.4), ('G', 16.4, 18.0), ('H', 18.0, 19.6), ('I', 19.6, 26.0)]
 if __name__ == '__main__' or 'bpy' in sys.modules:
     from navidad import *
@@ -16,7 +16,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
     ca = mat('cacaog', (.085, .030, .012), .18, coat=1); ch = Tubo('chorro', ca, 30, 14); CH = fundir('charco', [((-.40 + .16 * math.cos(a) * (1 + .3 * math.sin(3 * a)), -.74 + .11 * math.sin(a), .005), (.13, .10, .014)) for a in np.linspace(0, 6.28, 10)[:-1]] + [((-.40, -.74, .006), (.16, .13, .016))], ca, None, .012, 6); NB = [esf('nubec', (x, y, .03), (.03, .03, .022), bla, None, 14) for x, y in ((-.46, -.77), (-.33, -.72), (-.40, -.82))]; TZ2 = [o for o in arbol(TZ)]
 
     def aplica(T):
-        pl, a, b = next((p for p in PL if p[1] <= T < p[2]), PL[-1]); t = T - a; bn, be, br = (boca_de(ENV.get(k, []), T) for k in ('noele', 'elfoe', 'renof'))
+        pl, a, b = next((p for p in PL if p[1] <= T < p[2]), PL[-1]); t = T - a; bn, be, br = (boca_de(ENV.get(k, []), T) for k in ('noele', 'elfoe', 'renog'))
         nieva(T, None if pl in 'AEI' else -.1); emision(led, 6); X1.data.size = .034; X1.data.body = 'TRINEO ELÉCTRICO'; X2.data.body = '100 %'; X3.data.body = 'Depósito: no tiene'; X4.data.body = ''
         LP.data.energy = 1.2; PA.location = (.60, -.10, .98); PA.rotation_euler = (math.radians(-8), 0, math.radians(-14)); ver(P.todo + E.todo + R.todo, True); ver(arbol(MO), T >= 16.4); de = suave(T, 7.9, 9.4); ver([ch.o], 7.9 < T < 16.4); ver([CH], T > 8.2); ver(NB, T > 13.6); ver(TZ2, pl in 'EFI'); CH.scale = (mez(.15, 1, de), mez(.15, 1, de), 1); CH.location = (-.40 * (1 - mez(.15, 1, de)), -.74 * (1 - mez(.15, 1, de)), 0); emision(LV, 5, (.12, 1, .35) if T < 5.2 or T > 13.6 else (1, .08, .05))
         ch.pon([(-.40, -.47, .50), (-.40, -.56, .47), (-.40, -.65, .32), (-.40, -.68, .01)], [.020 * min(1, de * 3) + .003, .018 + .002 * math.sin(T * 30), .016 + .002 * math.sin(T * 27), .020])
