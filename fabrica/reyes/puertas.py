@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 27.0
-LINEAS = [('noeli', 9, 11.2, 0.4), ('elfoh', 6.5, 8.3, 3.7), ('noeli', 11.5, 12.9, 5.9), ('noeli', 13.1, 13.7, 9.7), ('renoh', 4.3, 7, 15.6), ('noeli', 14, 16.5, 21.0)]
+LINEAS = [('noeli', 9.95, 11.98, 0.4), ('elfoh', 7.9, 9.26, 3.6), ('noeli', 12.89, 14.04, 5.9), ('noeli', 14.48, 14.94, 9.7), ('renoh', 6.62, 7.13, 15.5), ('renoh', 7.78, 9.85, 16.25), ('noeli', 15.51, 18.23, 21.0)]
 PL = [('A', 0, 3.4), ('B', 3.4, 5.6), ('C', 5.6, 7.5), ('D', 7.5, 9.4), ('E', 9.4, 10.9), ('F', 10.9, 15.2), ('G', 15.2, 18.4), ('H', 18.4, 20.7), ('I', 20.7, 27.0)]
 SALTOS = [(10.9, '1 hora'), (12.35, '3 horas'), (13.8, '6 horas')]
 if __name__ == '__main__' or 'bpy' in sys.modules:

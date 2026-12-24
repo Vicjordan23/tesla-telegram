@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.5
-LINEAS = [('noelj', 0, 2, 0.4), ('elfoh', 8.6, 9.4, 4.2), ('noelj', 2.4, 3.3, 5.7), ('noelj', 3.6, 4.9, 10.3), ('noelj', 5.2, 7, 17.0), ('noelj', 7.3, 9.4, 20.6)]
+LINEAS = [('noelj', 0.08, 0.67, 0.4), ('noelj', 1.28, 2.63, 1.3), ('elfoh', 10.16, 11.6, 4.0), ('noelj', 3.69, 4.37, 5.7), ('noelj', 5.24, 7.02, 10.1), ('noelj', 7.89, 9.25, 17.0), ('noelj', 9.94, 12.45, 20.6)]
 PL = [('A', 0, 3.8), ('B', 3.8, 5.5), ('C', 5.5, 7.4), ('D', 7.4, 10.0), ('E', 10.0, 12.0), ('F', 12.0, 15.4), ('G', 15.4, 20.3), ('H', 20.3, 26.5)]
 CAE = 14.2; TILT = 13.0   # grados que se tuerce la balda
 if __name__ == '__main__' or 'bpy' in sys.modules:

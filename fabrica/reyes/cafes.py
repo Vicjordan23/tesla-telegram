@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.5
-LINEAS = [('noelk', 0, 2.4, 0.4), ('elfoh', 12.4, 14, 3.9), ('noelk', 2.8, 3.6, 5.9), ('noelk', 4, 7, 13.0), ('elfoh', 14.4, 15.2, 17.6), ('noelk', 7.4, 10, 20.3)]
+LINEAS = [('noelk', 0, 2.5, 0.4), ('elfoh', 14.24, 16.0, 3.8), ('noelk', 2.83, 3.85, 5.9), ('noelk', 18.77, 21.15, 12.9), ('elfoh', 16.27, 17.35, 17.6), ('noelk', 22.27, 25.31, 20.3)]
 PL = [('A', 0, 3.6), ('B', 3.6, 5.7), ('C', 5.7, 7.5), ('D', 7.5, 12.6), ('E', 12.6, 15.4), ('F', 15.4, 17.3), ('G', 17.3, 19.9), ('H', 19.9, 26.5)]
 VEZ = [(7.5, 40, 4), (8.9, 60, 9), (10.2, 80, 15), (11.4, 100, 24)]   # momento, batería y tazas
 if __name__ == '__main__' or 'bpy' in sys.modules:
