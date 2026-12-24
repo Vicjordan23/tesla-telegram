@@ -150,7 +150,7 @@ def aplica(T):
             else:P=SR.matrix_world@Vector((.22,-.42,1.06+.03*math.sin(t*9)));giro=math.degrees(SR.rotation_euler.z)-90+20
             pon(CN,P,giro);agarre=P+Vector((-.15,0,.02)) if t<2.62 else P
             kk=suave(t,1.25,1.6);base=SR.matrix_world@Vector((.33,-.42,1.12));mano('R',base.lerp(agarre,kk));mano('L',SR.matrix_world@Vector((-.33,-.40,1.12)))
-            if t>2.62:mano('L',SR.matrix_world@Vector((-.08,-.46,1.32)))
+            if t>2.62:mano('L',SR.matrix_world@Vector((-.34,-.42,1.13+.04*math.sin(t*11))))
         puerto(1-suave(t,2.35,2.45));cable(WP,CN.matrix_world@Vector((-.16,0,-.1)) if False else CN.location+Vector((-.14,0,-.10)),4.6)
     elif pl=='D':  # lo enchufa al trineo y lo pillan
         kf=1 if t>1.42 and not(1.50<t<1.58) else 0;faros(kf)
