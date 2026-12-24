@@ -1,0 +1,36 @@
+name: Voces de los reels de Reyes
+
+# No publica nada: pide las voces a Gemini y las deja como artefacto. Solo al cambiar voces.json en una rama de trabajo.
+on:
+  push:
+    branches: ['claude/**']
+    paths: [fabrica/reyes/voces.json]
+
+permissions:
+  contents: read
+
+jobs:
+  voces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          pip install --quiet numpy edge-tts imageio-ffmpeg
+          mkdir -p voces
+          python3 - <<'PY'
+          import json, sys
+          sys.path[:0] = [".", "fabrica/motor"]
+          from reels_dia import preparar_gemini
+          preparar_gemini()
+          import voz
+          for nombre, p in json.load(open("fabrica/reyes/voces.json", encoding="utf-8")).items():
+              try:
+                  open(f"voces/{nombre}.wav", "wb").write(voz.pedir_gemini(" <long pause> ".join(p["lineas"]), p["voz"], p["estilo"]))
+              except Exception as e:
+                  print("::warning::", nombre, e)
+          PY
+      - uses: actions/upload-artifact@v4
+        with: {name: voces2, path: voces}

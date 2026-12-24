@@ -1,0 +1,30 @@
+from sonido import *
+DUR, LI = datos('brico'); mus = np.zeros((int((DUR + 3) * SR), 2)); fx = np.zeros_like(mus)
+seg = lambda x, d: x[:int(d * SR)] * np.minimum(1, np.linspace(d / .12, 0, int(d * SR)))[:, None][:len(x)]
+bp = 200; pz = midi(seq(REYES, 0, .35), 45, bp); ac = midi(vals(16, MENOR), 45, bp, 70); fg = midi(seq(REYES, -12, .5), 70, bp, 80)
+for t0, d in ((3.6, 5.6), (14.95, 2.6)): pon(mus, seg(pz, d), t0, .32); pon(mus, seg(ac, d), t0, .24); pon(mus, seg(fg, d), t0, .13)
+rp = seq(REYES, 12, .6)
+for p, g in ((13, .28), (45, .26), (71, .16)): pon(mus, seg(midi(rp, p, 460, 105), 2.7), 9.3, g)
+pon(mus, seg(midi(vals(24, MENOR), 32, 460, 100), 2.7), 9.3, .24)
+co = midi([(0, 4, n) for n in (55, 62, 67, 71, 74, 79)], 48, 80, 105); pon(mus, seg(co, 2.7), 12.02, .32); pon(mus, midi([(i * .16, 1, n) for i, n in enumerate((67, 71, 74, 79, 83, 86, 91))], 46, 80, 95), 12.0, .26)
+es = seq(ESTRELLA, 0, .9)
+for p, o, g in ((61, 0, .28), (73, 12, .20), (48, 0, .22), (9, 24, .12)): pon(mus, midi([(a, d, n + o) for a, d, n in es + [(a + 24, d, n) for a, d, n in es]], p, 235, 105)[:int(7 * SR)], 24.15, g)
+pon(mus, midi(vals(16, MAYOR), 45, 235, 95), 24.15, .28)
+pon(fx, filtro(ruido(DUR), 60, 240) / 3, 0, .035)
+def taladro(d, f=108): t = T(d); w = np.sin(2 * np.pi * np.cumsum(f * (1 + .04 * np.sin(2 * np.pi * 9 * t))) / SR); return np.tanh(4 * w) * .5 + .5 * np.sign(np.sin(2 * np.pi * f * 7.03 * t)) * .3 + filtro(ruido(d), 1500, 6000) * .35
+d = 1.12; pon(fx, taladro(d) * np.minimum(1, (d - T(d)) / .06), 0, .40)
+pon(fx, subida(700, 180, .25), 1.12, .10); pon(fx, fru(.45), 3.7, .5); pon(fx, golpe(80, .4, .3), 7.55, .35); pon(fx, fru(.2), 7.5, .35)
+for i in range(3): pon(fx, taladro(.22, 130), 9.4 + i * .85, .20)
+for i in range(16): pon(fx, golpe(rng.uniform(140, 320), .1, 1.4), 9.35 + i * .165, .28, rng.uniform(-.6, .6)); pon(fx, campana(rng.uniform(1100, 2600), .25), 9.4 + i * .165, .05)
+pon(fx, campana(2350, .9), 14.45, .22); pon(fx, campana(2350, .9), 14.6, .18)   # timbre
+tin = lambda t, g=.12: pon(fx, campana(rng.uniform(3000, 5200), .22), t, g, rng.uniform(-.5, .5))
+for t in (14.95, 15.03, 15.08): tin(t)
+for i in range(14): tin(17.6 + i * .06 + rng.random() * .04, .07)
+pon(fx, golpe(52, .9, .2), 17.58, .5)
+for t, f in ((18.72, 480), (19.05, 390), (19.32, 330)): d = .24; x = T(d); pon(fx, np.sign(np.sin(2 * np.pi * np.cumsum(f * (1 + .25 * np.sin(np.pi * x / d))) / SR)) * np.sin(np.pi * x / d) * .5, t, .10)
+for t, f, g in ((19.5, 120, .8), (19.62, 180, .7), (19.8, 95, .9), (20.02, 150, .7), (20.1, 260, .5)): pon(fx, golpe(f, .35, 1.6), t, g); pon(fx, campana(f * 9, .5), t, .14)
+for i in range(16): tin(19.55 + rng.random() * .9, .09)
+for i, t in enumerate((21.0, 21.16, 21.29, 21.39, 21.46, 21.52)): pon(fx, campana(900 + 60 * i, .18), t, .16 - .015 * i)   # la tapa que da vueltas
+d = .55; x = T(d); pon(fx, filtro(ruido(d), 900, 7000) * (.6 + .4 * np.sign(np.sin(2 * np.pi * 90 * x))) * np.sin(np.pi * x / d) ** .4, 23.25, .40)
+for i in range(8): pon(fx, filtro(ruido(.09), 900, 6500) * env(T(.09), .004, .025), 25.6 + i * .24, .12)
+cierra('brico', mus, fx, DUR, LI, pan=dict(melchor=-.18, baltasar=.18))

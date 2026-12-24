@@ -24,6 +24,7 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+import aprende
 import ganchos
 import gemini_texto
 import reel_duda
@@ -216,7 +217,7 @@ def guion_con_ia(nombre, puntos, sitio, evitar=()):
     for intento, (modelo, d) in enumerate(gemini_texto.respuestas(pedido)):  # 22/12: todas las claves y modelos, con reintentos
         try:
             frases = [{"texto": recortar(f["texto"]), "rotulo": limpiar(f.get("rotulo", ""))[:24]} for f in d["frases"][:3]]
-            gancho = ganchos.elegir(d.get("ganchos"), fuente, evitar)
+            gancho = ganchos.elegir(aprende.premiar(d.get("ganchos")), fuente, evitar)
             if gancho:  # el gancho va delante de todo: sin cifras que no estén en la ficha
                 frases.insert(0, {"gancho": gancho, "texto": gancho["hablado"], "rotulo": ""})
             numeros = set(re.findall(r"\d+", fuente))
