@@ -81,9 +81,9 @@ def cuadro(f):
         if a_ <= t < b_ and (t > a_ + .3 or int(t * 15) % 2 == 0): q = caja(j, k); q and marco(d, q, COL[co], et)
     for a_, b_, p in C.get('bateria', ()):
         if a_ <= t < b_ and (int(t * 3) % 3 or t > a_ + 1.2): # batería del camello
-            x, y = 390, 1330; co = COL['rojo']; d.rounded_rectangle((x - 22, y - 22, x + 330, y + 122), 26, fill=(8, 10, 14, 215)); d.rounded_rectangle((x, y, x + 150, y + 100), 16, outline=BL, width=7); d.rounded_rectangle((x + 153, y + 30, x + 166, y + 70), 5, fill=BL); d.rounded_rectangle((x + 14, y + 14, x + 26, y + 86), 6, fill=(*co, 255)); d.text((x + 186, y + 50), f'{p} %', font=fu(66), fill=(*co, 255), anchor='lm')
+            x, y = 390, 1375; co = COL['rojo']; d.rounded_rectangle((x - 22, y - 22, x + 330, y + 122), 26, fill=(8, 10, 14, 215)); d.rounded_rectangle((x, y, x + 150, y + 100), 16, outline=BL, width=7); d.rounded_rectangle((x + 153, y + 30, x + 166, y + 70), 5, fill=BL); d.rounded_rectangle((x + 14, y + 14, x + 26, y + 86), 6, fill=(*co, 255)); d.text((x + 186, y + 50), f'{p} %', font=fu(66), fill=(*co, 255), anchor='lm')
     if t < C['hasta']:
-        y = 400
+        y = C.get('yg', 400)
         for i, tx in enumerate(C['gancho']):
             ti = 88
             while d.textlength(tx, font=fu(ti)) > 900: ti -= 2
@@ -100,7 +100,7 @@ def cuadro(f):
             y = (alto[0] if alto else 1130 if fin else 1385) - (len(lin) - 1) * 50
             for l in lin: d.text((A / 2, y), l, font=f_, fill=(*AMA, 255), anchor='mm', stroke_width=11, stroke_fill=(0, 0, 0, 255)); y += 100
     if fin:
-        for i, l in enumerate(C['cta']): d.text((A / 2, 402 + i * 80), l, font=fu(66), fill=BL if i == 0 else (*AMA, 255), anchor='mm', stroke_width=9, stroke_fill=(0, 0, 0, 255))
+        for i, l in enumerate(C['cta']): d.text((A / 2, C.get('yc', 402) + i * 80), l, font=fu(66), fill=BL if i == 0 else (*AMA, 255), anchor='mm', stroke_width=9, stroke_fill=(0, 0, 0, 255))
         k = pop(t, C['final']); y = C.get('y', 1290); pildora(d, y, max(.2, k)); f_ = fu(46, 800); w = d.textlength(C['tg'], font=f_) + 92; x = A / 2 - w / 2; y += 130
         d.rounded_rectangle((x - 24, y - 46, x + w + 28, y + 46), 46, fill=(255, 255, 255, 245)); avion(d, x + 26, y, 34); d.text((x + 82, y), C['tg'], font=f_, fill=(20, 24, 32, 255), anchor='lm')
     im.paste(o, (0, 0), o); return im.tobytes()

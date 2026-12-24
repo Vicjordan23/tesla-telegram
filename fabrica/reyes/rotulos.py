@@ -1,4 +1,4 @@
-"""Rótulos de cada reel. Marcas: (desde, hasta, objeto, color, texto). Subtítulos: (desde, hasta, texto); «@» muestra la web destacada; un cuarto valor cambia la altura. y: altura de la web al final."""
+"""Rótulos de cada reel. Marcas: (desde, hasta, objeto, color, texto). Subtítulos: (desde, hasta, texto); «@» muestra la web destacada; un cuarto valor cambia la altura. y, yc, yg: altura de la web, de la petición y del gancho."""
 R, V, B = 'rojo', 'verde', 'blanco'
 REELS = {
     'recetas': dict(cam='CÁMARA COCINA', luz=.86, hora='03:47', color=(255, 170, 40), web='recetasdeairfryer.com', tg='@recetasdeairfryer_es', gancho=('LA CÁMARA DE MI COCINA', 'LA NOCHE DE REYES'), hasta=3.3, cortes=(3.4, 5.6, 9.2, 11.8, 12.62, 13.6, 17.2, 20.3, 24.0, 27.2),
@@ -9,9 +9,9 @@ REELS = {
         marcas=[(.15, 1.12, 'gaspar', R, 'RUIDO 104 dB'), (4.3, 7.5, 'ins', B, 'PASO 1 DE 487'), (12.6, 14.9, 'bici', V, 'BICI 99 %'), (17.7, 18.57, 'mont', R, 'SOBRAN 330'), (20.3, 21.8, 'bici', R, 'BICI 12 %'), (23.4, 24.1, 'rollo', V, 'SOLUCIÓN 100 %')],
         subs=[(1.2, 1.75, '¡Gaspar!'), (1.95, 2.85, '¡Que hay niños!'), (3.0, 3.55, 'Perdón'), (3.85, 4.8, 'Paso uno', 1475), (5.4, 7.5, 'Pida ayuda a un adulto', 1475), (7.75, 9.2, 'Tengo dos mil años'), (12.45, 14.6, 'Ha quedado… perfecta', 850), (15.15, 16.4, 'Sobran tornillos'), (16.65, 17.4, '¿Cuántos?'), (17.75, 18.5, 'Todos'), (22.05, 23.4, 'Cinta americana', 1120), (24.35, 26.3, 'La próxima, taladro nuevo', 830)],
         cta=('Mándaselo a quien esta', 'noche le toca montar'), final=26.4, y=800),
-    'voltio': dict(cam='CÁMARA ELECTROLINERA', hora='05:20', color=(70, 235, 130), web='chollovoltio.es', tg='@CholloVoltio', gancho=('LOS REYES TAMBIÉN', 'BUSCAN ENCHUFE'), hasta=3.2, cortes=(3.3, 6.15, 7.8, 11.6, 15.2, 17.2, 19.75, 21.5),
+    'voltio': dict(cam='CÁMARA ELECTROLINERA', luz=.90, hora='05:20', color=(70, 235, 130), web='chollovoltio.es', tg='@CholloVoltio', gancho=('LOS REYES TAMBIÉN', 'BUSCAN ENCHUFE'), hasta=3.2, cortes=(3.3, 6.15, 7.8, 11.6, 15.2, 17.2, 19.75, 21.5),
         marcas=[(.9, 3.3, 'cam', V, 'CAMELLO 99 %'), (8.0, 9.4, 'poste', R, 'LENTO 3,7 kW'), (12.7, 15.2, 'trineo', V, 'TRINEO AL 100 %'), (15.5, 17.2, 'cnoel', R, 'DORMIDO 100 %'), (20.35, 21.5, 'cam', R, 'LO HA OÍDO')],
         bateria=[(.5, 3.3, 3), (19.9, 21.5, 4)],
         subs=[(3.55, 4.75, '¿Cuánto le queda?'), (5.0, 6.1, 'Ocho horas'), (6.35, 7.75, '¿OCHO HORAS?'), (7.95, 9.3, 'Es que es el lento'), (9.55, 10.55, '¿Y el rápido?'), (10.75, 11.55, 'Ocupado'), (12.55, 13.7, 'Papá Noel'), (13.95, 15.2, 'Al cien por cien'), (15.55, 17.0, 'Y durmiendo'), (17.35, 18.3, 'Os lo dije'), (18.45, 19.7, 'El de gasolina'), (21.7, 23.05, 'Ponte un cargador en casa')],
-        cta=('Mándaselo a quien deja', 'el coche lleno enchufado'), final=23.1),
+        cta=('Mándaselo a quien deja', 'el coche lleno enchufado'), final=23.1, yg=1130, yc=1160, y=1365),
 }
