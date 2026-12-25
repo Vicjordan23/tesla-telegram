@@ -1862,6 +1862,75 @@
     }
   },
   {
+    "id": "dia-2026-12-25-1-ESPACIO",
+    "desde": "2026-12-25 13:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/medios/dia-2026-12-25-1-ESPACIO.mp4",
+    "facebook": "🚀 ¿A dónde vamos?\nDel espacio a la plaza de Santa Ana en 6 segundos… y directos a la puerta de Chollesla.\n\n👉 Accesorios para tu Tesla con los chollos de Amazon: https://chollesla.es/?utm_source=facebook&utm_medium=social&utm_campaign=espacio-santaana\n📢 Telegram: https://t.me/chollesla\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Tesla #AccesoriosTesla #ModelY #Model3 #Madrid",
+    "instagram": "🚀 ¿A dónde vamos?\nDel espacio a la plaza de Santa Ana en 6 segundos… y directos a la puerta de Chollesla.\n\n👉 Accesorios para tu Tesla con los chollos de Amazon: chollesla.es (enlace en la bio)\n📢 Telegram: t.me/chollesla\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Tesla #AccesoriosTesla #ModelY #Model3 #Madrid",
+    "tiktok": "🚀 ¿A dónde vamos?\nDel espacio a la plaza de Santa Ana en 6 segundos… y directos a la puerta de Chollesla.\n\n👉 Accesorios para tu Tesla con los chollos de Amazon: chollesla.es (enlace en la bio)\n📢 Telegram: t.me/chollesla\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.\n#Tesla #AccesoriosTesla #ModelY #Model3 #Madrid",
+    "telegram": {
+      "texto": "🚀 ¿A dónde vamos?\nDel espacio a la plaza de Santa Ana en 6 segundos… y directos a la puerta de Chollesla.\n\n(La tienda es de dibujos animados; la de verdad está en la web.)\nVídeo de animación hecho por ordenador, con voz de IA. Imágenes: NASA, Copernicus/EOX, PNOA CC-BY 4.0 scne.es y Catastro.",
+      "botones": [
+        [
+          "🌐 Entrar en chollesla.es",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=social&utm_campaign=espacio-santaana"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "dia-2026-12-25-2-B0BQR4CLCF",
+    "desde": "2026-12-25 19:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/medios/dia-2026-12-25-2-B0BQR4CLCF.mp4",
+    "facebook": "👉 Más fotos y compatibilidad: https://chollesla.es/?utm_source=facebook&utm_medium=social&utm_campaign=real-cyberbeans-cubre-pedales-de-freno\n🛒 15,99 € en Amazon: https://www.amazon.es/dp/B0BQR4CLCF?tag=teslafacebook-21\n📢 Chollos cada día en Telegram: https://t.me/chollesla\n\nSi tienes un coche Tesla, esto es para ti. CYBERBEANS Cubre Pedales de Freno, un 20 % menos hoy. (precio del 25/12).\nEn calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.\nFotos reales del producto (ficha de Amazon del vendedor). Voz creada con IA.\n#Tesla #AccesoriosTesla #ModelY #Juniper #Model3 #publi",
+    "instagram": "Si tienes un coche Tesla, esto es para ti. CYBERBEANS Cubre Pedales de Freno, un 20 % menos hoy.\n15,99 € en Amazon (precio del 25/12).\n👉 Ficha, fotos y compatibilidad en chollesla.es (enlace en la bio)\n📢 Telegram: t.me/chollesla\nEn calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.\nFotos reales del producto (ficha de Amazon del vendedor). Voz creada con IA.\n#Tesla #AccesoriosTesla #ModelY #Juniper #Model3 #publi",
+    "tiktok": "Si tienes un coche Tesla, esto es para ti. CYBERBEANS Cubre Pedales de Freno, un 20 % menos hoy.\n15,99 € en Amazon (precio del 25/12).\n👉 Ficha, fotos y compatibilidad en chollesla.es (enlace en la bio)\n📢 Telegram: t.me/chollesla\nEn calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.\nFotos reales del producto (ficha de Amazon del vendedor). Voz creada con IA.\n#Tesla #AccesoriosTesla #ModelY #Juniper #Model3 #publi",
+    "telegram": {
+      "texto": "🏷 CYBERBEANS Cubre Pedales de Freno, un 20 % menos hoy\n15,99 € en Amazon.es (precio del 25/12).\nEn calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.",
+      "botones": [
+        [
+          "🛒 Ver en Amazon",
+          "https://www.amazon.es/dp/B0BQR4CLCF?tag=teslaaccesorios-21"
+        ],
+        [
+          "🌐 Ficha en la web",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=social&utm_campaign=real-cyberbeans-cubre-pedales-de-freno"
+        ]
+      ]
+    },
+    "gancho": {
+      "formula": "llamada",
+      "hablado": "Si tienes un coche Tesla, esto es para ti.",
+      "pantalla": "PARA TU COCHE TESLA"
+    }
+  },
+  {
+    "id": "dia-2026-12-25-3-B0FC21DNGX",
+    "desde": "2026-12-25 21:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/medios/dia-2026-12-25-3-B0FC21DNGX.mp4",
+    "facebook": "👉 Más fotos y compatibilidad: https://chollesla.es/?utm_source=facebook&utm_medium=social&utm_campaign=real-protector-de-pantalla-mate\n🛒 28,39 € en Amazon: https://www.amazon.es/dp/B0FC21DNGX?tag=teslafacebook-21\n📢 Chollos cada día en Telegram: https://t.me/chollesla\n\n¿Te molesta el reflejo del sol en la pantalla del Tesla? Protector de pantalla mate, un 21 % menos hoy. (precio del 25/12).\nEn calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.\nFotos reales del producto (ficha de Amazon del vendedor). Voz creada con IA.\n#Tesla #AccesoriosTesla #ModelY #Juniper #Model3 #publi",
+    "instagram": "¿Te molesta el reflejo del sol en la pantalla del Tesla? Protector de pantalla mate, un 21 % menos hoy.\n28,39 € en Amazon (precio del 25/12).\n👉 Ficha, fotos y compatibilidad en chollesla.es (enlace en la bio)\n📢 Telegram: t.me/chollesla\nEn calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.\nFotos reales del producto (ficha de Amazon del vendedor). Voz creada con IA.\n#Tesla #AccesoriosTesla #ModelY #Juniper #Model3 #publi",
+    "tiktok": "¿Te molesta el reflejo del sol en la pantalla del Tesla? Protector de pantalla mate, un 21 % menos hoy.\n28,39 € en Amazon (precio del 25/12).\n👉 Ficha, fotos y compatibilidad en chollesla.es (enlace en la bio)\n📢 Telegram: t.me/chollesla\nEn calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.\nFotos reales del producto (ficha de Amazon del vendedor). Voz creada con IA.\n#Tesla #AccesoriosTesla #ModelY #Juniper #Model3 #publi",
+    "telegram": {
+      "texto": "🏷 Protector de pantalla mate, un 21 % menos hoy\n28,39 € en Amazon.es (precio del 25/12).\nEn calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.",
+      "botones": [
+        [
+          "🛒 Ver en Amazon",
+          "https://www.amazon.es/dp/B0FC21DNGX?tag=teslaaccesorios-21"
+        ],
+        [
+          "🌐 Ficha en la web",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=social&utm_campaign=real-protector-de-pantalla-mate"
+        ]
+      ]
+    },
+    "gancho": {
+      "formula": "pregunta",
+      "hablado": "¿Te molesta el reflejo del sol en la pantalla del Tesla?",
+      "pantalla": "¿REFLEJOS EN TU TESLA?"
+    }
+  },
+  {
     "id": "video-luces-chollesla",
     "desde": "2026-12-31 18:00",
     "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-luces-chollesla.mp4",
