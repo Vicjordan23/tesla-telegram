@@ -1950,5 +1950,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-asistente-chollesla",
+    "desde": "2027-01-01 18:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-asistente-chollesla.mp4",
+    "facebook": "—Pon música tranquila.\n—Reproduciendo: heavy metal 🤘\n\nY Antonio, durmiendo.\n\n🌐 Todo para tu Tesla en https://chollesla.es/?utm_source=facebook&utm_medium=reel&utm_campaign=video-asistente-chollesla\n📢 Telegram: https://t.me/chollesla\n\nMándaselo a tu amigo Antonio.\n\nAnimación 3D con voces creadas con IA.\n#añonuevo #asistentedevoz #Antonio #Tesla #humor",
+    "instagram": "—Pon música tranquila.\n—Reproduciendo: heavy metal 🤘\n\nY Antonio, durmiendo.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a tu amigo Antonio.\n\nAnimación 3D con voces creadas con IA.\n#añonuevo #asistentedevoz #Antonio #Tesla #humor",
+    "tiktok": "—Pon música tranquila.\n—Reproduciendo: heavy metal 🤘\n\nY Antonio, durmiendo.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a tu amigo Antonio.\n\nAnimación 3D con voces creadas con IA.\n#añonuevo #asistentedevoz #Antonio #Tesla #humor",
+    "telegram": {
+      "texto": "🤘 «Pon música tranquila». «Reproduciendo: heavy metal»\n\nY luego ha llamado a Antonio.\n\nMándaselo a tu amigo Antonio.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=%F0%9F%A4%98%20%C2%ABPon%20m%C3%BAsica%20tranquila%C2%BB.%20%C2%ABReproduciendo%3A%20heavy%20metal%C2%BB"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=reel&utm_campaign=video-asistente-chollesla"
+        ]
+      ]
+    }
   }
 ]

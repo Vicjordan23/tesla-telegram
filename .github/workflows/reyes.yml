@@ -1,7 +1,8 @@
 name: Dibujar reels de Reyes
 
 # No publica nada: calcula los fotogramas de fabrica/reyes y los deja como artefactos.
-# render.txt: una línea por reel (hasta 4): <reel> <escala%> <muestras> <inicio:fin:paso>
+# render.txt: una línea por reel (hasta 4): <reel> <escala%> <muestras> <inicio:fin:paso> [partes sueltas: ,1,2,5,]
+# Una línea vacía o una parte que no está en la lista no se dibuja.
 on:
   push:
     branches: ['claude/**']
@@ -19,8 +20,9 @@ jobs:
     timeout-minutes: 240
     strategy:
       fail-fast: false
+      max-parallel: 4   # la cuenta tiene 20 máquinas: los bots que publican van primero (25/12, 14 a la vez los dejó en cola)
       matrix:
-        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]   # 14 y no 20: deja máquinas libres para los bots que publican
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,8 +35,9 @@ jobs:
           cd fabrica/reyes
           L="$(sed -n 1p render.txt)"
           [ -z "$L" ] && exit 0
+          read REEL ESC MU RANGO SOLO <<< "$L"
+          [ -n "$SOLO" ] && [[ "$SOLO" != *",${{ matrix.k }},"* ]] && exit 0
           echo "hay=si" >> "$GITHUB_OUTPUT"
-          read REEL ESC MU RANGO <<< "$L"
           for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f1" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/28" | grep -a INFO | tail -2 & done
           wait
           echo "$REEL" > "$RUNNER_TEMP/f1/reel.txt"
@@ -46,8 +49,9 @@ jobs:
           cd fabrica/reyes
           L="$(sed -n 2p render.txt)"
           [ -z "$L" ] && exit 0
+          read REEL ESC MU RANGO SOLO <<< "$L"
+          [ -n "$SOLO" ] && [[ "$SOLO" != *",${{ matrix.k }},"* ]] && exit 0
           echo "hay=si" >> "$GITHUB_OUTPUT"
-          read REEL ESC MU RANGO <<< "$L"
           for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f2" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/28" | grep -a INFO | tail -2 & done
           wait
           echo "$REEL" > "$RUNNER_TEMP/f2/reel.txt"
@@ -59,8 +63,9 @@ jobs:
           cd fabrica/reyes
           L="$(sed -n 3p render.txt)"
           [ -z "$L" ] && exit 0
+          read REEL ESC MU RANGO SOLO <<< "$L"
+          [ -n "$SOLO" ] && [[ "$SOLO" != *",${{ matrix.k }},"* ]] && exit 0
           echo "hay=si" >> "$GITHUB_OUTPUT"
-          read REEL ESC MU RANGO <<< "$L"
           for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f3" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/28" | grep -a INFO | tail -2 & done
           wait
           echo "$REEL" > "$RUNNER_TEMP/f3/reel.txt"
@@ -72,8 +77,9 @@ jobs:
           cd fabrica/reyes
           L="$(sed -n 4p render.txt)"
           [ -z "$L" ] && exit 0
+          read REEL ESC MU RANGO SOLO <<< "$L"
+          [ -n "$SOLO" ] && [[ "$SOLO" != *",${{ matrix.k }},"* ]] && exit 0
           echo "hay=si" >> "$GITHUB_OUTPUT"
-          read REEL ESC MU RANGO <<< "$L"
           for i in 0 1; do python $REEL.py "$RUNNER_TEMP/f4" $ESC $MU 2 "$RANGO:$((2*${{ matrix.k }}+i))/28" | grep -a INFO | tail -2 & done
           wait
           echo "$REEL" > "$RUNNER_TEMP/f4/reel.txt"
