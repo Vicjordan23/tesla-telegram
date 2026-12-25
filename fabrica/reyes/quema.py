@@ -32,7 +32,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
         elif pl == 'B':  # ¿ya está? no
             camara((.06, -2.10 + .08 * u(0, 2), 1.30), (.06, .3, 1.04), 50); no.update(loc=(.14, .46, -.06), incl=12, L=(.24, .16, Z + .05), R=(-.08, .16, Z + .05), cab=(8, 20 - 44 * u(.1, .25) * (1 - u(1.4, 1.6)), 6), cejas=(1, -.3), parp=.05); av.update(loc=(-.54, .10, Z), cab=(0, 14, 0), cejas=(-.3, .8), parp=.46)
         elif pl == 'C':  # la nariz pegada al cristal
-            camara((.10, -1.42 + .06 * u(0, 2), 1.00), (.20, .0, .82), 46); ver(A.todo, False); d_ = T >= DING; no.update(loc=(.04, .34, -.30), giro=44, incl=14, L=None, R=None, cab=(2, 12, 0), ojos=(6, -4), cejas=(.6 + .6 * d_, 0), parp=.02, palma=(None, None))
+            camara((.16, -1.75 + .08 * u(0, 2), 1.12), (.20, .0, .90), 46); ver(A.todo, False); d_ = T >= DING; no.update(loc=(-.03, .40, -.20), giro=34, incl=9, L=None, R=None, cab=(4, 10, 0), ojos=(5, -4), cejas=(.6 + .6 * d_, 0), parp=.02, palma=(None, None))
         elif pl == 'D':  # ya está. espera, que quema
             camara((-.02, -2.45 + .12 * u(0, 2.6), 1.36), (-.02, .3, 1.02), 51); no.update(cab=(12, -10, 0), ojos=(0, -8), cejas=(1.1, -.3), parp=.02, L=(.44, .04, Z + .12 + .03 * abs(math.sin(t * 9))), R=(.14, .04, Z + .12 + .03 * abs(math.cos(t * 9))), cierra=(.1, .1)); av.update(cab=(0, 16 + 14 * u(1.2, 1.4), 5 * math.sin(t * 5) * (bp > .1)), cejas=(.4 * (1 - u(1.2, 1.4)), .3 + .4 * u(1.2, 1.4)), alas=((10, 0), (20 + 50 * u(1.2, 1.4), 30)))
         elif pl == 'E':  # ¡zas!
