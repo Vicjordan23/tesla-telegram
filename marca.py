@@ -29,7 +29,7 @@ PIE_FACEBOOK = f"🌐 Más chollos: {web_utm('facebook')}\n✈️ Canal de Teleg
 
 
 def con_logo(foto_bytes):
-    """Devuelve la foto (JPEG) con una franja inferior blanca con el logo de Chollesla.
+    """Devuelve la foto (JPEG) con una franja inferior blanca con el logo de Chollesla (Facebook e Instagram).
     Si algo falla devuelve la foto original: una publicacion nunca se pierde por el logo."""
     try:
         from PIL import Image
@@ -52,6 +52,44 @@ def con_logo(foto_bytes):
         lienzo = Image.new("RGB", (foto.width, foto.height + alto_barra), (255, 255, 255))
         lienzo.paste(foto, (0, 0))
         lienzo.paste(logo, ((foto.width - logo.width) // 2, foto.height + (alto_barra - alto_logo) // 2))
+        salida = io.BytesIO()
+        lienzo.save(salida, "JPEG", quality=90)
+        return salida.getvalue()
+    except Exception as e:  # sin Pillow, foto corrupta, etc.
+        print("Logo no aplicado:", e)
+        return foto_bytes
+
+
+def _sin_margen_blanco(foto):
+    """Quita el blanco sobrante de los bordes de la foto, dejando un poco de aire, para que el producto salga mas grande."""
+    from PIL import Image, ImageChops
+    blanco = Image.new("RGB", foto.size, (255, 255, 255))
+    caja = ImageChops.difference(foto, blanco).convert("L").point(lambda v: 255 if v > 12 else 0).getbbox()
+    if not caja:
+        return foto
+    aire = max(foto.size) // 50
+    return foto.crop((max(caja[0] - aire, 0), max(caja[1] - aire, 0), min(caja[2] + aire, foto.width), min(caja[3] + aire, foto.height)))
+
+
+# Telegram en el movil recorta por arriba y por abajo las fotos cuadradas o altas; en horizontal 5:4 salen enteras (25/12/2026)
+TELEGRAM_ANCHO, TELEGRAM_ALTO = 1280, 1024
+
+
+def con_logo_telegram(foto_bytes):
+    """Foto (JPEG) horizontal para Telegram: el producto entero y, debajo, el logo separado del borde.
+    Si algo falla devuelve la foto original: una publicacion nunca se pierde por el logo."""
+    try:
+        from PIL import Image
+        foto = _sin_margen_blanco(Image.open(io.BytesIO(foto_bytes)).convert("RGB"))
+        margen, alto_logo = 24, 150
+        hueco_ancho, hueco_alto = TELEGRAM_ANCHO - 2 * margen, TELEGRAM_ALTO - alto_logo - 3 * margen
+        escala = min(hueco_ancho / foto.width, hueco_alto / foto.height)
+        foto = foto.resize((max(round(foto.width * escala), 1), max(round(foto.height * escala), 1)), Image.LANCZOS)
+        logo = Image.open(AQUI / "marca" / "logo-letras.png").convert("RGB")
+        logo = logo.resize((round(logo.width * alto_logo / logo.height), alto_logo), Image.LANCZOS)
+        lienzo = Image.new("RGB", (TELEGRAM_ANCHO, TELEGRAM_ALTO), (255, 255, 255))
+        lienzo.paste(foto, ((TELEGRAM_ANCHO - foto.width) // 2, margen + (hueco_alto - foto.height) // 2))
+        lienzo.paste(logo, ((TELEGRAM_ANCHO - logo.width) // 2, TELEGRAM_ALTO - margen - alto_logo))
         salida = io.BytesIO()
         lienzo.save(salida, "JPEG", quality=90)
         return salida.getvalue()
