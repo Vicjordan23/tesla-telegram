@@ -1952,5 +1952,36 @@
       "fecha": "2026-12-24 20:11 UTC",
       "id": "2253"
     }
+  },
+  "dia-2026-12-25-1-ESPACIO": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 12:24 UTC",
+      "id": "1734547281608217",
+      "comentario": "ok"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 12:25 UTC",
+      "id": "18033338804863193"
+    },
+    "telegram": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 12:25 UTC",
+      "id": "2270"
+    }
+  },
+  "video-navidad-chollesla": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 17:01 UTC",
+      "id": "3598569497017003",
+      "comentario": "ok"
+    },
+    "telegram": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 17:03 UTC",
+      "id": "2281"
+    }
   }
 }

@@ -306,7 +306,7 @@ def _telegram(token, metodo, cuerpo, cabecera="application/json", datos=None):
 
 def _subir_foto(token, chat, imagen, caption, teclado, silencio=False):
     """Descarga la foto, le pone el logo de Chollesla y la sube a Telegram."""
-    foto = marca.con_logo(marca.descargar(imagen))
+    foto = marca.con_logo_telegram(marca.descargar(imagen))
     borde = uuid.uuid4().hex
     campos = {"chat_id": chat, "caption": caption, "parse_mode": "HTML", "reply_markup": json.dumps(teclado)}
     if silencio:  # canales de marca: sin sonido para no saturar a quien sigue toda la comunidad
