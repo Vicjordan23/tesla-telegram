@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 27.0
-LINEAS = []
+LINEAS = [('noelw', 0.09, 1.33, 0.5), ('elfol', 16.07, 16.79, 5.3), ('noelw', 1.91, 3.39, 7.1), ('noelw', 4.05, 4.77, 15.6), ('noelq', 9.47, 12.1, 21.1)]
 PL = [('A', 0, 3.0), ('B', 3.0, 4.8), ('C', 4.8, 6.8), ('D', 6.8, 9.2), ('E', 9.2, 12.8), ('F', 12.8, 15.2), ('G', 15.2, 17.0), ('H', 17.0, 20.8), ('I', 20.8, 27.0)]
 PEN = math.radians(15)
 if __name__ == '__main__' or 'bpy' in sys.modules:
