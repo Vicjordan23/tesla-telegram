@@ -1797,5 +1797,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-freno-chollesla",
+    "desde": "2026-12-28 18:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-freno-chollesla.mp4",
+    "facebook": "«Jefe, el trineo ahora va por suscripción». Y el freno es prémium 💳🛷\n\nTranquilos: hoy es 28 de diciembre.\n\n🌐 Todo para tu Tesla en https://chollesla.es/?utm_source=facebook&utm_medium=reel&utm_campaign=video-freno-chollesla\n📢 Telegram: https://t.me/teslaaccesorios\n\nMándaselo a quien ya paga suscripción por todo.\n\nAnimación 3D con voces creadas con IA.\n#SantosInocentes #28dediciembre #suscripcion #Tesla #humor",
+    "instagram": "«Jefe, el trineo ahora va por suscripción». Y el freno es prémium 💳🛷\n\nTranquilos: hoy es 28 de diciembre.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @teslaaccesorios\n\nMándaselo a quien ya paga suscripción por todo.\n\nAnimación 3D con voces creadas con IA.\n#SantosInocentes #28dediciembre #suscripcion #Tesla #humor",
+    "tiktok": "«Jefe, el trineo ahora va por suscripción». Y el freno es prémium 💳🛷\n\nTranquilos: hoy es 28 de diciembre.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @teslaaccesorios\n\nMándaselo a quien ya paga suscripción por todo.\n\nAnimación 3D con voces creadas con IA.\n#SantosInocentes #28dediciembre #suscripcion #Tesla #humor",
+    "telegram": {
+      "texto": "💳 El freno del trineo ahora va por suscripción\n\nTranquilos: es Día de los Inocentes.\n\nMándaselo a quien ya paga suscripción por todo.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fteslaaccesorios&text=%F0%9F%92%B3%20El%20freno%20del%20trineo%20ahora%20va%20por%20suscripci%C3%B3n"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=reel&utm_campaign=video-freno-chollesla"
+        ]
+      ]
+    }
   }
 ]
