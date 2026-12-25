@@ -3,7 +3,8 @@ import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.5
 LINEAS = []
-PL = [('A', 0, 3.0), ('B', 3.0, 5.6), ('C', 5.6, 7.4), ('D', 7.4, 10.2), ('E', 10.2, 13.6), ('F', 13.6, 16.8), ('G', 16.8, 20.2), ('H', 20.2, 26.5)]; ALT = 3.0
+PL = [('A', 0, 3.0), ('B', 3.0, 5.6), ('C', 5.6, 7.4), ('D', 7.4, 10.2), ('E', 10.2, 13.6), ('F', 13.6, 16.8), ('G', 16.8, 20.2), ('H', 20.2, 26.5)]
+ALT = 3.0
 if __name__ == '__main__' or 'bpy' in sys.modules:
     from navidad import *
     from tejado import tejado
