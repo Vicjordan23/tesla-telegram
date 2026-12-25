@@ -12,7 +12,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
     for o in N.C.objects:
         if o.name.split('.')[0] in ('sacom', 'cuerda', 'reg', 'rgl') and o.parent is None: o.hide_render = True
     # botón de arranque con su luz verde, y rayas de velocidad para cuando hace de motor
-    bv = mat('bverde', (.10, 1, .30), .4, em=4); BT = [cil('bot', (.30, -.034, -.11), (.30, -.020, -.11), .030, neg, PA), aro('bot2', (.30, -.034, -.11), .031, .006, bv, PA, (math.pi / 2, 0, 0), 26)]
+    bv = mat('bverde', (.10, 1, .30), .4, em=4); BT = [cil('bot', (.205, -.034, -.105), (.205, -.012, -.105), .030, neg, PA), aro('bot2', (.205, -.034, -.105), .031, .006, bv, PA, (math.pi / 2, 0, 0), 26)]
     NU = [fundir('nube', [((.32 * j - .5, .05 * (j % 2), .06 * (j % 2)), (.30, .20, .13 + .05 * ((j + i) % 3))) for j in range(4)], mat('nubem', (.34, .42, .60), 1, em=.05), None, .04, 6) for i in range(5)]; nq = np.random.default_rng(3).random((5, 3))
     base = {n: bpy.data.objects[n].data.energy for n in ('Llun', 'Lfri', 'Lcal')}; pos = {n: V(bpy.data.objects[n].location) for n in base}
 
@@ -24,7 +24,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
             p, q, v, f = cq[i]; o.location = (2.8 - 5.6 * ((p + T * (.35 + .2 * f)) % 1), -.9 + 3.6 * q, ALT - .6 + 3.2 * ((v - T * (.10 + .05 * f)) % 1)) if vu else (-2.6 + 5.2 * p + .12 * math.sin(T * 1.3 + 9 * f), -.9 + 3.6 * q, 3.0 * ((v - T * (.16 + .08 * f)) % 1)); o.hide_render = bool(o.location.y < (-.3 if pl not in 'AFJ' else -9))
         for i, o in enumerate(NU): p, q, r = nq[i]; o.location = (3.6 - 7.2 * ((p + i / 5 + T * .11) % 1), 3.2 + 1.8 * q, ALT - .5 + 1.6 * ((i * .37 + r * .2) % 1)); ver([o], vu)
         emision(led, 6); X1.data.body = 'Trineo'; X2.data.body = 'LISTO'; X2.data.size = .075; X3.data.body = 'Encendido: 10 min'; X3.data.size = .030; X4.data.body = ''; barra(.8); PA.location = (.60, -.10, 1.02); PA.rotation_euler = (math.radians(-8), 0, math.radians(-14)); LP.data.energy = 0; emision(bv, 5)
-        X0 = -.05; no = dict(loc=W(X0, .0, .14), giro=6, boca=bn, parp=max(.16, parpadeo(T)), incl=1.2 * math.sin(T * 1.6), L=W(.30, -.20, .92), R=W(X0 - .20, -.32, .86), palma=((-.4, 0, -1), None), cierra=(.6, .3)); re = dict(loc=W(-.58, .04, .12), giro=8, boca=br, parp=.42, incl=1.0 * math.sin(T * 1.4), L=W(-.40, -.24, .80), R=W(-.78, -.24, .80), cierra=(.5, .5)); bt = PA.matrix_world @ V((.30, -.05, -.11))
+        X0 = -.05; no = dict(loc=W(X0, .0, .14), giro=6, boca=bn, parp=max(.16, parpadeo(T)), incl=1.2 * math.sin(T * 1.6), L=W(.30, -.20, .92), R=W(X0 - .20, -.32, .86), palma=((-.4, 0, -1), None), cierra=(.6, .3)); re = dict(loc=W(-.58, .04, .12), giro=8, boca=br, parp=.42, incl=1.0 * math.sin(T * 1.4), L=W(-.40, -.24, .80), R=W(-.78, -.24, .80), cierra=(.5, .5)); bt = PA.matrix_world @ V((.205, -.05, -.105))
         z_ = .012 * math.sin(T * 60) * (br_ and pl != 'H')
         if pl == 'A':    # no arranca
             camara((.0, -3.9 + .2 * u(0, 2.4), 1.42), (.0, .1, 1.0), 53); k = abs(math.sin(t * 7)) * (t > .9); no.update(L=W(.62, -.40, .90 + .0) + V((.06 * k, .10 * k, 0)), palma=((0, 0, -1), None), cierra=(.55, .3), giro=20, cab=(4, 10, 4 * math.sin(t * 5) * (bn > .1)), cejas=(.1, .6), parp=.24); re.update(cab=(0, 16, 0))

@@ -54,7 +54,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
         elif pl == 'H':  # la cierra despacito
             camara((-.55, -2.65, 1.40), (.20, .5, 1.00), 53); no.update(giro=118, cab=(5, 0, 5), cejas=(1.1, -.6), parp=.06, L=asa() if t > 1.35 else None, cierra=(.6, .3)); av.update(cab=(0, -20, 6), cejas=(-.4, .8), parp=.44)
         else:            # ideas para cenar, en la web
-            camara((-.22, -1.95 + .14 * suave(t, 0, 6), 1.18), (.20, FY - .3, .90), 52); no.update(loc=(-.34, .16, 0), giro=52, cab=(6, 10, 0), ojos=(4, -8), cejas=(.9, -.2), parp=.12, boca=.0, L=(-.06, -.06, .74), R=(-.36, -.22, .72), palma=((-.2, 0, 1), (.2, 0, 1)), cierra=(.1, .1)); PC.location = (-.19, -.24, .775); av.update(cab=(-2 + 3 * math.sin(t * 4) * (bp > .1), -12, 4 * math.sin(t * 2.4)), cejas=(.5, .1), alas=((10, 0), (56 + 8 * math.sin(t * 5), 30)))
+            camara((-.26, -2.10 + .14 * suave(t, 0, 6), 1.20), (.06, FY - .3, .92), 54); no.update(loc=(-.34, .16, 0), giro=52, cab=(6, 10, 0), ojos=(4, -8), cejas=(.9, -.2), parp=.12, boca=.0, L=(-.06, -.06, .74), R=(-.36, -.22, .72), palma=((-.2, 0, 1), (.2, 0, 1)), cierra=(.1, .1)); PC.location = (-.19, -.24, .775); av.update(cab=(-2 + 3 * math.sin(t * 4) * (bp > .1), -12, 4 * math.sin(t * 2.4)), cejas=(.5, .1), alas=((10, 0), (56 + 8 * math.sin(t * 5), 30)))
         P.pon(**no); A.pon(**av); return pl
 
     def cajas():

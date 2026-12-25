@@ -35,11 +35,11 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
         elif pl == 'B':  # ¿qué dice?
             camara((.16, -2.15 + .1 * u(0, 1.6), ALT + 1.40), (.18, .0, ALT + 1.18), 48); no.update(giro=14, cab=(6, 22, 5), ojos=(6, -4), cejas=(.4, .5), parp=.30, incl=6)
         elif pl == 'C':  # la pantalla, otra vez
-            camara((.50, -1.55 + .14 * u(0, 2.4), ALT + 1.21), (.54, .0, ALT + 1.03), 42); no.update(cab=(8, 34, 4), ojos=(8, -4), cejas=(.6 - .8 * u(1.4, 1.7), .1 + .7 * u(1.4, 1.7)), parp=.2)
+            camara((.50, -1.55 + .14 * u(0, 2.4), ALT + 1.21), (.54, .0, ALT + 1.03), 42); no.update(L=W(.32, -.24, .78), cab=(8, 34, 4), ojos=(8, -4), cejas=(.6 - .8 * u(1.4, 1.7), .1 + .7 * u(1.4, 1.7)), parp=.2)
         elif pl == 'D':  # ¡si la estaba mirando!
             camara((.10, -2.0 + .10 * u(0, 2), ALT + 1.44), (.14, .0, ALT + 1.22), 47); no.update(giro=16, cab=(4, 24, 5 * math.sin(t * 8) * (bn > .1)), cejas=(-.5, 1), parp=.12, L=W(.36, -.36, 1.08 + .06 * math.sin(t * 9) * (bn > .1)), palma=((-.2, -.3, 1), (.4, 0, -1)), cierra=(.1, .8))
         elif pl == 'E':  # no me mires a mí
-            camara((.46, -1.62 + .10 * u(0, 2), ALT + 1.24), (.48, .0, ALT + 1.05), 45); g_ = u(1.35, 1.5); no.update(cab=(6 * (1 - g_), 34 - 40 * g_, 0), ojos=(8 * (1 - g_), -4 * (1 - g_)), cejas=(1.1, -.5), parp=.04)
+            camara((.46, -1.62 + .10 * u(0, 2), ALT + 1.24), (.48, .0, ALT + 1.05), 45); g_ = u(1.35, 1.5); no.update(L=W(.32, -.24, .78), cab=(6 * (1 - g_), 34 - 40 * g_, 0), ojos=(8 * (1 - g_), -4 * (1 - g_)), cejas=(1.1, -.5), parp=.04)
         elif pl == 'F':  # aguanta, aguanta…
             camara((-.02, -1.75 + .22 * u(0, 2), ALT + 1.45), (-.04, .0, ALT + 1.27), 42); g_ = u(.8, 1.9) * (1 - u(2.15, 2.25)); no.update(giro=2, incl=0, cab=(0, 4 * g_, 0), ojos=(30 * g_, -6 * g_), cejas=(1.1, -.4), parp=0)
         elif pl == 'G':  # tú tampoco

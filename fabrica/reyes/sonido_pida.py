@@ -1,0 +1,17 @@
+from sonido import *
+DUR, LI = datos('pida'); mus = np.zeros((int((DUR + 3) * SR), 2)); fx = np.zeros_like(mus); al = seq(JINGLE); rr = np.random.default_rng(6)
+pon(fx, filtro(ruido(DUR), 60, 240) / 3, 0, .03)
+tema = lambda a, d, bp, g=1., al=al: [pon(mus, seg(midi([(x, y * .4, n + o) for x, y, n in al], p, bp, 95), d), a, k * g) for p, o, k in ((58, -24, .20), (45, 0, .28))]
+susto = lambda t, d=2., g=.2: pon(mus, seg(midi([(0, 5, 38), (0, 5, 45), (0, 5, 39)], 44, 60, 82), d), t, g)
+trompa = lambda t, g=.13: pon(mus, seg(midi([(0, .3, 55), (.3, .3, 55), (.6, 1.4, 51)], 61, 130, 110), 1.1), t, g)
+tema(0, 3.1, 160); pon(fx, fru(.25), .1, .15)
+susto(3.4, 2.4, .13); pon(fx, grillo(.4), 4.0, .08); pon(fx, grillo(.4), 4.7, .08); pon(fx, tripas(.35), 5.0, .04)
+pon(mus, seg(midi([(i, .3, n) for i, n in enumerate((43, 50, 46, 50))], 45, 150, 90), 1.8), 6.4, .26); pon(fx, subida(300, 620, .18), 6.55, .10); pon(fx, subida(620, 300, .18), 8.05, .10)
+pon(mus, seg(midi([(0, 4, n) for n in (55, 62, 67, 71, 74, 79)], 52, 80, 105), 1.4), 8.45, .28); pon(fx, metal(1800, .8), 8.5, .12)
+for p, o, g in ((58, -24, .20), (45, 0, .28), (73, 12, .12)): pon(mus, seg(midi([(a, d * .4, n + o) for a, d, n in al], p, 215, 100), 2.6), 10.0, g)
+cho = lambda d: filtro(ruido(d), 500, 5000) * (.6 + .4 * np.abs(np.sin(2 * np.pi * 6.5 * T(d)))) * np.minimum(1, np.minimum(T(d) / .1, (d - T(d)) / .1)); pon(fx, cho(2.2), 10.35, .28)
+pon(fx, subida(300, 620, .18), 12.65, .10); pon(mus, seg(midi([(i, .3, n) for i, n in enumerate((43, 50, 46, 50))], 45, 150, 90), 1.5), 12.6, .24)
+for p, o, g in ((58, -24, .22), (45, 0, .30), (73, 12, .14)): pon(mus, seg(midi([(a, d * .4, n + o) for a, d, n in al], p, 290, 110), 1.45), 14.2, g)
+pon(fx, cho(1.45), 14.22, .42); pon(fx, subida(300, 1200, 1.4), 14.25, .10); pon(fx, golpe(45, .9, 1.), 15.7, 1.0); pon(fx, filtro(ruido(1.8), 100, 2500) * env(T(1.8), .03, .5), 15.68, .75)
+pon(fx, grillo(.4), 16.6, .08); [pon(fx, clic(1400), t, .16) for t in (16.9, 17.2, 17.3, 17.7)]; pon(fx, filtro(ruido(.25), 600, 2500) * env(T(.25), .02, .06), 17.45, .25); trompa(18.6, .15)
+remate(mus, fx, 20.2, 6.0, JINGLE2, 205); cierra('pida', mus, fx, DUR, LI, pan=dict(noelp=.05, elfoj=-.25, pavoj=.25))

@@ -25,7 +25,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
         for i in range(5): q = x - .12 + .06 * i; cil('al', (q, .03, .020), (q, .03, .058), .026, alga, CE, seg=20); cil('ar', (q, .03, .021), (q, .03, .060), .0225, arr, CE, seg=20); cil('sa', (q, .03, .024), (q, .03, .062), .010, sal_, CE, seg=12)
         cil('so', (x + (.24 if x < 0 else -.24), .06, .002), (x + (.24 if x < 0 else -.24), .06, .022), .034, bla, CE); cil('so2', (x + (.24 if x < 0 else -.24), .06, .021), (x + (.24 if x < 0 else -.24), .06, .0225), .029, mat('soja', (.02, .008, .004), .1, coat=1), CE)
     cil('ve', (0, .10, .0), (0, .10, .13), .022, mat('vela', (.92, .88, .78), .5, sss=.2), CE); esf('ve2', (0, .10, .158), (.010, .010, .022), ll, CE, 12); LV = luz('Lvela', 'POINT', (0, MY + .05, .40), 0, (1, .60, .25), .05)
-    PA = [[cil('pal', (0, 0, 0), (0, .27, 0), .0085, mat('palo', (.85, .60, .28), .5), None, .005) for _ in range(2)] for _ in range(2)]; co_ = [mat('cojz', (.62, .06, .08), .9, sheen=.6), mat('cojz2', (.10, .28, .42), .9, sheen=.6)]; CJ = [esf('cojz', (x, -.10, .05), (.44, .36, .075), co_[i], None, 40) for i, x in enumerate((-.36, .42))]
+    PA = [[vacio('palv') for _ in range(2)] for _ in range(2)]; [cil('pal', (0, -.03, 0), (0, .24, 0), .0085, mat('palo', (.85, .60, .28), .5), e, .005) for q in PA for e in q]; co_ = [mat('cojz', (.62, .06, .08), .9, sheen=.6), mat('cojz2', (.10, .28, .42), .9, sheen=.6)]; CJ = [esf('cojz', (x, -.10, .05), (.44, .36, .075), co_[i], None, 40) for i, x in enumerate((-.36, .42))]
     BA = vacio('bandeja'); torno('ban', [(.001, 0), (.16, 0), (.18, .02), (.17, .02), (.155, .008), (.001, .008)], acero, BA, 40); [torno('pl', [(.001, .01), (.06, .01), (.09, .028), (.085, .028), (.055, .016), (.001, .016)], bla, vacio('plz', BA, (0, 0, .014 * i)), 32) for i in range(4)]
 
     def aplica(T):
@@ -37,7 +37,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
         elif pl == 'E': tl = 0
         TB.location = (0, MY, H + abs(math.sin(math.radians(tl))) * PX * .6); TB.rotation_euler = (0, math.radians(tl), 0)
         for o, x, y in PT: L = max(.02, H - .05); o.scale = (1, 1, L); o.location = (x, y, -.05 - L / 2)
-        ver(arbol(CE), fin); ver(CJ, fin); ver([q for p in PA for q in p], fin); LV.data.energy = 4 if fin else 0; ver(arbol(SI), pl in 'BD'); ver(arbol(BA), pl == 'F'); n = {'A': 0, 'B': 0, 'C': 1, 'D': 2 + 2 * i}.get(pl, 8); n = 0 if fin else min(8, n)
+        ver(arbol(CE), fin); ver(CJ, fin); ver([o for p in PA for q in p for o in arbol(q)], fin); LV.data.energy = 4 if fin else 0; ver(arbol(SI), pl in 'BD'); ver(arbol(BA), pl == 'F'); n = {'A': 0, 'B': 0, 'C': 1, 'D': 2 + 2 * i}.get(pl, 8); n = 0 if fin else min(8, n)
         for j, o in enumerate(TC): o.location = ((-.72, -.12, -1.00, .84, .70, -.86, .30, .98)[j], (-.98, -1.12, -.80, -.92, -1.14, -1.12, -1.02, -1.18)[j], .034); o.rotation_euler = (math.pi / 2, .4 * j, 1.3 * j); ver([o], j < n)
         ver([MO], not fin and pl != 'A'); MO.location = (-PX, MY - PY, 0); MO.scale = (1 + .9 * (n / 8),) * 3; ver([o for o, *_ in SR_], False); la = -1
         no = dict(loc=(0, -.02, 0), giro=0, boca=bn, parp=max(.14, parpadeo(T)), incl=1.2 * math.sin(T * 1.6)); el = dict(loc=(.86, -.30, 0), giro=-20, boca=be, parp=max(.05, parpadeo(T, .4)), incl=1.2 * math.sin(T * 2 + 1)); ver(E.todo, pl in 'FGH')
