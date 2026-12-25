@@ -1,0 +1,20 @@
+from sonido import *
+DUR, LI = datos('trastero'); mus = np.zeros((int((DUR + 3) * SR), 2)); fx = np.zeros_like(mus); bp = 176; rr = np.random.default_rng(3)
+pon(fx, filtro(ruido(DUR), 60, 240) / 3, 0, .025)
+for a, k in ((midi(seq(DECK, -24, .4), 58, bp, 95), .22), (midi(seq(DECK, 0, .3), 45, bp, 95), .30), (midi(marcha(8, SOLM), 45, bp, 75), .2)): pon(mus, seg(a, 3.1), 0, k)
+cruje = lambda d, f: rasca(d) * .5 + np.sin(2 * np.pi * np.cumsum(f * (1 + .3 * np.sin(2 * np.pi * 3 * T(d)))) / SR) * env(T(d), .05, d / 2) * .3
+for t in (2.1, 2.7): pon(fx, cruje(.4, 160), t, .16)
+pon(mus, seg(midi([(0, 5, 38), (0, 5, 45), (0, 5, 39)], 44, 60, 85), 3.7), 3.3, .24)
+for i in range(4): pon(fx, cruje(.45, 130 + 15 * i), 3.35 + i * .42, .24); pon(fx, golpe(90, .2, .7), 3.5 + i * .42, .25)
+pon(fx, clic(900), 5.95, .5); pon(fx, fru(.3), 6.1, .3); pon(fx, golpe(110, .25, .8), 6.32, .35); pon(fx, grillo(.3), 6.55, .07)
+for i in range(46):   # todo al suelo
+    t = 7.65 + 1.0 * (i / 46) + rr.uniform(0, .25); pon(fx, golpe(rr.uniform(70, 190), rr.uniform(.12, .35), rr.uniform(.5, 1.2)), t, rr.uniform(.25, .6)); (i % 4 == 0) and pon(fx, metal(rr.uniform(900, 2600), .5), t, .10)
+pon(fx, filtro(ruido(2.0), 80, 1800) * env(T(2.0), .15, .6), 7.3, .55); pon(fx, golpe(42, 1., 1.), 7.9, .7)
+for t, g in ((9.2, .2), (9.45, .12)): pon(fx, metal(1500, .5), t, g)
+for i, t in enumerate((10.15, 10.54, 10.93)): pon(fx, subida(420, 260, .10), t, .30 / (i + 1)); pon(fx, golpe(150, .12, .3), t, .4 / (i + 1))
+for i in range(5): pon(fx, golpe(160, .1, .8), 12.5 + .07 * i, .2)
+pon(fx, subida(300, 800, .2), 12.75, .10); pon(fx, metal(2300, .4), 12.95, .08); pon(fx, grillo(.35), 13.6, .07); pon(fx, grillo(.35), 14.4, .07)
+pon(mus, seg(midi([(0, .3, 55), (.3, .3, 55), (.6, 1.4, 51)], 61, 130, 110), 1.0), 16.45, .12)
+pon(fx, golpe(80, .4, 1.), 17.3, .6); pon(mus, seg(midi([(0, 5, 38), (0, 5, 45), (0, 5, 39)], 44, 60, 80), 2.6), 17.4, .18)
+for i in range(4): pon(fx, cruje(.45, 130 + 15 * i), 17.7 + i * .62, .22); pon(fx, golpe(90, .2, .7), 17.9 + i * .62, .2)
+remate(mus, fx, 20.2, 6.0, DECK, 200); [pon(fx, cruje(.4, 150), 21 + 1.3 * i, .07) for i in range(4)]; cierra('trastero', mus, fx, DUR, LI, pan=dict(noelm=-.1, elfoi=.25, noell=-.1))

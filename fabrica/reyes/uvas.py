@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 27.0
-LINEAS = [('pavoi', 0, 2.5, 0.4), ('pavoi', 3, 4.5, 9.3), ('noell', 5, 6.5, 17.2), ('pavoi', 5, 8.5, 20.6)]
+LINEAS = [('pavoi', 0.0, 0.89, 0.4), ('pavoi', 1.32, 2.5, 1.5), ('pavoi', 3.04, 4.32, 9.15), ('noell', 8.56, 9.74, 17.2), ('pavoi', 15.21, 19.19, 20.5)]
 PL = [('A', 0, 3.3), ('B', 3.3, 6.9), ('C', 6.9, 9.0), ('D', 9.0, 11.0), ('E', 11.0, 12.6), ('F', 12.6, 16.8), ('G', 16.8, 20.2), ('H', 20.2, 27.0)]
 CUARTOS = [3.55 + .42 * i for i in range(8)]; CAMPANAS = [12.75 + .335 * i for i in range(12)]; ESCUPE = 18.75
 if __name__ == '__main__' or 'bpy' in sys.modules:

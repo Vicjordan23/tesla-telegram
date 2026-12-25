@@ -1,0 +1,12 @@
+from sonido import *
+DUR, LI = datos('churros'); mus = np.zeros((int((DUR + 3) * SR), 2)); fx = np.zeros_like(mus); al = seq(JINGLE)
+pon(fx, filtro(ruido(DUR), 60, 240) / 3, 0, .03)
+for p, o, g in ((58, -24, .20), (45, 0, .28)): pon(mus, seg(midi([(a, d * .4, n + o) for a, d, n in al], p, 168, 92), 3.2), 0, g)
+pon(fx, metal(1700, .9), 3.75, .18); pon(mus, seg(midi([(0, 5, n) for n in (55, 62, 67, 71, 74, 79)], 52, 80, 105), 1.7), 3.8, .30); pon(mus, seg(midi([(i * .12, 1, n) for i, n in enumerate((67, 71, 74, 79, 83, 86, 91))], 46, 80, 95), 1.6), 3.8, .2)
+pon(mus, seg(midi([(0, 5, 38), (0, 5, 45), (0, 5, 39)], 44, 60, 80), 2.8), 6.3, .20)
+for t in (6.55, 7.2): pon(fx, subida(500, 900, .15), t, .06)
+pon(fx, tripas(.5), 6.75, .14); pon(mus, seg(midi([(0, .3, 55), (.3, .3, 55), (.6, 1.4, 51)], 61, 130, 110), 1.1), 8.4, .13)
+pon(fx, bip(1175, .1), 11.0, .14); pon(fx, metal(2000, .6), 10.95, .06); pon(fx, grillo(.35), 11.7, .06); pon(fx, campana(1568, .9), 12.45, .10)
+for p, o, g in ((58, -24, .20), (45, 0, .28), (73, 12, .10)): pon(mus, seg(midi([(a, d * .4, n + o) for a, d, n in al], p, 215, 98), 3.4), 16.8, g)
+for i in range(3): t = 17 + 1.07 * i; pon(fx, plas(), t + .18, .3); pon(fx, golpe(220, .1, .5), t + .2, .12); [pon(fx, filtro(ruido(.12), 900, 7500) * env(T(.12), .003, .04), t + .55 + .09 * k, .7) for k in range(3)]; mastica(fx, t + .7, 2, .16, .2)
+mastica(fx, 20.6, 14, .10, .23); remate(mus, fx, 20.2, 6.0, JINGLE2, 205); cierra('churros', mus, fx, DUR, LI, pan=dict(noelm=.15, pavoi=-.15))

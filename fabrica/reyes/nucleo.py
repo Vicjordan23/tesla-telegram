@@ -28,6 +28,11 @@ def mat(n, col, ro=.6, em=0, me=0, sss=0, sheen=0, coat=0, bump=0, esc=40, alfa=
     return m
 
 
+def velo(m, a):
+    """deja ver a través de un material: 0 invisible, 1 opaco"""
+    m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = a; return m
+
+
 def emision(m, k, col=None):
     i = m.node_tree.nodes['Principled BSDF'].inputs; i['Emission Strength'].default_value = k
     if col: i['Emission Color'].default_value = (*col, 1)
