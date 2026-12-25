@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.5
-LINEAS = []
+LINEAS = [('noelo', 10.58, 11.4, 4.0), ('noelo', 11.78, 13.08, 9.5), ('pavoj', 0.01, 0.89, 13.9), ('pavoj', 1.31, 4.73, 20.7)]
 PL = [('A', 0, 3.0), ('B', 3.0, 5.4), ('C', 5.4, 7.6), ('D', 7.6, 10.8), ('E', 10.8, 13.0), ('F', 13.0, 15.6), ('G', 15.6, 17.6), ('H', 17.6, 20.4), ('I', 20.4, 26.5)]
 if __name__ == '__main__' or 'bpy' in sys.modules:
     from navidad import *
@@ -40,7 +40,7 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
             camara((-.60, -3.15 + .18 * suave(t, 0, 3), 1.42), (.06, .5, 1.02), 54); q = u(0, 1.3); x = mez(-1.05, SX, q); no.update(loc=(x, mez(-.35, SY, q), 0), giro=mez(70, 118, q), paso=T * 6 if q < 1 else None, cab=(4, 0, 0), cejas=(.7, -.2), parp=.14)
             if q > .85: no.update(R=None, L=asa() if ab < .5 else None, cierra=(.7, .3), palma=((0, 0, -1), None))
         elif pl in 'BDG':  # la cara de Papá Noel, vista desde dentro
-            LN2.data.energy = 7 * lz; LN.data.energy = 8 * lz; camara((FX - .10, FY + .20, 1.24), (FX - .13, -.6, 1.13), 62); no.update(loc=(FX - .16, -.02, 0), giro=180, parp=max(.10, parpadeo(T)))
+            LN2.data.energy = 7 * lz; LN.data.energy = 8 * lz; camara((FX - .10, FY + .20, 1.24), (FX - .13, -.6, 1.08), 62); no.update(loc=(FX - .16, -.02, 0), giro=180, parp=max(.10, parpadeo(T)))
             if pl == 'B': no.update(cab=(6 * u(.2, .4), 9 * math.sin(t * 2.6) * (t < 1.4), 0), ojos=(8 * math.sin(t * 2.6) * (t < 1.4), 0), cejas=(.4, .2)); LM.location = (FX - .06, FY - .20, .926)
             elif pl == 'D':
                 k = u(.8, 1.1) * (1 - u(1.6, 1.9)); hx = V((FX + .04, FY - .24, 1.0)); LM.location = V((FX - .06, FY - .20, .926)) + V((0, -.02, .09)) * k; q = u(.4, .8) * (1 - u(1.9, 2.2)); no.update(L=V((FX - .30, -.24, .9)).lerp(V((LM.location.x - .02, LM.location.y - .13, LM.location.z + .05)), q), palma=((0, 1, -.3), None), cierra=(.5, .2), cab=(8 * k, 6 * math.sin(t * 3) * (t < .7), 10 * k), ojos=(0, -6 * k), cejas=(.6 - .8 * u(2.0, 2.2), .1 + .4 * u(2.0, 2.2)), parp=.12 + .22 * u(2.0, 2.2))

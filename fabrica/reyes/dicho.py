@@ -2,8 +2,8 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.5
-LINEAS = []
-PL = [('A', 0, 3.4), ('B', 3.4, 6.2), ('C', 6.2, 9.4), ('D', 9.4, 11.6), ('E', 11.6, 13.8), ('F', 13.8, 16.0), ('G', 16.0, 20.4), ('H', 20.4, 26.5)]
+LINEAS = [('renok', 0.05, 1.74, 0.6), ('elfoj', 2.32, 3.18, 3.6), ('renok', 2.19, 2.79, 5.0), ('noelp', 0.0, 1.0, 7.52), ('noelp', 1.48, 2.42, 8.55), ('pavoj', 12.86, 13.81, 12.3), ('renok', 3.48, 4.48, 18.4), ('noelq', 9.47, 12.1, 20.7)]
+PL = [('A', 0, 3.4), ('B', 3.4, 6.2), ('C', 6.2, 9.6), ('D', 9.6, 11.6), ('E', 11.6, 13.8), ('F', 13.8, 16.0), ('G', 16.0, 20.4), ('H', 20.4, 26.5)]
 LLEGA = 7.5; SALTA = 8.55   # Antonio llega; el cronómetro se para
 if __name__ == '__main__' or 'bpy' in sys.modules:
     from navidad import *

@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.5
-LINEAS = []
+LINEAS = [('noelp', 7.07, 9.1, 0.5), ('pavoj', 6.64, 7.38, 10.0), ('noelp', 9.8, 10.95, 14.6), ('elfoj', 12.58, 13.5, 17.3), ('noelo', 7.53, 10.25, 20.5)]
 PL = [('A', 0, 3.2), ('B', 3.2, 5.0), ('C', 5.0, 6.8), ('D', 6.8, 9.0), ('E', 9.0, 11.6), ('F', 11.6, 13.6), ('G', 13.6, 16.4), ('H', 16.4, 20.2), ('I', 20.2, 26.5)]
 GOLPES = (3.75, 4.25, 7.45, 8.35)   # el segundo abre un agujerito; el tercero, uno mayor; el cuarto, la pared
 if __name__ == '__main__' or 'bpy' in sys.modules:

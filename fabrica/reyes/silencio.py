@@ -2,8 +2,8 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.5
-LINEAS = []
-PL = [('A', 0, 2.8), ('B', 2.8, 4.3), ('C', 4.3, 6.2), ('D', 6.2, 8.8), ('E', 8.8, 10.4), ('F', 10.4, 13.4), ('G', 13.4, 15.2), ('H', 15.2, 17.4), ('I', 17.4, 20.2), ('J', 20.2, 26.5)]
+LINEAS = [('noelq', 0.0, 0.91, 0.4), ('renok', 5.07, 6.69, 6.5), ('noelq', 1.05, 4.13, 10.5), ('renok', 7.36, 8.03, 14.0), ('noelq', 4.68, 6.38, 15.6), ('noelq', 9.47, 12.1, 20.5)]
+PL = [('A', 0, 2.8), ('B', 2.8, 4.3), ('C', 4.3, 6.2), ('D', 6.2, 8.8), ('E', 8.8, 10.4), ('F', 10.4, 13.65), ('G', 13.65, 15.2), ('H', 15.2, 17.4), ('I', 17.4, 20.2), ('J', 20.2, 26.5)]
 if __name__ == '__main__' or 'bpy' in sys.modules:
     from navidad import *
     from tejado import tejado

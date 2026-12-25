@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.5
-LINEAS = []
+LINEAS = [('noelo', 0.0, 0.58, 0.5), ('noelo', 0.83, 1.98, 2.05), ('noelo', 2.21, 3.79, 6.5), ('noelo', 4.52, 5.27, 13.3), ('elfoj', 0.01, 1.96, 15.1), ('noelo', 5.68, 6.84, 18.0), ('noelo', 7.53, 10.25, 20.7)]
 PL = [('A', 0, 3.4), ('B', 3.4, 5.6), ('C', 5.6, 8.2), ('D', 8.2, 12.2), ('E', 12.2, 14.8), ('F', 14.8, 17.2), ('G', 17.2, 20.4), ('H', 20.4, 26.5)]
 ALTO = (.62, .50, .37, .24)   # altura de la mesa en cada corte del montaje
 if __name__ == '__main__' or 'bpy' in sys.modules:

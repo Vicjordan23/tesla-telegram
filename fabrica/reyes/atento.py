@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 27.0
-LINEAS = []
+LINEAS = [('cochej', 0.0, 1.76, 0.4), ('noelq', 6.84, 7.33, 3.7), ('cochej', 0.0, 1.76, 4.95), ('noelq', 7.74, 8.91, 7.4), ('cochej', 2.59, 3.51, 9.35), ('cochej', 4.29, 5.05, 15.2), ('noelq', 12.2, 15.43, 21.1)]
 PL = [('A', 0, 3.0), ('B', 3.0, 4.6), ('C', 4.6, 7.0), ('D', 7.0, 9.0), ('E', 9.0, 11.0), ('F', 11.0, 13.8), ('G', 13.8, 17.0), ('H', 17.0, 20.8), ('I', 20.8, 27.0)]
 AV = ((.35, 2.9), (4.6, 7.0), (9.0, 10.9), (13.1, 13.7), (15.0, 16.6)); ALT = 3.2   # tramos con el aviso en rojo
 if __name__ == '__main__' or 'bpy' in sys.modules:
