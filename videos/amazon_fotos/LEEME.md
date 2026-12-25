@@ -7,7 +7,7 @@ si no tienes alguno, crea otra carpeta con su nombre y lo cambiamos.
 - Móvil en **vertical**, buena luz, sin matrículas, caras ni direcciones.
 - Por producto: 2-4 clips de 3-5 s (plano general, detalle, mano usándolo) **o** 4-6 fotos.
 - Formatos: JPG/PNG o MP4/MOV (en iPhone: Ajustes › Cámara › Formatos › «Más compatible»; HEIC no vale).
-- Sin música ni texto: los pongo yo, con chollesla.es y t.me/teslaaccesorios fijos abajo.
+- Sin música ni texto: los pongo yo, con chollesla.es y t.me/chollesla fijos abajo.
 
 ## Reparto
 | Carpeta | Producto | ASIN sugerido (confirma el tuyo) | Día |
