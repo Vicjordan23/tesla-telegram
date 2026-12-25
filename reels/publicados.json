@@ -1993,7 +1993,8 @@
     "facebook": {
       "estado": "publicado",
       "fecha": "2026-12-25 18:01 UTC",
-      "id": "1727566745769716"
+      "id": "1727566745769716",
+      "comentario": "ok"
     }
   }
 }
