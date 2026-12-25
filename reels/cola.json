@@ -1860,5 +1860,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-luces-chollesla",
+    "desde": "2026-12-31 18:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-luces-chollesla.mp4",
+    "facebook": "Un espectáculo de luces para despedir el año 🎆\n\nA las cuatro de la mañana. Al vecino no le ha gustado. ¿O sí?\n\n🌐 Todo para tu Tesla en https://chollesla.es/?utm_source=facebook&utm_medium=reel&utm_campaign=video-luces-chollesla\n📢 Telegram: https://t.me/chollesla\n\nMándaselo a quien nunca apaga la fiesta.\n\nAnimación 3D con voces creadas con IA.\n#nochevieja #lightshow #fiesta #Tesla #humor",
+    "instagram": "Un espectáculo de luces para despedir el año 🎆\n\nA las cuatro de la mañana. Al vecino no le ha gustado. ¿O sí?\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien nunca apaga la fiesta.\n\nAnimación 3D con voces creadas con IA.\n#nochevieja #lightshow #fiesta #Tesla #humor",
+    "tiktok": "Un espectáculo de luces para despedir el año 🎆\n\nA las cuatro de la mañana. Al vecino no le ha gustado. ¿O sí?\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien nunca apaga la fiesta.\n\nAnimación 3D con voces creadas con IA.\n#nochevieja #lightshow #fiesta #Tesla #humor",
+    "telegram": {
+      "texto": "🎆 Espectáculo de luces a las 4 de la mañana\n\nEl vecino se ha asomado. Espera al final.\n\nMándaselo a quien nunca apaga la fiesta.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=%F0%9F%8E%86%20Espect%C3%A1culo%20de%20luces%20a%20las%204%20de%20la%20ma%C3%B1ana"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=reel&utm_campaign=video-luces-chollesla"
+        ]
+      ]
+    }
   }
 ]
