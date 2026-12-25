@@ -4,6 +4,7 @@
 Busca con la Creators API (los más nuevos y los mejor valorados) y guarda novedades_recetas.json con título,
 características, marca, fecha de salida, puesto en ventas y fotos. Solo informa: no publica ni cambia nada.
 Lo lanza a mano el workflow «Novedades de Amazon (Recetas)», que lo deja como artefacto.
+Con --seccion busca ollas lentas y heladeras Ninja CREAMi en vez de freidoras.
 """
 import json
 import sys
@@ -27,10 +28,16 @@ ACCESORIOS = ["accesorios freidora de aire", "papel freidora de aire", "molde si
               "accesorios freidora doble cesta", "limpiador freidora de aire", "recipiente cristal freidora de aire",
               "molde pan freidora de aire", "libro recetas freidora de aire 2026"]
 
+SECCION = ["olla lenta", "olla de cocción lenta", "olla de cocción lenta programable", "olla lenta 6 litros", "olla lenta 3 litros",
+           "Crock-Pot", "Crockpot digital", "olla lenta Russell Hobbs", "olla lenta Cecotec", "olla lenta Jata",
+           "bolsas olla lenta", "libro recetas olla lenta", "Ninja CREAMi", "Ninja CREAMi Deluxe", "Ninja CREAMi Swirl",
+           "vasos Ninja CREAMi", "tarrinas Ninja CREAMi Deluxe", "libro recetas Ninja CREAMi", "heladera con compresor",
+           "goma xantana", "garras para desmenuzar carne"]
+
 
 def main():
     token, vistos, fallos = bp.obtener_token(), {}, 0
-    busquedas = [(q, orden) for q in APARATOS + ACCESORIOS for orden in ("NewestArrivals", "Relevance")]
+    busquedas = [(q, orden) for q in (SECCION if "--seccion" in sys.argv else APARATOS + ACCESORIOS) for orden in ("NewestArrivals", "Relevance")]
     for q, orden in busquedas:
         for pagina in (1, 2):
             cuerpo = {"partnerTag": TAG, "marketplace": bp.MARKET, "keywords": q, "searchIndex": "All", "itemCount": 10,
