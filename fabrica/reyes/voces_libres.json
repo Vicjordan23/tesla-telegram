@@ -1,65 +1,11 @@
 {
- "noelu": [
-  "Hombre español mayor con acento de España, voz grave, cálida y bonachona de abuelo tranquilo. Comedia seca, dicción muy clara, ritmo natural, grabación de estudio limpia.",
-  [
-   "Eso es una tuerca.",
-   "Arreglado.",
-   "¿Y el resto?",
-   "¿El plato se come?",
-   "Nos quita seis kilómetros.",
-   "Mira: noventa y cuatro por ciento."
-  ]
- ],
- "noelv": [
-  "Hombre español mayor con acento de España, voz grave, cálida y bonachona de abuelo tranquilo. Comedia seca, dicción muy clara, ritmo natural, grabación de estudio limpia.",
-  [
-   "¿Llaves? Abre con el móvil.",
-   "Dentro.",
-   "Este año, bien guardadas.",
-   "¿Cómo lo hacen?",
-   "¡Pamplona!",
-   "¡Burgos!"
-  ]
- ],
- "noelw": [
-  "Hombre español mayor con acento de España, voz grave, cálida y bonachona de abuelo tranquilo. Comedia seca, dicción muy clara, ritmo natural, grabación de estudio limpia.",
-  [
-   "Bajando, se recarga.",
-   "Subiendo, empujas tú.",
-   "Otra vez.",
-   "Mira, viene solo.",
-   "Ven.",
-   "Ya viene."
-  ]
- ],
- "elfol": [
-  "Chico español joven con acento de España, voz aguda, alegre y un poco ingenua. Dicción muy clara, ritmo ágil y natural, grabación de estudio limpia.",
-  [
-   "Jefe, el grifo gotea.",
-   "Jefe, ya no gotea.",
-   "¿Ponemos la calefacción?",
-   "Jefe, no siento las orejas.",
-   "Jefe, se mueven.",
-   "¡A que no dices Pamplona!",
-   "¿Y subiendo?"
-  ]
- ],
- "renom": [
-  "Hombre español de mediana edad con acento de España, voz grave de cuñado sabelotodo, muy seguro de sí mismo. Comedia seca, dicción muy clara, grabación limpia.",
-  [
-   "¿Y la tarjeta?",
-   "Muy moderno.",
-   "Muy listo.",
-   "Sí. Corre."
-  ]
- ],
- "pavol": [
+ "pavom": [
   "Hombre español joven con acento de España, voz clara y socarrona, de camarero gracioso. Habla normal y claro, comedia seca, grabación de estudio limpia.",
   [
-   "Hoy, dieta.",
+   "Hoy, alta cocina.",
+   "Hoy, alta cocina.",
    "Eso es el resto.",
-   "No.",
-   "Di Burgos."
+   "No."
   ]
  ]
 }
