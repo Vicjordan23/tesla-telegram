@@ -32,7 +32,7 @@
  "dia-2026-12-19-1-B0CRR369BM": {
   "fecha": "2026-12-19T12:01:00+00:00",
   "facebook": 238,
-  "instagram": 124
+  "instagram": 125
  },
  "dia-2026-12-19-2-B0CQP99M9F": {
   "fecha": "2026-12-19T18:01:00+00:00",
@@ -47,7 +47,7 @@
  "dia-2026-12-20-1-B0FC21DNGX": {
   "fecha": "2026-12-20T12:01:00+00:00",
   "facebook": 215,
-  "instagram": 95
+  "instagram": 96
  },
  "dia-2026-12-20-2-B0DJTYBY2W": {
   "fecha": "2026-12-20T18:01:00+00:00",
@@ -92,11 +92,11 @@
  "dia-2026-12-23-1-ESPACIO": {
   "fecha": "2026-12-23T12:01:00+00:00",
   "facebook": 248,
-  "instagram": 140
+  "instagram": 141
  },
  "dia-2026-12-23-2-B0FC21DNGX": {
   "fecha": "2026-12-23T18:01:00+00:00",
-  "facebook": 228,
+  "facebook": 229,
   "instagram": 113
  },
  "dia-2026-12-23-3-B0DJTYBY2W": {
@@ -106,23 +106,33 @@
  },
  "dia-2026-12-24-1-ESPACIO": {
   "fecha": "2026-12-24T12:02:00+00:00",
-  "facebook": 248,
-  "instagram": 148
+  "facebook": 251,
+  "instagram": 149
  },
  "dia-2026-12-24-2-B0FC21DNGX": {
   "fecha": "2026-12-24T18:01:00+00:00",
-  "facebook": 141,
-  "instagram": 121
+  "facebook": 142,
+  "instagram": 122
  },
  "dia-2026-12-24-3-B0DJTYBY2W": {
   "fecha": "2026-12-24T20:09:00+00:00",
-  "facebook": 211,
-  "instagram": 122
+  "facebook": 212,
+  "instagram": 123
  },
  "dia-2026-12-25-1-ESPACIO": {
   "fecha": "2026-12-25T12:24:00+00:00",
   "facebook": 0,
-  "instagram": 0
+  "instagram": 151
+ },
+ "dia-2026-12-25-2-B0BQR4CLCF": {
+  "fecha": "2026-12-25T18:01:00+00:00",
+  "facebook": 216,
+  "instagram": 165
+ },
+ "dia-2026-12-25-3-B0FC21DNGX": {
+  "fecha": "2026-12-25T20:01:00+00:00",
+  "facebook": 177,
+  "instagram": 82
  },
  "espacio-2026-12-22": {
   "fecha": "2026-12-22T10:01:00+00:00",
@@ -131,7 +141,12 @@
  },
  "video-centinela": {
   "fecha": "2026-12-24T10:01:00+00:00",
-  "facebook": 301,
-  "instagram": 2162
+  "facebook": 302,
+  "instagram": 2174
+ },
+ "video-navidad-chollesla": {
+  "fecha": "2026-12-25T17:01:00+00:00",
+  "facebook": 165,
+  "instagram": 135
  }
 }
