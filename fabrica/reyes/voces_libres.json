@@ -1,11 +1,32 @@
 {
- "pavom": [
+ "noelx": [
+  "Hombre español mayor con acento de España, voz grave, cálida y bonachona de abuelo tranquilo. Comedia seca, dicción muy clara, ritmo natural, grabación de estudio limpia.",
+  [
+   "Voy a por un tornillo. Cinco minutos.",
+   "Estaba de oferta.",
+   "Esta no es.",
+   "Esta tampoco.",
+   "Ya tengo la aplicación.",
+   "¿Otra más?",
+   "Mira. Aparca solo.",
+   "Al milímetro.",
+   "No salimos."
+  ]
+ ],
+ "elfom": [
+  "Chico español joven con acento de España, voz aguda, alegre y un poco ingenua. Dicción muy clara, ritmo ágil y natural, grabación de estudio limpia.",
+  [
+   "¿Y el tornillo?",
+   "Jefe, esa no vale aquí.",
+   "Jefe, con tarjeta.",
+   "¿Y cómo salimos?"
+  ]
+ ],
+ "pavon": [
   "Hombre español joven con acento de España, voz clara y socarrona, de camarero gracioso. Habla normal y claro, comedia seca, grabación de estudio limpia.",
   [
-   "Hoy, alta cocina.",
-   "Hoy, alta cocina.",
-   "Eso es el resto.",
-   "No."
+   "¿Y la tapa?",
+   "Esa tapa no existe."
   ]
  ]
 }
