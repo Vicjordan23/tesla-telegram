@@ -10,9 +10,9 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 WEB = os.environ.get("WEB_URL") or "https://chollesla.es"
-CANAL = "https://t.me/teslaaccesorios"
+CANAL = "https://t.me/chollesla"
 WEB_CORTA = WEB.replace("https://", "").replace("http://", "").rstrip("/")
-CANAL_CORTO = "t.me/teslaaccesorios"
+CANAL_CORTO = "t.me/chollesla"
 # Linea que cierra TODOS los textos (Telegram, Facebook, Instagram y X)
 PIE_TEXTO = f"🌐 Más chollos: {WEB}\n✈️ Canal de Telegram: {CANAL}"
 PIE_TELEGRAM = f"🌐 Más chollos: {WEB}"  # en Telegram no se enlaza el canal: ya estan dentro

@@ -25,7 +25,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 API = "https://graph.facebook.com/v21.0"
-CANAL = "t.me/teslaaccesorios"
+CANAL = "t.me/chollesla"
 TIENDAS = ("amazon",)  # 11/12/2026 (Vic): solo Amazon
 TURNO = ("amazon",)
 

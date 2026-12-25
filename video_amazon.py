@@ -32,7 +32,7 @@ PRODUCTOS = {
 TAGS = {"YouTube": "teslayoutube-21", "TikTok": "teslatiktok-21", "Instagram": "teslainstagram-21",
         "Facebook": "teslafacebook-21", "Pinterest": "teslapinterest-21"}
 AVISO = "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos."
-CANAL, WEB = "t.me/teslaaccesorios", "chollesla.es"
+CANAL, WEB = "t.me/chollesla", "chollesla.es"
 
 
 def rotulo(titulo, precio, dia):
