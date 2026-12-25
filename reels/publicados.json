@@ -1955,8 +1955,9 @@
   },
   "dia-2026-12-25-1-ESPACIO": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-25 12:24 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-25 12:24 UTC",
+      "id": "1734547281608217"
     }
   }
 }
