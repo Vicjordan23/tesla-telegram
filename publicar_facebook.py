@@ -28,7 +28,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 TAG = "teslafacebook-21"  # ID de seguimiento de Amazon propio de este canal (24/11/2026): sus clics y ventas salen por separado en el informe de Afiliados
-CANAL = "https://t.me/teslaaccesorios"
+CANAL = "https://t.me/chollesla"
 API = "https://graph.facebook.com/v21.0"
 TIENDAS = ("amazon",)  # 11/12/2026 (Vic): solo Amazon
 TURNO = ("amazon",)

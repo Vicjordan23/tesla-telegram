@@ -14,7 +14,7 @@ AQUI = Path(__file__).resolve().parent
 SALIDA = AQUI / "sitio"
 BASE = "https://vicjordan23.github.io/tesla-tarjetas"
 TAG = "teslaaccesorios-21"
-TG = "https://t.me/teslaaccesorios"
+TG = "https://t.me/chollesla"
 FB = "https://www.facebook.com/profile.php?id=61596316649956"
 IG = "https://www.instagram.com/chollesla/"
 PIN = "https://es.pinterest.com/accesoriosteslaes/"

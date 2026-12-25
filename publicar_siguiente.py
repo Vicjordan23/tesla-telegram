@@ -30,7 +30,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 TAG = "teslatelegram-21"  # ID de seguimiento de Amazon propio de este canal (24/11/2026): sus clics y ventas salen por separado en el informe de Afiliados
 FACEBOOK = "https://www.facebook.com/profile.php?id=61596316649956"
-CANAL_PRINCIPAL = "https://t.me/teslaaccesorios"
+CANAL_PRINCIPAL = "https://t.me/chollesla"
 AVISO = (
     "🔥 <b>CHOLLESLA: los chollos para tu Tesla</b> 🔥\n\n"
     "⚡ Un accesorio nuevo cada 30 minutos para Model 3 y Model Y, con su precio en Amazon.es.\n"

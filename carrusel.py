@@ -145,7 +145,7 @@ def cierre(total, fecha):
     y = bloque(d, "¿NO QUIERES PERDERTE EL PRÓXIMO?", 220, 108, BLANCO, "titular", 2)
     y = bloque(d, "Los chollos de Tesla cambian cada día", y + 20, 42, GRIS, "bold", 2)
     for cabecera, enlace, color in (("1 · Todas las ofertas", "chollesla.es", ROJO),
-                                    ("2 · Aviso al móvil (gratis)", "t.me/teslaaccesorios", (34, 139, 214))):
+                                    ("2 · Aviso al móvil (gratis)", "t.me/chollesla", (34, 139, 214))):
         y += 35
         d.rounded_rectangle((70, y, 1010, y + 220), radius=40, fill=color)
         bloque(d, cabecera, y + 28, 40, BLANCO, "bold", 1, 880)
@@ -159,12 +159,12 @@ def cierre(total, fecha):
 def textos(c, items, fecha):
     lista = "\n".join(f"-{i['pct']}% {i['nombre']}: {euros(i['ahora'])}" for i in items)
     ig = (f"{c['titulo']} 👇\n\n{lista}\n\nPrecios de hoy {fecha} en Amazon.es, pueden cambiar.\n"
-          f"🔖 Guárdalo y pásalo a otro teslero.\n🌐 chollesla.es · 📢 t.me/teslaaccesorios (enlaces en la bio)\n"
+          f"🔖 Guárdalo y pásalo a otro teslero.\n🌐 chollesla.es · 📢 t.me/chollesla (enlaces en la bio)\n"
           f"#publi {AVISO}\n#Tesla #AccesoriosTesla #ModelY #Model3 #Chollos")
     enlaces = "\n".join(f"-{i['pct']}% {i['nombre']}: {euros(i['ahora'])}\n"
                         f"https://www.amazon.es/dp/{i['asin']}?tag={TAG_FB}" for i in items)
     fb = (f"{c['titulo']} 👇\n\n{enlaces}\n\n🌐 Más chollos: https://chollesla.es/?utm_source=facebook&utm_medium=social"
-          f"&utm_campaign=carrusel&utm_content={c['slug']}\n📢 Telegram: https://t.me/teslaaccesorios\n"
+          f"&utm_campaign=carrusel&utm_content={c['slug']}\n📢 Telegram: https://t.me/chollesla\n"
           f"Precios de hoy {fecha}, pueden cambiar. #publi {AVISO}")
     return {"hora": c["hora"], "slug": c["slug"], "titulo": c["titulo"], "ig": ig, "fb": fb, "paginas": len(items) + 2}
 

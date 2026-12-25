@@ -54,7 +54,7 @@ def base(num, total=4, c1=(200, 16, 46), c2=OSCURO):
     d.text((72, 64), "ACCESORIOS TESLA ESPAÑA", font=fuente(NEGRITA, 34), fill=BLANCO)
     d.text((W - 72, 64), f"{num}/{total}", font=fuente(NORMAL, 34), fill=(255, 210, 210), anchor="ra")
     d.rectangle([72, H - 120, W - 72, H - 118], fill=(255, 140, 140))
-    d.text((72, H - 95), "t.me/teslaaccesorios", font=fuente(NORMAL, 32), fill=(255, 225, 225))
+    d.text((72, H - 95), "t.me/chollesla", font=fuente(NORMAL, 32), fill=(255, 225, 225))
     return img, d
 
 
@@ -118,7 +118,7 @@ def generar(p, opinion):
     img, d = base(4, c1=(14, 14, 18), c2=(200, 16, 46))
     d.text((72, 330), "DÓNDE CONSEGUIRLO", font=fuente(NEGRITA, 48), fill=(255, 120, 110))
     y = bloque(d, "Enlace directo a Amazon.es en el canal de Telegram", 430, 70, BLANCO, 22, interlinea=1.2)
-    pastilla(d, 72, y + 50, "t.me/teslaaccesorios", tam=54)
+    pastilla(d, 72, y + 50, "t.me/chollesla", tam=54)
     bloque(d, "Enlace de afiliado de Amazon: a ti no te cuesta nada más.", y + 220, 34, (255, 225, 225), 52, negrita=False)
     imagenes.append(img)
 
