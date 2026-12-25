@@ -1,79 +1,71 @@
 {
- "noelo": [
+ "noelr": [
   "Hombre español mayor con acento de España, voz grave, cálida y bonachona de abuelo tranquilo. Comedia seca, dicción muy clara, ritmo natural, grabación de estudio limpia.",
   [
-   "Cojea. Un poquito de aquí.",
-   "Ahora cojea de esta.",
-   "Perfecta.",
-   "Cena japonesa.",
-   "Todo para tus chapuzas, en Chollo Brico punto es.",
-   "No hay nada.",
-   "Sigue sin haber nada."
+   "Claro, hombre.",
+   "¿Y mi taladro?",
+   "Ese sofá es mío.",
+   "¿Ya está?",
+   "¿Ya está?",
+   "¿Y ahora?",
+   "No quema."
   ]
  ],
- "noelp": [
+ "noels": [
   "Hombre español mayor con acento de España, voz grave, cálida y bonachona de abuelo tranquilo. Comedia seca, dicción muy clara, ritmo natural, grabación de estudio limpia.",
   [
-   "Buenas noches. Es eléctrico.",
-   "¡Un ladrón! Ponlo.",
-   "Bórralo.",
-   "Un clavito, y ya está.",
-   "No te muevas.",
-   "No pide nada.",
-   "¡Ha dicho más!"
+   "¿Tienes un enchufe?",
+   "Cuando llegue al ochenta.",
+   "Eso es el maletero.",
+   "¿Dónde empieza el celo?",
+   "Ya lo tengo.",
+   "Falta el lazo.",
+   "A mí, no."
   ]
  ],
- "noelq": [
+ "noelt": [
   "Hombre español mayor con acento de España, voz grave, cálida y bonachona de abuelo tranquilo. Comedia seca, dicción muy clara, ritmo natural, grabación de estudio limpia.",
   [
-   "No arranca.",
-   "Brum, brum, brum, brum.",
-   "Es que lo echo de menos.",
-   "¿Qué dice?",
-   "¡Si la estaba mirando!",
-   "Todo para tu eléctrico, en Chollo Voltio punto es.",
-   "Todo para tu Tesla, en Choyesla punto es."
+   "¡Por fin! Uno libre.",
+   "Perdone, ¿va a tardar mucho?",
+   "Ya queda menos.",
+   "Recién limpia.",
+   "¡No la toques!",
+   "¡Otra vez!",
+   "Así, sí."
   ]
  ],
- "elfoj": [
+ "elfok": [
   "Chico español joven con acento de España, voz aguda, alegre y un poco ingenua. Dicción muy clara, ritmo ágil y natural, grabación de estudio limpia.",
   [
-   "Jefe, ¿y dónde cenamos?",
-   "Un minuto.",
-   "Jefe, doscientos catorce avisos.",
-   "Es usted.",
-   "Siempre es usted.",
-   "Harina, la que pida.",
-   "Pues queda bien."
+   "¡Papá Noel! ¿Qué me has traído?",
+   "¿Y mi regalo?",
+   "Jefe, no me puedo mover.",
+   "Quien encuentre el haba, paga el roscón.",
+   "¿A quién le ha tocado?",
+   "Jefe, es un muñeco de nieve."
   ]
  ],
- "renok": [
+ "renol": [
   "Hombre español de mediana edad con acento de España, voz grave de cuñado sabelotodo, muy seguro de sí mismo. Comedia seca, dicción muy clara, grabación limpia.",
   [
-   "¿Cuánto tarda en decir que es eléctrico?",
-   "Un segundo.",
-   "Hoy no cenamos.",
-   "Lleva diez minutos encendido.",
-   "¿Y ese ruido?"
+   "Abre, que le miro el motor.",
+   "¡Te han robado el motor!",
+   "Pues lo han dejado muy limpio.",
+   "¿Y esto para qué es?",
+   "¿Y esto otro?"
   ]
  ],
- "pavoj": [
+ "pavok": [
   "Hombre español joven con acento de España, voz clara y socarrona, de camarero gracioso. Habla normal y claro, comedia seca, grabación de estudio limpia.",
   [
-   "¿Qué esperabas?",
-   "Ideas para cenar, en recetas de er fráier punto com.",
-   "El mío también.",
-   "Buenos días.",
-   "Más.",
-   "Con las cantidades, en recetas de er fráier punto com."
-  ]
- ],
- "cochej": [
-  "Voz de mujer española, asistente de navegador de coche. Tono neutro, amable y muy educado, ritmo pausado, dicción perfecta, grabación de estudio limpia.",
-  [
-   "Presta atención a la carretera.",
-   "No me mires a mí.",
-   "Tú tampoco."
+   "¿Me dejas el taladro? Mañana te lo devuelvo.",
+   "¿Qué taladro?",
+   "No.",
+   "No.",
+   "Ya está. Espera, que quema.",
+   "Paga usted.",
+   "El roscón, en recetas de er fráier punto com."
   ]
  ]
 }
