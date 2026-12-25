@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 26.5
-LINEAS = []
+LINEAS = [('noelt', 6.93, 7.82, 1.6), ('renol', 6.05, 7.31, 3.1), ('noelt', 8.22, 9.15, 5.6), ('renol', 7.69, 8.54, 9.2), ('noelt', 9.44, 10.15, 11.5), ('noelt', 11.0, 12.1, 13.6), ('noelq', 12.2, 15.43, 20.5)]
 PL = [('A', 0, 2.8), ('B', 2.8, 5.4), ('C', 5.4, 7.4), ('D', 7.4, 9.0), ('E', 9.0, 11.2), ('F', 11.2, 13.0), ('G', 13.0, 16.0), ('H', 16.0, 20.2), ('I', 20.2, 26.5)]
 T1_ = 4.7; T2_ = 10.5; T3_ = 18.3   # los tres toques
 if __name__ == '__main__' or 'bpy' in sys.modules:

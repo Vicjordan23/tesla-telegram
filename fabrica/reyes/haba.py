@@ -2,7 +2,7 @@
 import sys, os, json, math
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
 DUR = 27.0
-LINEAS = []
+LINEAS = [('elfok', 5.94, 8.31, 0.6), ('elfok', 8.74, 10.05, 11.2), ('noels', 9.55, 10.6, 13.0), ('pavok', 8.19, 9.2, 18.8), ('pavok', 10.05, 14.08, 21.1)]
 PL = [('A', 0, 3.6), ('B', 3.6, 6.2), ('C', 6.2, 8.8), ('D', 8.8, 10.8), ('E', 10.8, 12.8), ('F', 12.8, 14.8), ('G', 14.8, 18.0), ('H', 18.0, 20.8), ('I', 20.8, 27.0)]
 CRAC = 7.1; GLUP = 9.7; HIPO = (15.4, 16.2, 17.0)
 if __name__ == '__main__' or 'bpy' in sys.modules:
@@ -60,5 +60,6 @@ if __name__ == '__main__' or 'bpy' in sys.modules:
         for n, r in (('noel', P), ('elfo', E)):
             if not r.todo[1].hide_render: q = r.c.matrix_world; d['h' + n] = [q @ V((x, -.12, z)) for x in (-.21, .21) for z in (-.04, .38)]
         if not BU.hide_render: q = P.c.matrix_world; d['haba'] = [q @ V((.100 + x, -.17, .105 + z)) for x in (-.05, .05) for z in (-.045, .045)]
+        if not HB.children[0].hide_render: d['habap'] = [HB.matrix_world @ V((x, 0, z)) for x in (-.04, .04) for z in (-.03, .03)]
         return recuadros(d)
     if __name__ == '__main__': dibuja(aplica, cajas, sys.argv[1:6])
