@@ -67,7 +67,7 @@
  "dia-2026-12-21-2-B0FDWXKT1B": {
   "fecha": "2026-12-21T18:01:00+00:00",
   "facebook": 207,
-  "instagram": 136
+  "instagram": 137
  },
  "dia-2026-12-21-3-B0C383D57C": {
   "fecha": "2026-12-21T20:01:00+00:00",
@@ -77,7 +77,7 @@
  "dia-2026-12-22-1-B0F2SDBMYK": {
   "fecha": "2026-12-22T12:01:00+00:00",
   "facebook": 210,
-  "instagram": 123
+  "instagram": 124
  },
  "dia-2026-12-22-2-B0H36TQKXN": {
   "fecha": "2026-12-22T18:02:00+00:00",
@@ -92,12 +92,12 @@
  "dia-2026-12-23-1-ESPACIO": {
   "fecha": "2026-12-23T12:01:00+00:00",
   "facebook": 248,
-  "instagram": 141
+  "instagram": 142
  },
  "dia-2026-12-23-2-B0FC21DNGX": {
   "fecha": "2026-12-23T18:01:00+00:00",
   "facebook": 230,
-  "instagram": 113
+  "instagram": 114
  },
  "dia-2026-12-23-3-B0DJTYBY2W": {
   "fecha": "2026-12-23T20:01:00+00:00",
@@ -106,8 +106,8 @@
  },
  "dia-2026-12-24-1-ESPACIO": {
   "fecha": "2026-12-24T12:02:00+00:00",
-  "facebook": 251,
-  "instagram": 150
+  "facebook": 252,
+  "instagram": 151
  },
  "dia-2026-12-24-2-B0FC21DNGX": {
   "fecha": "2026-12-24T18:01:00+00:00",
@@ -116,7 +116,7 @@
  },
  "dia-2026-12-24-3-B0DJTYBY2W": {
   "fecha": "2026-12-24T20:09:00+00:00",
-  "facebook": 212,
+  "facebook": 213,
   "instagram": 123
  },
  "dia-2026-12-25-1-ESPACIO": {
@@ -127,17 +127,37 @@
  "dia-2026-12-25-2-B0BQR4CLCF": {
   "fecha": "2026-12-25T18:01:00+00:00",
   "facebook": 227,
-  "instagram": 202
+  "instagram": 212
  },
  "dia-2026-12-25-3-B0FC21DNGX": {
   "fecha": "2026-12-25T20:01:00+00:00",
   "facebook": 242,
-  "instagram": 135
+  "instagram": 140
+ },
+ "dia-2026-12-26-1-DUDA": {
+  "fecha": "2026-12-26T12:03:00+00:00",
+  "facebook": 252,
+  "instagram": 117
+ },
+ "dia-2026-12-26-2-ESPACIO": {
+  "fecha": "2026-12-26T18:02:00+00:00",
+  "facebook": 1,
+  "instagram": 114
+ },
+ "dia-2026-12-26-3-B0FPKQPNN7": {
+  "fecha": "2026-12-26T20:02:00+00:00",
+  "facebook": 85,
+  "instagram": 19
  },
  "espacio-2026-12-22": {
   "fecha": "2026-12-22T10:01:00+00:00",
   "facebook": 237,
-  "instagram": 161
+  "instagram": 162
+ },
+ "video-bromas-chollesla": {
+  "fecha": "2026-12-26T17:02:00+00:00",
+  "facebook": 280,
+  "instagram": 193
  },
  "video-centinela": {
   "fecha": "2026-12-24T10:01:00+00:00",
@@ -147,6 +167,6 @@
  "video-navidad-chollesla": {
   "fecha": "2026-12-25T17:01:00+00:00",
   "facebook": 175,
-  "instagram": 180
+  "instagram": 190
  }
 }
