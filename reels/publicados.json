@@ -1982,6 +1982,47 @@
       "estado": "publicado",
       "fecha": "2026-12-25 17:03 UTC",
       "id": "2281"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 17:32 UTC",
+      "id": "18122737516821058"
+    }
+  },
+  "dia-2026-12-25-2-B0BQR4CLCF": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 18:01 UTC",
+      "id": "1727566745769716",
+      "comentario": "ok"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 18:03 UTC",
+      "id": "18015865892771553"
+    },
+    "telegram": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 18:03 UTC",
+      "id": "2284"
+    }
+  },
+  "dia-2026-12-25-3-B0FC21DNGX": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 20:01 UTC",
+      "id": "1606921718143197",
+      "comentario": "ok"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 20:03 UTC",
+      "id": "17874185490641718"
+    },
+    "telegram": {
+      "estado": "publicado",
+      "fecha": "2026-12-25 20:03 UTC",
+      "id": "2289"
     }
   }
 }
