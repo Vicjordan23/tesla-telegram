@@ -2043,5 +2043,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-atento-chollesla",
+    "desde": "2027-01-03 18:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-atento-chollesla.mp4",
+    "facebook": "—Presta atención a la carretera.\n—¿Qué dice?\n—Presta atención a la carretera 👀\n\nY no me mires a mí.\n\n🌐 Todo para tu Tesla en https://chollesla.es/?utm_source=facebook&utm_medium=reel&utm_campaign=video-atento-chollesla\n📢 Telegram: https://t.me/chollesla\n\nMándaselo a quien también le riñe el coche.\n\nAnimación 3D con voces creadas con IA.\n#autopilot #PapáNoel #humor #Tesla #humor",
+    "instagram": "—Presta atención a la carretera.\n—¿Qué dice?\n—Presta atención a la carretera 👀\n\nY no me mires a mí.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien también le riñe el coche.\n\nAnimación 3D con voces creadas con IA.\n#autopilot #PapáNoel #humor #Tesla #humor",
+    "tiktok": "—Presta atención a la carretera.\n—¿Qué dice?\n—Presta atención a la carretera 👀\n\nY no me mires a mí.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien también le riñe el coche.\n\nAnimación 3D con voces creadas con IA.\n#autopilot #PapáNoel #humor #Tesla #humor",
+    "telegram": {
+      "texto": "👀 «Presta atención a la carretera»\n\nMira la pantalla para leer el aviso. Y le vuelve a reñir.\n\nMándaselo a quien también le riñe el coche.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=%F0%9F%91%80%20%C2%ABPresta%20atenci%C3%B3n%20a%20la%20carretera%C2%BB"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=reel&utm_campaign=video-atento-chollesla"
+        ]
+      ]
+    }
   }
 ]
