@@ -2022,5 +2022,26 @@
       "hablado": "Si los reflejos del sol en el coche te molestan, mira esto.",
       "pantalla": "EVITA REFLEJOS AL CONDUCIR"
     }
+  },
+  {
+    "id": "video-avisos-chollesla",
+    "desde": "2027-01-02 18:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-avisos-chollesla.mp4",
+    "facebook": "El Centinela tiene 214 avisos 🚨\n\n«¡Un ladrón! Ponlo». Pues no.\n\n🌐 Todo para tu Tesla en https://chollesla.es/?utm_source=facebook&utm_medium=reel&utm_campaign=video-avisos-chollesla\n📢 Telegram: https://t.me/chollesla\n\nMándaselo a quien está enamorado de su coche.\n\nAnimación 3D con voces creadas con IA.\n#modocentinela #PapáNoel #humor #Tesla #humor",
+    "instagram": "El Centinela tiene 214 avisos 🚨\n\n«¡Un ladrón! Ponlo». Pues no.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien está enamorado de su coche.\n\nAnimación 3D con voces creadas con IA.\n#modocentinela #PapáNoel #humor #Tesla #humor",
+    "tiktok": "El Centinela tiene 214 avisos 🚨\n\n«¡Un ladrón! Ponlo». Pues no.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien está enamorado de su coche.\n\nAnimación 3D con voces creadas con IA.\n#modocentinela #PapáNoel #humor #Tesla #humor",
+    "telegram": {
+      "texto": "🚨 214 avisos del Centinela. ¡Un ladrón!\n\nMira bien quién sale en todos.\n\nMándaselo a quien está enamorado de su coche.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=%F0%9F%9A%A8%20214%20avisos%20del%20Centinela.%20%C2%A1Un%20ladr%C3%B3n%21"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=reel&utm_campaign=video-avisos-chollesla"
+        ]
+      ]
+    }
   }
 ]
