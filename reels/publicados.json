@@ -2024,5 +2024,72 @@
       "fecha": "2026-12-25 20:03 UTC",
       "id": "2289"
     }
+  },
+  "dia-2026-12-26-1-DUDA": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-26 12:03 UTC",
+      "id": "4245893595544187",
+      "comentario": "ok"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-26 12:04 UTC",
+      "id": "18198087343408432"
+    }
+  },
+  "video-bromas-chollesla": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-26 17:02 UTC",
+      "id": "1502156555432554",
+      "comentario": "ok"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-26 17:03 UTC",
+      "id": "18007189842032533"
+    },
+    "telegram": {
+      "estado": "publicado",
+      "fecha": "2026-12-26 17:04 UTC",
+      "id": "2317"
+    }
+  },
+  "dia-2026-12-26-2-ESPACIO": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-26 18:02 UTC",
+      "id": "1143308345356890",
+      "comentario": "ok"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-26 18:03 UTC",
+      "id": "17956818567353907"
+    },
+    "telegram": {
+      "estado": "publicado",
+      "fecha": "2026-12-26 18:03 UTC",
+      "id": "2320"
+    }
+  },
+  "dia-2026-12-26-3-B0FPKQPNN7": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-26 20:02 UTC",
+      "id": "1187280240563238",
+      "comentario": "ok"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-26 20:03 UTC",
+      "id": "18039456305910317"
+    },
+    "telegram": {
+      "estado": "publicado",
+      "fecha": "2026-12-26 20:03 UTC",
+      "id": "2325"
+    }
   }
 }
