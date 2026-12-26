@@ -2064,5 +2064,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-robado-chollesla",
+    "desde": "2027-01-04 18:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-robado-chollesla.mp4",
+    "facebook": "—Abre, que le miro el motor.\n—¡Te han robado el motor! 😱\n\nEso es el maletero.\n\n🌐 Todo para tu Tesla en https://chollesla.es/?utm_source=facebook&utm_medium=reel&utm_campaign=video-robado-chollesla\n📢 Telegram: https://t.me/chollesla\n\nMándaselo a quien aún busca el motor.\n\nAnimación 3D con voces creadas con IA.\n#maleterodelantero #PapáNoel #humor #Tesla #humor",
+    "instagram": "—Abre, que le miro el motor.\n—¡Te han robado el motor! 😱\n\nEso es el maletero.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien aún busca el motor.\n\nAnimación 3D con voces creadas con IA.\n#maleterodelantero #PapáNoel #humor #Tesla #humor",
+    "tiktok": "—Abre, que le miro el motor.\n—¡Te han robado el motor! 😱\n\nEso es el maletero.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien aún busca el motor.\n\nAnimación 3D con voces creadas con IA.\n#maleterodelantero #PapáNoel #humor #Tesla #humor",
+    "telegram": {
+      "texto": "😱 «¡Te han robado el motor!»\n\nEl experto ha abierto el capó de un eléctrico. Y ha puesto un cartel.\n\nMándaselo a quien aún busca el motor.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=%F0%9F%98%B1%20%C2%AB%C2%A1Te%20han%20robado%20el%20motor%21%C2%BB"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=reel&utm_campaign=video-robado-chollesla"
+        ]
+      ]
+    }
   }
 ]
