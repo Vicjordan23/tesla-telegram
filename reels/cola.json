@@ -2085,5 +2085,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-huella-chollesla",
+    "desde": "2027-01-05 18:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-huella-chollesla.mp4",
+    "facebook": "«¡No la toques!» 👆\n\nLa pantalla recién limpia ha durado tres segundos.\n\n🌐 Todo para tu Tesla en https://chollesla.es/?utm_source=facebook&utm_medium=reel&utm_campaign=video-huella-chollesla\n📢 Telegram: https://t.me/chollesla\n\nMándaselo a quien toca la pantalla con los dedos llenos de grasa.\n\nAnimación 3D con voces creadas con IA.\n#pantalla #PapáNoel #humor #Tesla #humor",
+    "instagram": "«¡No la toques!» 👆\n\nLa pantalla recién limpia ha durado tres segundos.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien toca la pantalla con los dedos llenos de grasa.\n\nAnimación 3D con voces creadas con IA.\n#pantalla #PapáNoel #humor #Tesla #humor",
+    "tiktok": "«¡No la toques!» 👆\n\nLa pantalla recién limpia ha durado tres segundos.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien toca la pantalla con los dedos llenos de grasa.\n\nAnimación 3D con voces creadas con IA.\n#pantalla #PapáNoel #humor #Tesla #humor",
+    "telegram": {
+      "texto": "👆 «¡No la toques!»\n\nLe ha envuelto las manos para que no manche la pantalla. No ha sido suficiente.\n\nMándaselo a quien toca la pantalla con los dedos llenos de grasa.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=%F0%9F%91%86%20%C2%AB%C2%A1No%20la%20toques%21%C2%BB"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=reel&utm_campaign=video-huella-chollesla"
+        ]
+      ]
+    }
   }
 ]
