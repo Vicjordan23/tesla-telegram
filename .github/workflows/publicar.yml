@@ -121,3 +121,16 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           GUARDAR_GIT: "1"
         run: python3 publicar_carrusel.py
+      # 27/12/2026: apunta los suscriptores de Telegram cuando cambian, para saber qué publicación los trae.
+      - name: Apuntar los suscriptores de Telegram
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          git pull --rebase --autostash -q
+          python3 suscriptores.py
+          git add reels/suscriptores.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Suscriptores de Telegram"
+          for i in 1 2 3; do git push -q && exit 0; sleep $((i * 5)); git pull --rebase -q; done
+          exit 1
