@@ -2091,5 +2091,72 @@
       "fecha": "2026-12-26 20:03 UTC",
       "id": "2325"
     }
+  },
+  "dia-2026-12-27-1-WEB": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-27 12:02 UTC",
+      "id": "2167752167183455",
+      "comentario": "ok"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-27 12:03 UTC",
+      "id": "17996393756865454"
+    }
+  },
+  "video-perro-chollesla": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-27 17:32 UTC",
+      "id": "2233344423919201",
+      "comentario": "ok"
+    },
+    "telegram": {
+      "estado": "publicado",
+      "fecha": "2026-12-27 17:34 UTC",
+      "id": "2353"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-27 17:56 UTC",
+      "id": "18089535398337026"
+    }
+  },
+  "dia-2026-12-27-2-ESPACIO": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-27 17:54 UTC",
+      "id": "1879955213132854",
+      "comentario": "ok"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-27 17:55 UTC",
+      "id": "17924537979466407"
+    },
+    "telegram": {
+      "estado": "publicado",
+      "fecha": "2026-12-27 18:02 UTC",
+      "id": "2355"
+    }
+  },
+  "dia-2026-12-27-3-B0FC21DNGX": {
+    "facebook": {
+      "estado": "publicado",
+      "fecha": "2026-12-27 20:02 UTC",
+      "id": "3066368493743235",
+      "comentario": "ok"
+    },
+    "instagram": {
+      "estado": "publicado",
+      "fecha": "2026-12-27 20:03 UTC",
+      "id": "18063343772808027"
+    },
+    "telegram": {
+      "estado": "publicado",
+      "fecha": "2026-12-27 20:03 UTC",
+      "id": "2361"
+    }
   }
 }
