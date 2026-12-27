@@ -119,3 +119,16 @@ def rasca(d=.35): t = T(d); return np.tanh(3 * np.sin(2 * np.pi * np.cumsum(420 
 def taladrada(d): t = T(d); f = 95 * np.minimum(1, t / .25) * (1 - .14 * np.sin(np.pi * t / d)); ph = np.cumsum(f) / SR; return np.tanh(1.6 * (np.sin(2 * np.pi * ph) + .7 * np.sin(4 * np.pi * ph) + .6 * np.sin(14 * np.pi * ph) + .35 * np.sin(22 * np.pi * ph))) * .5 * np.minimum(1, np.minimum(t / .03, (d - t) / .05)) + filtro(ruido(d), 900, 7000) * .10 * np.minimum(1, t / .3)
 def calambre(d=.4): t = T(d); return (np.sign(np.sin(2 * np.pi * 100 * t)) * .5 + filtro(ruido(d), 1500, 12000) * .5) * (.4 + .6 * (np.sin(2 * np.pi * 23 * t) > -.2)) * np.minimum(1, (d - t) / .03)
 def apagon(d=1.2): t = T(d); return np.sin(2 * np.pi * np.cumsum(220 * np.exp(-t * 2.6) + 24) / SR) * np.exp(-t * 1.6) + .4 * np.sin(2 * np.pi * np.cumsum(440 * np.exp(-t * 2.6) + 48) / SR) * np.exp(-t * 2.2)
+
+
+def temas(mus, al=None):
+    """trozos de música que se repiten en los reels: (tema, banda, pasos, trompa, susto)"""
+    al = al or seq(JINGLE)
+    tema = lambda a, d, bp, g=1., al=al: [pon(mus, seg(midi([(x, y * .4, n + o) for x, y, n in al], p, bp, 95), d), a, k * g) for p, o, k in ((58, -24, .20), (45, 0, .28))]
+    banda = lambda a, d, bp, g=1.: [pon(mus, seg(midi([(x, y * .4, n + o) for x, y, n in al], p, bp, 104), d), a, k * g) for p, o, k in ((58, -24, .20), (45, 0, .28), (73, 12, .12))]
+    pasos = lambda t, n, k=.28, g=.26: pon(mus, seg(midi([(i, .3, m) for i, m in enumerate(((43, 50, 46, 50, 43, 51, 44, 50) * 4)[:n])], 45, 150, 92), n * .4 + .2), t, g)
+    trompa = lambda t, g=.13: pon(mus, seg(midi([(0, .3, 55), (.3, .3, 55), (.6, 1.4, 51)], 61, 130, 110), 1.1), t, g)
+    susto = lambda t, d=2., g=.2: pon(mus, seg(midi([(0, 5, 38), (0, 5, 45), (0, 5, 39)], 44, 60, 82), d), t, g)
+    return tema, banda, pasos, trompa, susto
+def sierra(d=.21): t = T(d); return filtro(ruido(d), 900, 5200) * np.sin(np.pi * t / d) * (.7 + .3 * np.sin(2 * np.pi * 95 * t))
+def chirrido(f=1500, d=.24): t = T(d); return np.sin(2 * np.pi * np.cumsum(f + 420 * np.sin(np.pi * t / d) + 60 * np.sin(2 * np.pi * 37 * t)) / SR) * np.sin(np.pi * t / d) ** .7 + filtro(ruido(d), 800, 3500) * np.sin(np.pi * t / d) * .25

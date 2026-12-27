@@ -2157,5 +2157,26 @@
       "hablado": "Si te da miedo rayar la pantalla del coche, mira esto.",
       "pantalla": "QUE NO SE RAYE LA PANTALLA"
     }
+  },
+  {
+    "id": "video-movil-chollesla",
+    "desde": "2027-01-06 18:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-movil-chollesla.mp4",
+    "facebook": "«¿Llaves? Abre con el móvil» 📱\n\n1 %…\n\n🌐 Todo para tu Tesla en https://chollesla.es/?utm_source=facebook&utm_medium=reel&utm_campaign=video-movil-chollesla\n📢 Telegram: https://t.me/chollesla\n\nMándaselo a quien siempre va con el móvil al 1 %.\n\nAnimación 3D con voces creadas con IA.\n#llave #PapáNoel #humor #Tesla #humor",
+    "instagram": "«¿Llaves? Abre con el móvil» 📱\n\n1 %…\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien siempre va con el móvil al 1 %.\n\nAnimación 3D con voces creadas con IA.\n#llave #PapáNoel #humor #Tesla #humor",
+    "tiktok": "«¿Llaves? Abre con el móvil» 📱\n\n1 %…\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien siempre va con el móvil al 1 %.\n\nAnimación 3D con voces creadas con IA.\n#llave #PapáNoel #humor #Tesla #humor",
+    "telegram": {
+      "texto": "📱 «¿Llaves? Abre con el móvil»\n\nEl móvil, al 1 %. ¿Y la tarjeta? Dentro.\n\nMándaselo a quien siempre va con el móvil al 1 %.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=%F0%9F%93%B1%20%C2%AB%C2%BFLlaves%3F%20Abre%20con%20el%20m%C3%B3vil%C2%BB"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=reel&utm_campaign=video-movil-chollesla"
+        ]
+      ]
+    }
   }
 ]
