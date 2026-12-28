@@ -1,5 +1,5 @@
 {
- "f": "2026-12-27",
+ "f": "2026-12-28",
  "h": "09:03",
  "items": [
   {
@@ -28,15 +28,6 @@
    "ref": "pvpr",
    "flash": true,
    "fin": "2027-01-02T23:00:00Z"
-  },
-  {
-   "asin": "B0FPKQPNN7",
-   "ahora": 2660,
-   "antes": 3129,
-   "pct": 15,
-   "ref": "antes",
-   "flash": false,
-   "fin": ""
   },
   {
    "asin": "B0C383D57C",
