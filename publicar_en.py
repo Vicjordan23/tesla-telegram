@@ -90,7 +90,7 @@ def main():
         return
     productos = json.loads((ps.AQUI / "productos.json").read_text(encoding="utf-8"))
     productos = productos if isinstance(productos, list) else list(productos.values())
-    por_asin = {p["asin"]: p for p in productos if p.get("asin") and not p.get("pausado")}
+    por_asin = {p["asin"]: p for p in productos if p.get("asin") and not p.get("pausado") and not p.get("soloWeb")}
     ofertas = [dict(o, asin=a) for a, o in ps.ofertas_de_hoy().items()
                if a in por_asin and o.get("antes", 0) > o.get("ahora", 0)]
     catalogo = []

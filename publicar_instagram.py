@@ -174,7 +174,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     args = set(sys.argv[1:])
     productos = json.loads((AQUI / "productos.json").read_text(encoding="utf-8"))
-    productos = con_precio([p for p in productos if not p.get("pausado")])
+    productos = con_precio([p for p in productos if not p.get("pausado") and not p.get("soloWeb")])
     if "--forzar" not in args and not os.environ.get("PRODUCTO_FORZADO") and not dentro_de_ventana(os.environ.get("VENTANA", "")):
         print("Fuera de la ventana horaria; no se publica.")
         return

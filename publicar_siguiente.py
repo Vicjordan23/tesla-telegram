@@ -449,7 +449,7 @@ def main():
         if os.environ.get(k):
             env[k] = os.environ[k]
     productos = json.loads((AQUI / "productos.json").read_text(encoding="utf-8"))
-    productos = con_precio([p for p in productos if not p.get("pausado")])
+    productos = con_precio([p for p in productos if not p.get("pausado") and not p.get("soloWeb")])
     token, chat = env.get("TELEGRAM_BOT_TOKEN", ""), env.get("TELEGRAM_CHAT_ID", "")
 
     if "--aviso" in args:
