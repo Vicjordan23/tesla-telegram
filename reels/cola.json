@@ -2229,5 +2229,26 @@
       "hablado": "Si tienes el Tesla Model 3 Highland, esto es para ti.",
       "pantalla": "PARA TU TESLA MODEL 3"
     }
+  },
+  {
+    "id": "video-muse-chollesla-2026-12-28",
+    "desde": "2026-12-28 20:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-muse-chollesla-2026-12-28.mp4",
+    "facebook": "El coche ha avisado de que había alguien.\n\nY sí, había alguien.\n\n🌐 Accesorios para tu Tesla, con el precio del día: https://chollesla.es/?utm_source=facebook&utm_medium=reel&utm_campaign=video-muse-chollesla-2026-12-28\n📢 Telegram: https://t.me/chollesla\n\nMándaselo a quien tiene un gato así.\n\nAnimación 3D y voces creadas con IA.\n#gato #modocentinela #Tesla #humor",
+    "instagram": "El coche ha avisado de que había alguien.\n\nY sí, había alguien.\n\n🌐 Accesorios para tu Tesla, con el precio del día: chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien tiene un gato así.\n\nAnimación 3D y voces creadas con IA.\n#gato #modocentinela #Tesla #humor",
+    "tiktok": "El coche ha avisado de que había alguien.\n\nY sí, había alguien.\n\n🌐 Accesorios para tu Tesla, con el precio del día: chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien tiene un gato así.\n\nAnimación 3D y voces creadas con IA.\n#gato #modocentinela #Tesla #humor",
+    "telegram": {
+      "texto": "El coche ha avisado de que había alguien.\n\nY sí, había alguien.\n\nMándaselo a quien tiene un gato así.\n\nAnimación 3D y voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=El%20coche%20ha%20avisado%20de%20que%20hab%C3%ADa%20alguien."
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=reel&utm_campaign=video-muse-chollesla-2026-12-28"
+        ]
+      ]
+    }
   }
 ]
