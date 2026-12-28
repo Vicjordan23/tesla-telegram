@@ -2250,5 +2250,47 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-aparca-chollesla",
+    "desde": "2026-12-29 10:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-aparca-chollesla.mp4",
+    "facebook": "«Mira. Aparca solo» 🅿️\n\nAl milímetro. ¿Y cómo salimos?\n\n🌐 Todo para tu Tesla en https://chollesla.es/?utm_source=facebook&utm_medium=reel&utm_campaign=video-aparca-chollesla\n📢 Telegram: https://t.me/chollesla\n\nMándaselo a quien nunca aparca a la primera.\n\nAnimación 3D con voces creadas con IA.\n#aparcar #PapáNoel #humor #Tesla #humor",
+    "instagram": "«Mira. Aparca solo» 🅿️\n\nAl milímetro. ¿Y cómo salimos?\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien nunca aparca a la primera.\n\nAnimación 3D con voces creadas con IA.\n#aparcar #PapáNoel #humor #Tesla #humor",
+    "tiktok": "«Mira. Aparca solo» 🅿️\n\nAl milímetro. ¿Y cómo salimos?\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien nunca aparca a la primera.\n\nAnimación 3D con voces creadas con IA.\n#aparcar #PapáNoel #humor #Tesla #humor",
+    "telegram": {
+      "texto": "🅿️ «Mira. Aparca solo»\n\nHa quedado perfecto. Llevan tres días sin poder salir.\n\nMándaselo a quien nunca aparca a la primera.\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=%F0%9F%85%BF%EF%B8%8F%20%C2%ABMira.%20Aparca%20solo%C2%BB"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=reel&utm_campaign=video-aparca-chollesla"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "video-limpia-chollesla",
+    "desde": "2026-12-30 10:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-limpia-chollesla.mp4",
+    "facebook": "—Jefe, que no llueve.\n—Es automático 🌨️\n\nLuego empieza a nevar, y se para.\n\n🌐 Todo para tu Tesla en https://chollesla.es/?utm_source=facebook&utm_medium=reel&utm_campaign=video-limpia-chollesla\n📢 Telegram: https://t.me/chollesla\n\nMándaselo a quien tiene limpias «automáticos».\n\nAnimación 3D con voces creadas con IA.\n#limpiaparabrisas #PapáNoel #humor #Tesla #humor",
+    "instagram": "—Jefe, que no llueve.\n—Es automático 🌨️\n\nLuego empieza a nevar, y se para.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien tiene limpias «automáticos».\n\nAnimación 3D con voces creadas con IA.\n#limpiaparabrisas #PapáNoel #humor #Tesla #humor",
+    "tiktok": "—Jefe, que no llueve.\n—Es automático 🌨️\n\nLuego empieza a nevar, y se para.\n\n🌐 Todo para tu Tesla en chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien tiene limpias «automáticos».\n\nAnimación 3D con voces creadas con IA.\n#limpiaparabrisas #PapáNoel #humor #Tesla #humor",
+    "telegram": {
+      "texto": "🌨️ «Jefe, que no llueve». «Es automático»\n\nCuando por fin nieva, el limpiaparabrisas se toma un descanso.\n\nMándaselo a quien tiene limpias «automáticos».\n\nAnimación 3D con voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=%F0%9F%8C%A8%EF%B8%8F%20%C2%ABJefe%2C%20que%20no%20llueve%C2%BB.%20%C2%ABEs%20autom%C3%A1tico%C2%BB"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/?utm_source=telegram&utm_medium=reel&utm_campaign=video-limpia-chollesla"
+        ]
+      ]
+    }
   }
 ]
