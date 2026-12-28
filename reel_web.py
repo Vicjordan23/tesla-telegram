@@ -47,7 +47,7 @@ def elegir(hoy, productos, fotos, stock):
     n, salida = semana(hoy), []
     for k in range(len(TIPOS)):
         palabra, patron = TIPOS[(n * 3 + k) % len(TIPOS)]
-        lista = [p for p in productos if re.search(patron, p["titulo"], re.I) and p["asin"] in fotos and not p.get("pausado")
+        lista = [p for p in productos if re.search(patron, p["titulo"], re.I) and p["asin"] in fotos and not p.get("pausado") and not p.get("soloWeb")
                  and stock.get(p["asin"], {}).get("t", "IN_STOCK") == "IN_STOCK"]
         if len(lista) >= 2:
             salida.append((palabra, [lista[(n * 2 + j) % len(lista)] for j in range(2)]))

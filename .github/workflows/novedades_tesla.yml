@@ -1,0 +1,29 @@
+name: Novedades de Amazon (Tesla)
+
+# 28/12/2026 (Vic): accesorios de cada versión del coche, para ver qué falta en chollesla.es.
+# Solo lee Amazon; el resultado queda como artefacto «novedades».
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [novedades_tesla.py]
+
+permissions:
+  contents: read
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar
+        env:
+          CREATORS_API_CREDENTIAL_ID: ${{ secrets.CREATORS_API_CREDENTIAL_ID }}
+          CREATORS_API_CREDENTIAL_SECRET: ${{ secrets.CREATORS_API_CREDENTIAL_SECRET }}
+        run: python3 -u novedades_tesla.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: novedades
+          path: novedades_tesla.json
+          retention-days: 30

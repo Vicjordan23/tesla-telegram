@@ -27,7 +27,7 @@ def calcular(productos, precios, stock, hoy, ahora_iso):
     for p in productos:
         a = p["asin"]
         pr = precios.get(a)
-        if p.get("pausado") or not pr or pr.get("f") != hoy:
+        if p.get("pausado") or p.get("soloWeb") or not pr or pr.get("f") != hoy:
             continue
         ahora, info = pr["p"], items.get(a) or {}
         ref = info.get("ref") or {}

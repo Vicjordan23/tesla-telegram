@@ -22,7 +22,7 @@ def _corto(t, n=58):
 
 def elegir():
     productos = json.loads((ps.AQUI / "productos.json").read_text(encoding="utf-8"))
-    productos = ps.con_precio([p for p in productos if not p.get("pausado")])
+    productos = ps.con_precio([p for p in productos if not p.get("pausado") and not p.get("soloWeb")])
     por_id = {p["asin"]: p for p in productos}
     elegidos, vistos = [], set()
     bajas = []
