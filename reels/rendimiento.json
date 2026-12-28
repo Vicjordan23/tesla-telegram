@@ -91,7 +91,7 @@
  },
  "dia-2026-12-23-1-ESPACIO": {
   "fecha": "2026-12-23T12:01:00+00:00",
-  "facebook": 248,
+  "facebook": 249,
   "instagram": 143
  },
  "dia-2026-12-23-2-B0FC21DNGX": {
@@ -126,7 +126,7 @@
  },
  "dia-2026-12-25-2-B0BQR4CLCF": {
   "fecha": "2026-12-25T18:01:00+00:00",
-  "facebook": 227,
+  "facebook": 229,
   "instagram": 218
  },
  "dia-2026-12-25-3-B0FC21DNGX": {
@@ -141,28 +141,33 @@
  },
  "dia-2026-12-26-2-ESPACIO": {
   "fecha": "2026-12-26T18:02:00+00:00",
-  "facebook": 2,
-  "instagram": 119
+  "facebook": 3,
+  "instagram": 121
  },
  "dia-2026-12-26-3-B0FPKQPNN7": {
   "fecha": "2026-12-26T20:02:00+00:00",
-  "facebook": 216,
-  "instagram": 125
+  "facebook": 221,
+  "instagram": 128
  },
  "dia-2026-12-27-1-WEB": {
   "fecha": "2026-12-27T12:02:00+00:00",
-  "facebook": 215,
-  "instagram": 145
+  "facebook": 217,
+  "instagram": 170
  },
  "dia-2026-12-27-2-ESPACIO": {
   "fecha": "2026-12-27T17:54:00+00:00",
-  "facebook": 0,
-  "instagram": 236
+  "facebook": 3,
+  "instagram": 378
  },
  "dia-2026-12-27-3-B0FC21DNGX": {
   "fecha": "2026-12-27T20:02:00+00:00",
-  "facebook": 38,
-  "instagram": 26
+  "facebook": 215,
+  "instagram": 87
+ },
+ "dia-2026-12-28-1-DUDA": {
+  "fecha": "2026-12-28T12:02:00+00:00",
+  "facebook": 259,
+  "instagram": 92
  },
  "espacio-2026-12-22": {
   "fecha": "2026-12-22T10:01:00+00:00",
@@ -171,13 +176,18 @@
  },
  "video-bromas-chollesla": {
   "fecha": "2026-12-26T17:02:00+00:00",
-  "facebook": 283,
+  "facebook": 287,
   "instagram": 356
  },
  "video-centinela": {
   "fecha": "2026-12-24T10:01:00+00:00",
-  "facebook": 302,
+  "facebook": 303,
   "instagram": 2178
+ },
+ "video-muse-chollesla-2026-12-28": {
+  "fecha": "2026-12-28T10:58:00+00:00",
+  "facebook": 271,
+  "instagram": 147
  },
  "video-navidad-chollesla": {
   "fecha": "2026-12-25T17:01:00+00:00",
@@ -186,7 +196,7 @@
  },
  "video-perro-chollesla": {
   "fecha": "2026-12-27T17:32:00+00:00",
-  "facebook": 217,
-  "instagram": 180
+  "facebook": 222,
+  "instagram": 217
  }
 }
