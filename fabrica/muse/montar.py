@@ -1,7 +1,7 @@
 """Pone nuestra marca a un reel de Muse: gancho, subtítulos, web, Telegram y cierre. No redibuja nada.
 
 Uso: montar.py <reel.json> <historia.mp4> <cierre.mp4 | -> <salida.mp4>
-El json es el de `ejemplos/datos-reel.json` del buzón, más «gancho_y» si el gancho taparía la cara (400 arriba, 1110 en el pecho). Con «-» en vez de cierre, alarga el último plano.
+El json es el de `ejemplos/datos-reel.json` del buzón, más «gancho_y» si el gancho taparía la cara (440 arriba, 1110 en el pecho). Con «-» en vez de cierre, alarga el último plano.
 """
 import json, os, subprocess, sys, tempfile
 from functools import lru_cache
@@ -60,10 +60,13 @@ def capas(d, dur, fin):
     """[(imagen, desde, hasta)]"""
     web, tg, color, sirve = MARCAS[d['web']]
     r = []
-    im, x = capa(); pastilla(x, web, 262, 44, (*color, 255), hueco=26); r.append((im, 0, dur))
+    im, x = capa()  # vic, 28/12: la web y el Telegram se ven todo el rato
+    pastilla(x, web, 236, 58, (*color, 255), hueco=28)
+    pastilla(x, 'Telegram: ' + tg, 322, 38, (41, 169, 235, 255), BLANCO, hueco=24)
+    r.append((im, 0, dur))
     im, x = capa()
     for i, l in enumerate(d['gancho']):
-        pastilla(x, l, d.get('gancho_y', 400) + i * 118, 76, (10, 10, 14, 235), AMARILLO if i else BLANCO)
+        pastilla(x, l, d.get('gancho_y', 440) + i * 118, 76, (10, 10, 14, 235), AMARILLO if i else BLANCO)
     r.append((im, 0, 3))
     for f in d['frases']:
         im, x = capa(); ls = lineas(x, f['texto'])
