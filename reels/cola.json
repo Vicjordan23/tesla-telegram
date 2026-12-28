@@ -2292,5 +2292,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-muse-chollesla-2026-12-29",
+    "desde": "2026-12-29 20:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-muse-chollesla-2026-12-29.mp4",
+    "facebook": "En la primera curva, la botella cruza el maletero ella sola.\n\nUn organizador, y cada cosa en su sitio. El vigilante va incluido.\n\n🌐 Accesorios para tu Tesla, con el precio del día: https://chollesla.es/comparativas/organizadores-maletero?utm_source=facebook&utm_medium=reel&utm_campaign=video-muse-chollesla-2026-12-29\n📢 Telegram: https://t.me/chollesla\n\nMándaselo a quien lleva el maletero hecho un caos.\n\nAnimación 3D y voces creadas con IA.\n#gato #tesla #maletero #Tesla #humor",
+    "instagram": "En la primera curva, la botella cruza el maletero ella sola.\n\nUn organizador, y cada cosa en su sitio. El vigilante va incluido.\n\n🌐 Accesorios para tu Tesla, con el precio del día: chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien lleva el maletero hecho un caos.\n\nAnimación 3D y voces creadas con IA.\n#gato #tesla #maletero #Tesla #humor",
+    "tiktok": "En la primera curva, la botella cruza el maletero ella sola.\n\nUn organizador, y cada cosa en su sitio. El vigilante va incluido.\n\n🌐 Accesorios para tu Tesla, con el precio del día: chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien lleva el maletero hecho un caos.\n\nAnimación 3D y voces creadas con IA.\n#gato #tesla #maletero #Tesla #humor",
+    "telegram": {
+      "texto": "En la primera curva, la botella cruza el maletero ella sola.\n\nUn organizador, y cada cosa en su sitio. El vigilante va incluido.\n\nMándaselo a quien lleva el maletero hecho un caos.\n\nAnimación 3D y voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=En%20la%20primera%20curva%2C%20la%20botella%20cruza%20el%20maletero%20ella%20sola."
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/comparativas/organizadores-maletero?utm_source=telegram&utm_medium=reel&utm_campaign=video-muse-chollesla-2026-12-29"
+        ]
+      ]
+    }
   }
 ]
