@@ -5,8 +5,10 @@ Busca con la Creators API (los más nuevos y los mejor valorados) y guarda noved
 características, marca, fecha de salida, puesto en ventas y fotos. Solo informa: no publica ni cambia nada.
 Lo lanza a mano el workflow «Novedades de Amazon (Recetas)», que lo deja como artefacto.
 Con --seccion busca ollas lentas y heladeras Ninja CREAMi en vez de freidoras.
+Con BUSQUEDAS="una cosa; otra cosa" busca solo eso (29/12/2026: productos para las guías que escribe Muse).
 """
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -37,7 +39,9 @@ SECCION = ["olla lenta", "olla de cocción lenta", "olla de cocción lenta progr
 
 def main():
     token, vistos, fallos = bp.obtener_token(), {}, 0
-    busquedas = [(q, orden) for q in (SECCION if "--seccion" in sys.argv else APARATOS + ACCESORIOS) for orden in ("NewestArrivals", "Relevance")]
+    propias = [q.strip() for q in os.environ.get("BUSQUEDAS", "").split(";") if q.strip()]
+    lista = propias or (SECCION if "--seccion" in sys.argv else APARATOS + ACCESORIOS)
+    busquedas = [(q, orden) for q in lista for orden in ("NewestArrivals", "Relevance")]
     for q, orden in busquedas:
         for pagina in (1, 2):
             cuerpo = {"partnerTag": TAG, "marketplace": bp.MARKET, "keywords": q, "searchIndex": "All", "itemCount": 10,
