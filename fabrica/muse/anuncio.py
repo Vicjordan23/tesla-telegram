@@ -96,7 +96,7 @@ def dentro(web, clip, tmp, salida):
             if e != 1:
                 foto = foto.resize((max(2, round(foto.width * e)), max(2, round(foto.height * e))))
             dx = (0 if ini == 0 else 1100 * (1 - k)) - 1300 * sale
-            im.paste(foto, (round(A / 2 - foto.width / 2 + dx), round(930 - foto.height / 2 + 10 * math.sin(t * 4))), foto)
+            im.paste(foto, (round(A / 2 - foto.width / 2 + dx), round(970 - foto.height / 2 + 10 * math.sin(t * 4))), foto)
         d = ImageDraw.Draw(im)
         for x, y, v, a, l, c in confeti:
             yy, q = (y + v * t) % (H + 80) - 40, a + t * 5
@@ -120,6 +120,9 @@ def main(datos, historia, clip, salida):
         ins = dentro(d['web'], clip, tmp, f'{tmp}/dentro.mp4')
         fin = total + ins
         d['frases'] = [{**f, 'desde': f['desde'] + ins, 'hasta': f['hasta'] + ins} if f['desde'] >= corte - .1 else {**f, 'hasta': min(f['hasta'], corte - .25)} for f in d['frases']]
+        for f in d['frases']:  # que no pisen la web en grande del final
+            if f['hasta'] > fin - 2.8:
+                f['y'] = 1330
         rotulos = capas(d, fin, fin)[:-1]  # sin el cierre de los reels antiguos
         web, tg, color, sirve = MARCAS[d['web']]
         im, x = capa()  # los últimos segundos, web y Telegram en grande

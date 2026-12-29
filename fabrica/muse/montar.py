@@ -67,11 +67,11 @@ def capas(d, dur, fin):
     im, x = capa()
     for i, l in enumerate(d['gancho']):
         pastilla(x, l, d.get('gancho_y', 440) + i * 118, 76, (10, 10, 14, 235), AMARILLO if i else BLANCO)
-    r.append((im, 0, 3))
+    r.append((im, 0, min([3, *(f['desde'] for f in d['frases'] if f['desde'] > 1)])))  # el gancho se quita al llegar la primera frase
     for f in d['frases']:
         im, x = capa(); ls = lineas(x, f['texto'])
         for i, l in enumerate(ls):
-            escrito(x, l, 1420 + (i - (len(ls) - 1) / 2) * 96, 80, (110, 240, 235, 255) if str(f.get('quien', '')).lower() == 'nilo' else AMARILLO)
+            escrito(x, l, f.get('y', 1420) + (i - (len(ls) - 1) / 2) * 96, 80, (110, 240, 235, 255) if str(f.get('quien', '')).lower() == 'nilo' else AMARILLO)
         r.append((im, f['desde'], min(f['hasta'] + .25, dur)))
     im, x = capa()
     escrito(x, sirve[0], 1130, 62, BLANCO); escrito(x, sirve[1], 1206, 62, BLANCO)
