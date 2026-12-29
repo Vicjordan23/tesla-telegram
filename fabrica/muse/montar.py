@@ -71,7 +71,7 @@ def capas(d, dur, fin):
     for f in d['frases']:
         im, x = capa(); ls = lineas(x, f['texto'])
         for i, l in enumerate(ls):
-            escrito(x, l, 1420 + (i - (len(ls) - 1) / 2) * 96, 80, AMARILLO)
+            escrito(x, l, 1420 + (i - (len(ls) - 1) / 2) * 96, 80, (110, 240, 235, 255) if str(f.get('quien', '')).lower() == 'nilo' else AMARILLO)
         r.append((im, f['desde'], min(f['hasta'] + .25, dur)))
     im, x = capa()
     escrito(x, sirve[0], 1130, 62, BLANCO); escrito(x, sirve[1], 1206, 62, BLANCO)
