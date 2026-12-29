@@ -1,6 +1,6 @@
 {
- "f": "2026-12-28",
- "h": "14:16",
+ "f": "2026-12-29",
+ "h": "09:04",
  "items": [
   {
    "asin": "B0FC21DNGX",
@@ -46,15 +46,6 @@
    "ref": "antes",
    "flash": false,
    "fin": ""
-  },
-  {
-   "asin": "B0F2SDBMYK",
-   "ahora": 9024,
-   "antes": 9999,
-   "pct": 10,
-   "ref": "antes",
-   "flash": true,
-   "fin": "2026-12-30T22:59:59Z"
   },
   {
    "asin": "B0FDWXKT1B",
