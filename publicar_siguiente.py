@@ -390,21 +390,47 @@ def ofertas_de_hoy():
     return {o["asin"]: o for o in d.get("items", [])}
 
 
+def rebajas_menores(productos, ofertas):
+    """Rebajas de hoy que no llegan a ofertas_dia.json (desde el 5 % y 1 €), la mayor primero. Mismos datos de Amazon: bajada_real."""
+    hoy = datetime.utcnow().strftime("%Y-%m-%d")
+    stock, precios = _json("stock_amazon.json"), _json("precios.json")
+    if stock.get("f") != hoy:
+        return []
+    lista = []
+    for p in productos:
+        a = p["asin"]
+        if a in ofertas or not (stock.get("items", {}).get(a) or {}).get("ref") or precios.get(a, {}).get("f") != hoy:
+            continue
+        b = bajada_real(p, datos_precio(p))
+        if b:
+            lista.append((-b["pct"], a))
+    return [a for _, a in sorted(lista)]
+
+
+def _franja(t):
+    return (t.hour * 60 + t.minute - 9 * 60 - 30) // 30
+
+
+def es_estreno(asin, ahora=None):
+    """La primera salida del día de una oferta es la única que suena; las repeticiones van en silencio."""
+    lista = list(ofertas_de_hoy())
+    return asin in lista and _franja(ahora or hora_madrid()) <= lista.index(asin)
+
+
 def chollo_de_la_franja(productos, ahora=None):
-    """Prioridad a los chollos del dia: desde las 9:30 salen uno detras de otro (el mayor primero) y de 19:00 a 22:00 se
-    repiten los mejores en franjas alternas. None = toca la rotacion normal."""
-    ofertas = ofertas_de_hoy()
-    ids = {p["asin"] for p in productos}
-    lista = [a for a in ofertas if a in ids]
-    if not lista:
+    """Prioridad a lo rebajado: desde las 9:30 salen las ofertas del día una detrás de otra (la mayor primero) y después, hasta
+    la noche, una franja de cada dos es una rebaja: primero las menores, que aún no han salido, y luego las ofertas otra vez.
+    Cada producto sale como mucho dos veces al día por esta vía (30/12/2026). None = toca la rotación normal."""
+    n = _franja(ahora or hora_madrid())
+    if n < 0:
         return None
-    t = ahora or hora_madrid()
-    n = (t.hour * 60 + t.minute - 9 * 60 - 30) // 30
-    if 0 <= n < len(lista):
-        return lista[n]
-    if 19 <= t.hour < 22 and t.minute < 30:
-        return lista[(t.hour - 19) % min(len(lista), 3)]
-    return None
+    ids = {p["asin"] for p in productos}
+    ofertas = [a for a in ofertas_de_hoy() if a in ids]
+    if n < len(ofertas):
+        return ofertas[n]
+    vuelta, resto = divmod(n - len(ofertas), 2)
+    segunda = [*rebajas_menores(productos, ofertas), *ofertas] if resto else []
+    return segunda[vuelta] if vuelta < len(segunda) else None
 
 
 def siguiente_sin_estado(productos):
@@ -464,6 +490,10 @@ def main():
         return
 
     sin_estado = bool(os.environ.get("GITHUB_ACTIONS"))
+    if sin_estado and not os.environ.get("PRODUCTO_FORZADO"):
+        import ofertas_noche  # aquí: ese archivo usa las funciones de este
+        if ofertas_noche.toca() and ofertas_noche.publicar(token, chat):
+            return  # ocupa el turno de un producto: el ritmo sigue siendo un mensaje cada 30 minutos
     if sin_estado:
         asin, nuevo_estado, f_estado = siguiente_sin_estado(productos), None, None
     else:
@@ -484,7 +514,7 @@ def main():
 
     if not token or not chat:
         sys.exit("Falta TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID en .env")
-    res = enviar(token, chat, texto, url, BOTONES[tienda_de(p)], imagen, silencio=asin not in ofertas_de_hoy())  # solo suenan las ofertas del día
+    res = enviar(token, chat, texto, url, BOTONES[tienda_de(p)], imagen, silencio=not es_estreno(asin))  # solo suenan las ofertas del día, la primera vez
     if res.get("ok"):
         if not sin_estado:
             f_estado.write_text(json.dumps(nuevo_estado), encoding="utf-8")
