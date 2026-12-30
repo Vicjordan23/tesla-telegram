@@ -7,9 +7,10 @@
       "id": "6b34cfe383506ddadd30ff44"
     },
     "video-solo-chollesla": {
-      "estado": "revisar",
+      "estado": "enviado",
       "fecha": "2026-12-30",
-      "intentos": 1
+      "intentos": 1,
+      "id": "6b3539c7897ea290669c1e6f"
     }
   }
 }
