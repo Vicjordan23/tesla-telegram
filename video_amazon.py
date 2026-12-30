@@ -29,8 +29,8 @@ PRODUCTOS = {
     "07_bajo_pantalla": "B0D7N5CB6X", "08_guardabarros": "B0DZX8CFQQ", "09_cargador": "B0CQP99M9F",
     "10_hub_usb": "B0CR5WQY5D", "11_fundas_asiento": "B0CB38TFHH", "12_inflador": "B0C1YKQYQ9",
 }
-TAGS = {"YouTube": "teslayoutube-21", "TikTok": "teslatiktok-21", "Instagram": "teslainstagram-21",
-        "Facebook": "teslafacebook-21", "Pinterest": "teslapinterest-21"}
+TAGS = {"YouTube": "teslatelegram-21", "TikTok": "teslatelegram-21", "Instagram": "teslatelegram-21",
+        "Facebook": "teslatelegram-21", "Pinterest": "teslatelegram-21"}
 AVISO = "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos."
 CANAL, WEB = "t.me/chollesla", "chollesla.es"
 

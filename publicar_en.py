@@ -14,7 +14,7 @@ import sys
 import publicar_siguiente as ps
 
 CANAL = os.environ.get("TELEGRAM_CHAT_EN") or "@TeslaAccessoriesDeals"
-TAG = "teslacanal-21"
+TAG = "teslatelegram-21"  # una etiqueta para Telegram y redes; la web usa teslaweb-21
 HORAS = range(8, 24)  # hora de Madrid
 MARCAS = ("Spigen", "AstroAI", "Wigoo", "VION", "TPARTS", "BASENOR", "TAPTES", "Yeslak", "Jowua", "3W", "Anker", "UGREEN", "Baseus", "ESR")
 TIPOS = (  # (palabra en el título español, nombre en inglés); gana la primera que aparezca en esta lista
