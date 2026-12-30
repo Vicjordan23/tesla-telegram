@@ -1,9 +1,10 @@
 {
   "twitter": {
     "video-limpia-chollesla": {
-      "estado": "revisar",
+      "estado": "enviado",
       "fecha": "2026-12-30",
-      "intentos": 1
+      "intentos": 1,
+      "id": "6b34cfe383506ddadd30ff44"
     }
   }
 }
