@@ -2433,5 +2433,26 @@
       "hablado": "Si tienes un Tesla Model 3 o Model Y, esto es para ti.",
       "pantalla": "PARA TESLA MODEL 3 Y Y"
     }
+  },
+  {
+    "id": "video-muse-chollesla-2026-12-30",
+    "desde": "2026-12-30 20:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-muse-chollesla-2026-12-30.mp4",
+    "facebook": "¿Barro? Qué barro, si no se nota nada 🐾\n\nEl que dice que él limpia es el que venía de barro hasta la gorra.\n\n🌐 Accesorios para tu Tesla, con el precio del día: https://chollesla.es/guias/alfombrillas-tesla-model-3-highland-comparativa?utm_source=facebook&utm_medium=reel&utm_campaign=video-muse-chollesla-2026-12-30\n📢 Telegram: https://t.me/chollesla\n\nMándaselo a quien se sube al coche sin mirar los zapatos.\n\nAnimación 3D y voces creadas con IA.\n#nilo #alfombrillas #model3 #Tesla #humor",
+    "instagram": "¿Barro? Qué barro, si no se nota nada 🐾\n\nEl que dice que él limpia es el que venía de barro hasta la gorra.\n\n🌐 Accesorios para tu Tesla, con el precio del día: chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien se sube al coche sin mirar los zapatos.\n\nAnimación 3D y voces creadas con IA.\n#nilo #alfombrillas #model3 #Tesla #humor",
+    "tiktok": "¿Barro? Qué barro, si no se nota nada 🐾\n\nEl que dice que él limpia es el que venía de barro hasta la gorra.\n\n🌐 Accesorios para tu Tesla, con el precio del día: chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a quien se sube al coche sin mirar los zapatos.\n\nAnimación 3D y voces creadas con IA.\n#nilo #alfombrillas #model3 #Tesla #humor",
+    "telegram": {
+      "texto": "¿Barro? Qué barro, si no se nota nada 🐾\n\nEl que dice que él limpia es el que venía de barro hasta la gorra.\n\nMándaselo a quien se sube al coche sin mirar los zapatos.\n\nAnimación 3D y voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=%C2%BFBarro%3F%20Qu%C3%A9%20barro%2C%20si%20no%20se%20nota%20nada%20%F0%9F%90%BE"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/guias/alfombrillas-tesla-model-3-highland-comparativa?utm_source=telegram&utm_medium=reel&utm_campaign=video-muse-chollesla-2026-12-30"
+        ]
+      ]
+    }
   }
 ]
