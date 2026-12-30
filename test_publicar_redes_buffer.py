@@ -62,6 +62,11 @@ class Pruebas(unittest.TestCase):
         self.assertEqual((d["channelId"], d["metadata"]["youtube"]["type"]), ("9", "short"))
         self.assertTrue(d["assets"][0]["video"]["url"].endswith("a/b/main/reels/video-x.mp4"))
 
+    def test_varias_marcas(self):
+        c = [{"id": "1", "service": "twitter", "name": "recetairfryer"}, {"id": "2", "service": "twitter", "name": "TeslaAccesorios"}]
+        self.assertEqual(p.elegir(c, "twitter", "chollesla teslaaccesorios")["id"], "2")
+        self.assertIsNone(p.elegir(c, "twitter", ""))
+
     def test_x(self):
         e = {"id": "video-x", "video": "https://a/b.mp4", "instagram": "Hola",
              "facebook": "El gancho 🌨️\n\n" + "palabra " * 40 + "\n\n🌐 Web: https://chollesla.es/?utm_source=facebook&utm_medium=reel\n"
