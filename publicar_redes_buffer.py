@@ -6,7 +6,7 @@ Uno por red en cada ejecución (lo lanza publicar.yml cada 30 minutos). reels/re
 la red conectada, no hace nada y vuelve a mirar al día siguiente: empieza sola al conectarla.
 Copia del de chollovoltio con X añadido (30/12/2026); chollovoltio, chollobrico y recetas-telegram siguen con el suyo, solo Threads.
 
-Variables: BUFFER_API_KEY, BUFFER_MARCA (trozo del nombre de la cuenta: nunca se publica en otra),
+Variables: BUFFER_API_KEY, BUFFER_MARCA (trozo del nombre de la cuenta, o varios separados por espacios: nunca se publica en otra),
 BUFFER_REDES («threads», «twitter» = X; el plan gratis de Buffer rechaza YouTube, 29/12/2026: va por youtube_diario.py), THREADS_TEMA, GITHUB_REPOSITORY, GUARDAR_GIT=1.
 Uso: python3 publicar_redes_buffer.py [--prueba]   (--prueba enseña lo que tocaría, sin enviar ni consultar Buffer)
 """
@@ -81,7 +81,7 @@ def elegir(canales, red, marca):
     """El canal de esa red cuyo nombre lleva la marca, o None."""
     limpio = lambda t: re.sub(r"[^a-z0-9]", "", (t or "").lower())
     for c in canales:
-        if c["service"] == red and marca and limpio(marca) in limpio(c["name"]):
+        if c["service"] == red and any(limpio(m) in limpio(c["name"]) for m in marca.split()):
             return c
     return None
 
