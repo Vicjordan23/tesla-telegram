@@ -1,0 +1,43 @@
+name: Pins de Pinterest
+
+# Cada mañana prepara 3 láminas de consejos para Pinterest (pines.py) y las sube a la rama «pines», con hechos.json (qué ha salido ya). Pinterest las recoge solo
+# de los canales https://chollesla.es/pinterest/<tablero>.xml (apps/web/pinterest.mjs (teslachollos)).
+on:
+  schedule:
+    - cron: "57 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pines
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: pip install --quiet pillow
+      - name: Preparar los pins de hoy
+        run: |
+          URL="$(git remote get-url origin)"
+          AUTH="$(git config --get http.https://github.com/.extraheader)"
+          P="$RUNNER_TEMP/pines"
+          # si GitHub no contesta se para aquí: empezar de cero repetiría todas las láminas
+          RAMA="$(git ls-remote origin refs/heads/pines)"
+          if [ -n "$RAMA" ]; then
+            git -c http.https://github.com/.extraheader="$AUTH" clone -q --depth 1 -b pines "$URL" "$P"
+            rm -rf "$P/.git"
+          fi
+          python3 pines.py "$P"
+          # sin historial: la rama solo guarda lo que está en los canales
+          cd "$P"
+          git init -q -b pines
+          git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Pins de Pinterest"
+          git -c http.https://github.com/.extraheader="$AUTH" push -qf "$URL" pines
