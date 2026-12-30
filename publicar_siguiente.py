@@ -344,13 +344,13 @@ def fila_cesta(url):
               f"AssociateTag={m[2]}&ASIN.1={m[1]}&Quantity.1=1"}]]
 
 
-def enviar(token, chat, texto, url, boton="🛒 Ver en Amazon", imagen=None, extra=None, silencio=False):
+def enviar(token, chat, texto, url, boton="🛒 Ver en Amazon", imagen=None, extra=None, silencio=False, cesta=True):
     """Publica SIEMPRE con foto (sendPhoto). Si no hay foto o no se puede enviar, no publica nada (regla de Vic, 20/11/2026).
     La foto lleva el logo de Chollesla. Botones: Comprar (enlace de afiliado de SU tienda), Mas chollos (chollesla.es) y Enviar a otro dueño (23/12/2026; antes, Facebook).
     El pie con la web va en el texto de TODAS las publicaciones. 'texto' ya viene acortado por construir(max_len=LIMITE_TEXTO)."""
     teclado = {"inline_keyboard": [
         [{"text": boton, "url": url}],
-        *fila_cesta(url),
+        *(fila_cesta(url) if cesta else []),
         [{"text": "🌐 Más en chollesla.es", "url": marca.web_utm("telegram", nombre_canal(chat), "boton")}],
         [extra or {"text": "📤 Enviar a otro dueño de Tesla", "url": COMPARTIR}],
     ]}

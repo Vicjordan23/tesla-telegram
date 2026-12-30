@@ -46,7 +46,7 @@ def publicar(token, chat):
     if len(lista) < MINIMO:
         return False
     primero = lista[0][0]
-    res = ps.enviar(token, chat, construir(lista), ps.url_producto(primero["asin"]), "🛒 Ver la nº 1 en Amazon", ps.imagen_de(primero["asin"]))
+    res = ps.enviar(token, chat, construir(lista), ps.url_producto(primero["asin"]), "🛒 Ver la nº 1 en Amazon", ps.imagen_de(primero["asin"]), cesta=False)
     if not res.get("ok"):
         print(f"::warning::El resumen de rebajas no ha salido: {res}")
         return False
