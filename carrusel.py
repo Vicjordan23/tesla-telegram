@@ -21,7 +21,7 @@ W, H = 1080, 1350
 NEGRO, BLANCO, ROJO, GRIS, AMARILLO = (14, 14, 16), (255, 255, 255), (227, 6, 19), (150, 150, 156), (255, 214, 10)
 FUENTES = Path("C:/Windows/Fonts")
 AVISO = "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos."
-TAG_FB = "teslafacebook-21"
+TAG_FB = "teslatelegram-21"
 
 
 def leer(nombre):

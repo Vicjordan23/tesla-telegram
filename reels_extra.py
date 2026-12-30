@@ -140,7 +140,7 @@ def main():
         entrada["telegram"] = {
             "texto": f"🔥 {g['resumen']}\n💶 {p['precio']} en Amazon (precio del {p['fecha_precio'][:5]}).\n"
                      "En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos.",
-            "botones": [["🛒 Ver en Amazon", f"https://www.amazon.es/dp/{p['asin']}?tag=teslaaccesorios-21"],
+            "botones": [["🛒 Ver en Amazon", f"https://www.amazon.es/dp/{p['asin']}?tag=teslatelegram-21"],
                         ["🔥 Ficha y más chollos", web]]}
         shutil.copyfile(video, AQUI / entrada["video"])
         escribir(ruta_cola, cola + [entrada])
