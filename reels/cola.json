@@ -2454,5 +2454,26 @@
         ]
       ]
     }
+  },
+  {
+    "id": "video-muse-chollesla-2026-12-31",
+    "desde": "2026-12-31 20:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-muse-chollesla-2026-12-31.mp4",
+    "facebook": "Mi cuñado tiene la consola del coche bajo control 🔑\n\nLas llaves llevan ahí dentro desde el martes. Él dice que era el plan.\n\n🌐 Accesorios para tu Tesla, con el precio del día: https://chollesla.es/guias/organizador-consola-tesla-comparativa-spigen-lantu?utm_source=facebook&utm_medium=reel&utm_campaign=video-muse-chollesla-2026-12-31\n📢 Telegram: https://t.me/chollesla\n\nMándaselo a tu cuñado, sin decirle nada.\n\nAnimación 3D y voces creadas con IA.\n#nilo #cuñado #organizador #Tesla #humor",
+    "instagram": "Mi cuñado tiene la consola del coche bajo control 🔑\n\nLas llaves llevan ahí dentro desde el martes. Él dice que era el plan.\n\n🌐 Accesorios para tu Tesla, con el precio del día: chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a tu cuñado, sin decirle nada.\n\nAnimación 3D y voces creadas con IA.\n#nilo #cuñado #organizador #Tesla #humor",
+    "tiktok": "Mi cuñado tiene la consola del coche bajo control 🔑\n\nLas llaves llevan ahí dentro desde el martes. Él dice que era el plan.\n\n🌐 Accesorios para tu Tesla, con el precio del día: chollesla.es (enlace en la bio)\n📢 Telegram: @chollesla\n\nMándaselo a tu cuñado, sin decirle nada.\n\nAnimación 3D y voces creadas con IA.\n#nilo #cuñado #organizador #Tesla #humor",
+    "telegram": {
+      "texto": "Mi cuñado tiene la consola del coche bajo control 🔑\n\nLas llaves llevan ahí dentro desde el martes. Él dice que era el plan.\n\nMándaselo a tu cuñado, sin decirle nada.\n\nAnimación 3D y voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=Mi%20cu%C3%B1ado%20tiene%20la%20consola%20del%20coche%20bajo%20control%20%F0%9F%94%91"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/guias/organizador-consola-tesla-comparativa-spigen-lantu?utm_source=telegram&utm_medium=reel&utm_campaign=video-muse-chollesla-2026-12-31"
+        ]
+      ]
+    }
   }
 ]
