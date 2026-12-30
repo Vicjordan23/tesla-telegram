@@ -126,7 +126,11 @@ def main(datos, historia, clip, salida):
         rotulos = capas(d, fin, fin)[:-1]  # sin el cierre de los reels antiguos
         web, tg, color, sirve = MARCAS[d['web']]
         im, x = capa()  # los últimos segundos, web y Telegram en grande
-        escrito(x, ' '.join(sirve), 1500, 50, BLANCO); pastilla(x, web, 1610, 92, (*color, 255)); pastilla(x, 'Telegram: ' + tg, 1740, 50, (41, 169, 235, 255), BLANCO)
+        azul = (41, 169, 235, 255)
+        if d['web'] == 'chollesla':  # 30/12/2026: su canal es lo que más vende, así que cierra el canal
+            escrito(x, 'Rebajas del día y PDF gratis', 1500, 50, BLANCO); pastilla(x, 't.me/chollesla', 1610, 92, azul, BLANCO); pastilla(x, web, 1740, 50, (*color, 255))
+        else:
+            escrito(x, ' '.join(sirve), 1500, 50, BLANCO); pastilla(x, web, 1610, 92, (*color, 255)); pastilla(x, 'Telegram: ' + tg, 1740, 50, azul, BLANCO)
         rotulos.append((im, fin - 2.6, fin + 1))
         norma = f'scale={A}:{H}:force_original_aspect_ratio=increase,crop={A}:{H},fps={FPS},setsar=1,format=yuv420p'
         voz = 'aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000'

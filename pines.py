@@ -31,6 +31,7 @@ LOGO = AQUI / "marca" / "icono-192.png"
 MADRID = ZoneInfo("Europe/Madrid")
 AL_DIA = 3
 EN_CANAL = 100
+CANAL = " Las rebajas del día en accesorios para Tesla, en Telegram: t.me/chollesla"
 
 # canal -> (nombre del tablero en Pinterest, rótulo de la lámina, color de la cabecera)
 TABLEROS = {
@@ -130,7 +131,7 @@ def imagen(pin):
     logo = Image.open(LOGO).convert("RGBA").resize((76, 76), Image.LANCZOS)
     lienzo.paste(logo, (M, ALTO - PIE + 22), logo)
     d.text((M + 96, ALTO - PIE // 2), "chollesla.es", font=letra(38, 800), fill=color, anchor="lm")
-    d.text((ANCHO - M, ALTO - PIE // 2), "La guía entera, en la web", font=letra(28, 600), fill=TINTA, anchor="rm")
+    d.text((ANCHO - M, ALTO - PIE // 2), "Rebajas: t.me/chollesla", font=letra(28, 600), fill=TINTA, anchor="rm")
     return lienzo
 
 
@@ -144,7 +145,7 @@ def canal(tablero, piezas):
         cuando = format_datetime(datetime.fromisoformat(dia).replace(hour=9, tzinfo=MADRID))
         items.append(
             f"<item><title>{e(p['titulo'][:100])}</title><link>{e(enlace)}</link><guid isPermaLink=\"false\">pin-{p['id']}</guid>"
-            f"<pubDate>{cuando}</pubDate><description>{e(p['texto'][:480])}</description>"
+            f"<pubDate>{cuando}</pubDate><description>{e(p['texto'][:400].rstrip() + CANAL)}</description>"
             f"<enclosure url=\"{IMAGENES}{p['id']}.jpg\" length=\"{bytes_}\" type=\"image/jpeg\"/></item>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
             f"<title>{e(nombre)}</title><link>{WEB}/</link><description>{e(nombre)}: consejos de chollesla.es</description>"

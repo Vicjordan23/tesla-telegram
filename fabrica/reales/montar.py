@@ -699,9 +699,9 @@ def textos(g, nombre):
             # 08/12 (objetivo 200 €/mes): los enlaces, arriba del todo, que es lo que se ve sin desplegar; Facebook no tiene enlace en la bio
             # 22/12 (Vic): la web, primero: los reels tienen que llevar visitas a la web
             cuerpo += ["👉 Más fotos y compatibilidad: " + web(r), "🛒 %s en Amazon: %s" % (precio, amazon + tag),
-                       "📢 Chollos cada día en Telegram: https://t.me/chollesla", "", resumen + " (precio del %s)." % fecha]
+                       "📢 Las rebajas del día y un PDF gratis, en Telegram: https://t.me/chollesla", "", resumen + " (precio del %s)." % fecha]
         else:
-            cuerpo += [resumen, linea_precio, "👉 Ficha, fotos y compatibilidad en chollesla.es (enlace en la bio)", "📢 Telegram: t.me/chollesla"]
+            cuerpo += [resumen, linea_precio, "👉 Ficha, fotos y compatibilidad en chollesla.es (enlace en la bio)", "📢 Las rebajas del día y un PDF gratis, en Telegram: t.me/chollesla"]
         cuerpo += [aviso, ia, etiquetas, "ENLACE: " + (web(r) if red in ("YouTube", "Pinterest") else amazon + tag), ""]
         bloques.append("\n".join(cuerpo))
     fuentes = ["## Fuentes y notas (no publicar)", "Fotos: " + g["fotos_origen"]]

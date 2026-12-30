@@ -12,6 +12,7 @@ WEBS = {  # repositorio, web, Telegram, botón, para qué sirve, etiqueta
     'voltio': ('chollovoltio', 'chollovoltio.es', 'CholloVoltio', '🌐 Ver Voltio', 'Cargadores y accesorios para tu eléctrico:', '#cocheelectrico'),
     'chollobrico': ('chollobrico', 'chollobrico.es', 'chollobrico_es', '🌐 Ver Chollobrico', 'Herramientas rebajadas y averías explicadas:', '#bricolaje'),
 }
+RAZON = {'chollesla': 'Las rebajas del día y un PDF gratis, en Telegram:'}  # 30/12/2026: por qué entrar en el canal
 
 
 def entrada(d, hora):
@@ -20,12 +21,13 @@ def entrada(d, hora):
     url = lambda s: f"{d['pagina'].split('?')[0]}?utm_source={s}&utm_medium=reel&utm_campaign={ident}"
     texto = '\n\n'.join(d['redes'])
     pie = f"{d['cierre']}.\n\n{IA}\n{' '.join(dict.fromkeys([*d['etiquetas'], etiqueta, '#humor']))}"
-    corto = f"{texto}\n\n🌐 {sirve} {web} (enlace en la bio)\n📢 Telegram: @{tg}\n\n{pie}"
+    canal = f"{RAZON[d['web']]} t.me/{tg}" if d['web'] in RAZON else f'Telegram: @{tg}'
+    corto = f"{texto}\n\n🌐 {sirve} {web} (enlace en la bio)\n📢 {canal}\n\n{pie}"
     mandar = 'https://t.me/share/url?url=' + urllib.parse.quote(f'https://t.me/{tg}', safe='') + '&text=' + urllib.parse.quote(d['redes'][0])
     return repo, {
         'id': ident, 'desde': f"{d['fecha']} {hora}",
         'video': f'https://raw.githubusercontent.com/Vicjordan23/{repo}/main/reels/{ident}.mp4',
-        'facebook': f"{texto}\n\n🌐 {sirve} {url('facebook')}\n📢 Telegram: https://t.me/{tg}\n\n{pie}",
+        'facebook': f"{texto}\n\n🌐 {sirve} {url('facebook')}\n📢 {RAZON.get(d['web'], 'Telegram:')} https://t.me/{tg}\n\n{pie}",
         'instagram': corto, 'tiktok': corto,
         'telegram': {'texto': f"{texto}\n\n{d['cierre']}.\n\n{IA}", 'botones': [['📲 Mandárselo a alguien', mandar], [boton, url('telegram')]]},
     }
