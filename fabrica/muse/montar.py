@@ -1,7 +1,7 @@
 """Pone nuestra marca a un reel de Muse: gancho, subtítulos, web, Telegram y cierre. No redibuja nada.
 
 Uso: montar.py <reel.json> <historia.mp4> <cierre.mp4 | -> <salida.mp4>
-El json es el de `ejemplos/datos-reel.json` del buzón, más «gancho_y» si el gancho taparía la cara (440 arriba, 1110 en el pecho). Con «-» en vez de cierre, alarga el último plano.
+El json es el de `ejemplos/datos-reel.json` del buzón, más «gancho_y» si el gancho taparía la cara (440 arriba, 1110 en el pecho). Con «-» en vez de cierre, alarga el último plano («final», 4,5 s si no se dice). «crf» y «maximo» cambian el peso del vídeo.
 """
 import json, os, subprocess, sys, tempfile
 from functools import lru_cache
@@ -88,7 +88,7 @@ def segundos(f):
 def main(datos, historia, cierre, salida):
     d = json.load(open(datos, encoding='utf-8'))
     dur = segundos(historia)
-    extra = 4.5 if cierre == '-' else segundos(cierre)
+    extra = d.get('final', 4.5) if cierre == '-' else segundos(cierre)
     norma = f'scale={A}:{H}:force_original_aspect_ratio=increase,crop={A}:{H},fps=30,setsar=1,format=yuv420p'
     voz = 'aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000'
     with tempfile.TemporaryDirectory() as tmp:
@@ -104,7 +104,7 @@ def main(datos, historia, cierre, salida):
             f = f'{tmp}/{i}.png'; im.save(f); entradas += ['-i', f]
             filtro.append(f"[{previa}][{n0 + i}:v]overlay=enable='gte(t,{a:.2f})*lt(t,{b:.2f})'[c{i}]"); previa = f'c{i}'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', *entradas, '-filter_complex', ';'.join(filtro), '-map', f'[{previa}]', '-map', '[a]', '-t', f'{dur + extra:.2f}',
-                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-g', '60',
+                        '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(d.get('crf', 19)), '-maxrate', d.get('maximo', '8M'), '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-g', '60',
                         '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', salida], check=True)
 
 
