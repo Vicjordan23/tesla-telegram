@@ -2493,8 +2493,9 @@
   },
   "dia-2026-12-31-2-B0C9M6Q83G": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2026-12-31 18:01 UTC"
+      "estado": "publicado",
+      "fecha": "2026-12-31 18:01 UTC",
+      "id": "1647820363300168"
     }
   }
 }
