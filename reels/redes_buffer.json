@@ -47,6 +47,11 @@
       "fecha": "2027-01-01",
       "intentos": 1,
       "id": "6b37ce67bb0f54f22d820638"
+    },
+    "video-asistente-chollesla": {
+      "estado": "revisar",
+      "fecha": "2027-01-01",
+      "intentos": 1
     }
   }
 }
