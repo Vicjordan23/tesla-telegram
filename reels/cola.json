@@ -2619,5 +2619,26 @@
       "hablado": "Si tienes un coche eléctrico tipo dos, esto es para ti.",
       "pantalla": "PARA TU COCHE ELÉCTRICO TIPO DOS"
     }
+  },
+  {
+    "id": "video-muse-chollesla-2027-01-01",
+    "desde": "2027-01-01 20:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-muse-chollesla-2027-01-01.mp4",
+    "facebook": "Un minuto. Lleva cuarenta y siete burbujas 📱\n\nMi cuñado dice que el protector venía ya del revés.\n\n🌐 Accesorios para tu Tesla, con el precio del día: https://chollesla.es/guias/protectores-pantalla-tesla-model-3-model-y-comparativa?utm_source=facebook&utm_medium=reel&utm_campaign=video-muse-chollesla-2027-01-01\n📢 Las rebajas del día y un PDF gratis, en Telegram: https://t.me/chollesla\n\nMándaselo a quien siempre dice «trae, que lo pongo yo».\n\nAnimación 3D y voces creadas con IA.\n#nilo #protectordepantalla #cuñado #Tesla #humor",
+    "instagram": "Un minuto. Lleva cuarenta y siete burbujas 📱\n\nMi cuñado dice que el protector venía ya del revés.\n\n🌐 Accesorios para tu Tesla, con el precio del día: chollesla.es (enlace en la bio)\n📢 Las rebajas del día y un PDF gratis, en Telegram: t.me/chollesla\n\nMándaselo a quien siempre dice «trae, que lo pongo yo».\n\nAnimación 3D y voces creadas con IA.\n#nilo #protectordepantalla #cuñado #Tesla #humor",
+    "tiktok": "Un minuto. Lleva cuarenta y siete burbujas 📱\n\nMi cuñado dice que el protector venía ya del revés.\n\n🌐 Accesorios para tu Tesla, con el precio del día: chollesla.es (enlace en la bio)\n📢 Las rebajas del día y un PDF gratis, en Telegram: t.me/chollesla\n\nMándaselo a quien siempre dice «trae, que lo pongo yo».\n\nAnimación 3D y voces creadas con IA.\n#nilo #protectordepantalla #cuñado #Tesla #humor",
+    "telegram": {
+      "texto": "Un minuto. Lleva cuarenta y siete burbujas 📱\n\nMi cuñado dice que el protector venía ya del revés.\n\nMándaselo a quien siempre dice «trae, que lo pongo yo».\n\nAnimación 3D y voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=Un%20minuto.%20Lleva%20cuarenta%20y%20siete%20burbujas%20%F0%9F%93%B1"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/guias/protectores-pantalla-tesla-model-3-model-y-comparativa?utm_source=telegram&utm_medium=reel&utm_campaign=video-muse-chollesla-2027-01-01"
+        ]
+      ]
+    }
   }
 ]
