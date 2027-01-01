@@ -1,7 +1,16 @@
 {
- "f": "2026-12-31",
- "h": "09:03",
+ "f": "2027-01-01",
+ "h": "09:04",
  "items": [
+  {
+   "asin": "B0CQP99M9F",
+   "ahora": 9973,
+   "antes": 12900,
+   "pct": 23,
+   "ref": "antes",
+   "flash": true,
+   "fin": "2027-01-14T22:59:59Z"
+  },
   {
    "asin": "B0FC21DNGX",
    "ahora": 2839,
@@ -30,19 +39,19 @@
    "fin": "2027-01-02T23:00:00Z"
   },
   {
-   "asin": "B0C9M6Q83G",
-   "ahora": 10999,
-   "antes": 12999,
+   "asin": "B0FPKQPNN7",
+   "ahora": 2660,
+   "antes": 3129,
    "pct": 15,
    "ref": "antes",
    "flash": false,
    "fin": ""
   },
   {
-   "asin": "B0FPKQPNN7",
-   "ahora": 2660,
-   "antes": 3129,
-   "pct": 15,
+   "asin": "B0C9M6Q83G",
+   "ahora": 10999,
+   "antes": 12349,
+   "pct": 11,
    "ref": "antes",
    "flash": false,
    "fin": ""
