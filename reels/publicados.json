@@ -2560,8 +2560,9 @@
   },
   "dia-2027-01-01-1-DUDA": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2027-01-01 12:01 UTC"
+      "estado": "publicado",
+      "fecha": "2027-01-01 12:01 UTC",
+      "id": "1522972043302047"
     }
   }
 }
