@@ -2592,8 +2592,9 @@
       "comentario": "ok"
     },
     "instagram": {
-      "estado": "revisar",
-      "fecha": "2027-01-01 16:03 UTC"
+      "estado": "publicado",
+      "fecha": "2027-01-01 16:03 UTC",
+      "id": "18120217631152313"
     }
   }
 }
