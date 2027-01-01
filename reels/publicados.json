@@ -2599,8 +2599,9 @@
   },
   "video-asistente-chollesla": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2027-01-01 17:03 UTC"
+      "estado": "publicado",
+      "fecha": "2027-01-01 17:03 UTC",
+      "id": "2235738207037053"
     }
   }
 }
