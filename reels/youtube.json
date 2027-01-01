@@ -78,8 +78,9 @@
   "id": "inKdoQrT4Ic"
  },
  "video-asistente-chollesla": {
-  "estado": "intentando",
+  "estado": "subido",
   "intentos": 1,
-  "fecha": "2027-01-01"
+  "fecha": "2027-01-01",
+  "id": "sKF46SG0Dsc"
  }
 }
