@@ -73,6 +73,9 @@ def capas(d, dur, fin):
         for i, l in enumerate(ls):
             escrito(x, l, f.get('y', 1420) + (i - (len(ls) - 1) / 2) * 96, 80, (110, 240, 235, 255) if str(f.get('quien', '')).lower() == 'nilo' else AMARILLO)
         r.append((im, f['desde'], min(f['hasta'] + .25, dur)))
+    for t in d.get('rotulos', []):  # datos en pantalla (grados, medidas): {texto, y, t, desde, hasta}
+        im, x = capa(); pastilla(x, t['texto'], t.get('y', 560), t.get('t', 90), (10, 10, 14, 235), BLANCO)
+        r.append((im, t['desde'], min(t['hasta'], fin)))
     im, x = capa()
     escrito(x, sirve[0], 1130, 62, BLANCO); escrito(x, sirve[1], 1206, 62, BLANCO)
     pastilla(x, web, 1340, 96, (*color, 255))
