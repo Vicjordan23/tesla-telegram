@@ -1,6 +1,6 @@
 {
- "f": "2027-01-01",
- "h": "09:04",
+ "f": "2027-01-02",
+ "h": "09:03",
  "items": [
   {
    "asin": "B0CQP99M9F",
@@ -21,28 +21,19 @@
    "fin": ""
   },
   {
-   "asin": "B0DJTYBY2W",
-   "ahora": 21995,
-   "antes": 27495,
-   "pct": 20,
+   "asin": "B0FPKQPNN7",
+   "ahora": 2660,
+   "antes": 3129,
+   "pct": 15,
    "ref": "antes",
    "flash": false,
    "fin": ""
   },
   {
-   "asin": "B0BNBR336V",
-   "ahora": 14943,
-   "antes": 17995,
-   "pct": 17,
-   "ref": "pvpr",
-   "flash": true,
-   "fin": "2027-01-02T23:00:00Z"
-  },
-  {
-   "asin": "B0FPKQPNN7",
-   "ahora": 2660,
-   "antes": 3129,
-   "pct": 15,
+   "asin": "B0DJTYBY2W",
+   "ahora": 23995,
+   "antes": 27495,
+   "pct": 13,
    "ref": "antes",
    "flash": false,
    "fin": ""
@@ -70,6 +61,15 @@
    "ahora": 1499,
    "antes": 1999,
    "pct": 25,
+   "ref": "pvpr",
+   "flash": false,
+   "fin": ""
+  },
+  {
+   "asin": "B0BNBR336V",
+   "ahora": 14943,
+   "antes": 17995,
+   "pct": 17,
    "ref": "pvpr",
    "flash": false,
    "fin": ""
