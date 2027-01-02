@@ -2723,8 +2723,9 @@
   },
   "video-avisos-chollesla": {
     "facebook": {
-      "estado": "revisar",
-      "fecha": "2027-01-02 17:02 UTC"
+      "estado": "publicado",
+      "fecha": "2027-01-02 17:02 UTC",
+      "id": "1179300604960886"
     }
   }
 }
