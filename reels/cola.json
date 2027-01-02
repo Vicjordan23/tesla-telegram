@@ -2715,5 +2715,26 @@
       "hablado": "¿Cómo cargar el coche eléctrico solo en horas valle?",
       "pantalla": "¿CARGAR SOLO EN HORAS VALLE?"
     }
+  },
+  {
+    "id": "video-muse-chollesla-2027-01-02",
+    "desde": "2027-01-02 20:00",
+    "video": "https://raw.githubusercontent.com/Vicjordan23/tesla-telegram/main/reels/video-muse-chollesla-2027-01-02.mp4",
+    "facebook": "Ramón contra el parasol. Va ganando el parasol ☀️\n\nLlevaba las viseras encima de la cabeza todo el rato.\n\n🌐 Accesorios para tu Tesla, con el precio del día: https://chollesla.es/guias/parasoles-gafat-vs-spigen-tesla-model-y-juniper-model-3-highland-comparativa?utm_source=facebook&utm_medium=reel&utm_campaign=video-muse-chollesla-2027-01-02\n📢 Las rebajas del día y un PDF gratis, en Telegram: https://t.me/chollesla\n\nMándaselo a quien pelea con el parasol cada mañana.\n\nAnimación 3D y voces creadas con IA.\n#nilo #parasol #modely #Tesla #humor",
+    "instagram": "Ramón contra el parasol. Va ganando el parasol ☀️\n\nLlevaba las viseras encima de la cabeza todo el rato.\n\n🌐 Accesorios para tu Tesla, con el precio del día: chollesla.es (enlace en la bio)\n📢 Las rebajas del día y un PDF gratis, en Telegram: t.me/chollesla\n\nMándaselo a quien pelea con el parasol cada mañana.\n\nAnimación 3D y voces creadas con IA.\n#nilo #parasol #modely #Tesla #humor",
+    "tiktok": "Ramón contra el parasol. Va ganando el parasol ☀️\n\nLlevaba las viseras encima de la cabeza todo el rato.\n\n🌐 Accesorios para tu Tesla, con el precio del día: chollesla.es (enlace en la bio)\n📢 Las rebajas del día y un PDF gratis, en Telegram: t.me/chollesla\n\nMándaselo a quien pelea con el parasol cada mañana.\n\nAnimación 3D y voces creadas con IA.\n#nilo #parasol #modely #Tesla #humor",
+    "telegram": {
+      "texto": "Ramón contra el parasol. Va ganando el parasol ☀️\n\nLlevaba las viseras encima de la cabeza todo el rato.\n\nMándaselo a quien pelea con el parasol cada mañana.\n\nAnimación 3D y voces creadas con IA.",
+      "botones": [
+        [
+          "📲 Mandárselo a alguien",
+          "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fchollesla&text=Ram%C3%B3n%20contra%20el%20parasol.%20Va%20ganando%20el%20parasol%20%E2%98%80%EF%B8%8F"
+        ],
+        [
+          "🌐 Ver Chollesla",
+          "https://chollesla.es/guias/parasoles-gafat-vs-spigen-tesla-model-y-juniper-model-3-highland-comparativa?utm_source=telegram&utm_medium=reel&utm_campaign=video-muse-chollesla-2027-01-02"
+        ]
+      ]
+    }
   }
 ]
