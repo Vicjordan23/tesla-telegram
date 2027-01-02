@@ -79,9 +79,10 @@
       "id": "6b39039a57624d7ef75a8949"
     },
     "video-avisos-chollesla": {
-      "estado": "revisar",
+      "estado": "enviado",
       "fecha": "2027-01-02",
-      "intentos": 1
+      "intentos": 1,
+      "id": "6b392e0a7dc5efb273eb88ff"
     }
   }
 }
